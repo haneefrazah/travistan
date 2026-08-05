@@ -1,0 +1,130 @@
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
+import Card from '../../components/ui/Card';
+import Button from '../../components/ui/Button';
+import Badge from '../../components/ui/Badge';
+import { fadeInUp } from '../../lib/motion';
+import { whatsappUrl, bookingMessage } from '../../lib/whatsapp';
+
+export function StarRating({ rating, size = 'w-4 h-4' }) {
+  return (
+    <div className="flex items-center gap-0.5">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <svg
+          key={star}
+          className={`${size} ${star <= Math.round(rating || 0) ? 'text-golden' : 'text-gray-200'}`}
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+export default function GuideCard({ guide, compact = false }) {
+  const { t } = useTranslation();
+  const isAgency = guide.type === 'agency';
+
+  return (
+    <motion.div variants={fadeInUp}>
+      <Card hover className="overflow-hidden h-full flex flex-col">
+        <div className="relative">
+          {guide.photoUrl ? (
+            <img
+              src={guide.photoUrl}
+              alt={guide.name}
+              loading="lazy"
+              className={`w-full object-cover ${compact ? 'h-40' : 'h-48'}`}
+            />
+          ) : (
+            <div className={`w-full ${compact ? 'h-40' : 'h-48'} bg-karakoram/10 flex items-center justify-center`}>
+              <span className="text-4xl">{isAgency ? '🏔️' : '🧭'}</span>
+            </div>
+          )}
+          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+            <Badge className="bg-white/95 border-white text-karakoram shadow-soft">
+              <svg className="w-3 h-3 text-mountain" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              {isAgency ? t('guides.verifiedAgency') : t('guides.verifiedGuide')}
+            </Badge>
+            {guide.featured && (
+              <Badge className="bg-golden border-golden text-white">★ Featured</Badge>
+            )}
+          </div>
+        </div>
+
+        <div className="p-5 flex-1 flex flex-col">
+          <h3 className="text-lg font-bold text-karakoram">{guide.name}</h3>
+          <p className="text-sm text-gray-500 mb-2">{guide.location}</p>
+          {guide.reviewCount > 0 && (
+            <div className="flex items-center gap-2">
+              <StarRating rating={guide.rating} />
+              <span className="text-sm text-gray-500">
+                {guide.rating || 0} ({guide.reviewCount || 0})
+              </span>
+            </div>
+          )}
+
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {(guide.languages || []).slice(0, 3).map((lang) => (
+              <span key={lang} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-md">
+                {lang}
+              </span>
+            ))}
+          </div>
+
+          <p className="text-sm text-gray-600 mt-2">{guide.specialization}</p>
+          <p className="text-sm text-gray-500 mt-1">
+            {guide.experienceYears} {t('guides.experience')}
+          </p>
+
+          <p className="text-lg font-bold text-karakoram mt-auto pt-3">
+            {guide.pricePerConsultation > 0 ? (
+              <>
+                PKR {Number(guide.pricePerConsultation).toLocaleString()}
+                <span className="text-xs font-normal text-gray-500"> / {t('guides.perConsultation')}</span>
+              </>
+            ) : (
+              <span className="text-sm font-normal text-gray-500">{t('guides.priceOnRequest')}</span>
+            )}
+          </p>
+
+          <div className={`grid gap-2 mt-4 ${compact ? 'grid-cols-1' : 'grid-cols-3'}`}>
+            <Button
+              as="a"
+              href={whatsappUrl(guide.whatsapp, bookingMessage(guide.name))}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="whatsapp"
+              size="sm"
+            >
+              {t('guides.whatsapp')}
+            </Button>
+            {!compact && guide.phone && (
+              <Button as="a" href={`tel:${guide.phone}`} variant="outline" size="sm">
+                {t('guides.call')}
+              </Button>
+            )}
+            <Button as={Link} to={`/guides/${guide.slug}`} variant="primary" size="sm">
+              {t('guides.viewProfile')}
+            </Button>
+          </div>
+        </div>
+      </Card>
+    </motion.div>
+  );
+}
+
+export function GuideGrid({ guides }) {
+  return (
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {guides.map((guide) => (
+        <GuideCard key={guide.id || guide.slug} guide={guide} />
+      ))}
+    </div>
+  );
+}

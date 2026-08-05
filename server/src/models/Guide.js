@@ -1,0 +1,40 @@
+import mongoose from 'mongoose';
+
+const guideSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    slug: { type: String, required: true, unique: true, trim: true },
+    type: { type: String, enum: ['guide', 'agency'], default: 'guide', index: true },
+    photoUrl: { type: String, default: '' },
+    location: { type: String, default: '' },
+    languages: { type: [String], default: [] },
+    experienceYears: { type: Number, default: 0 },
+    rating: { type: Number, default: 0, min: 0, max: 5 },
+    reviewCount: { type: Number, default: 0 },
+    specialization: { type: String, default: '' },
+    pricePerConsultation: { type: Number, default: 0 },
+    bio: { type: String, default: '' },
+    services: { type: [String], default: [] },
+    availability: { type: String, default: '' },
+    gallery: { type: [String], default: [] },
+    phone: { type: String, default: '' },
+    whatsapp: { type: String, default: '' },
+    featured: { type: Boolean, default: false },
+    active: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+guideSchema.index({ location: 1 });
+guideSchema.index({ languages: 1 });
+
+guideSchema.set('toJSON', {
+  virtuals: true,
+  versionKey: false,
+  transform: (_doc, ret) => {
+    delete ret._id;
+    return ret;
+  },
+});
+
+export default mongoose.model('Guide', guideSchema);

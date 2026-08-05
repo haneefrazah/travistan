@@ -1,0 +1,186 @@
+{
+  "nav": {
+    "home": "Home",
+    "roadStatus": "Road Status",
+    "guides": "Guides & Agencies",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "logout": "Logout",
+    "admin": "Admin"
+  },
+  "hero": {
+    "headline": "Know Before You Go.",
+    "subheading": "Real-time road updates and verified local guides and travel agencies across Northern Pakistan.",
+    "ctaRoad": "Check Road Status",
+    "ctaGuide": "Find a Local Guide"
+  },
+  "why": {
+    "title": "Why Travistan",
+    "subtitle": "Travel smarter in Northern Pakistan",
+    "realtime": "Real-Time Intel",
+    "realtimeDesc": "Live road status updates so you never get stranded on a closed pass.",
+    "verified": "Verified Professionals",
+    "verifiedDesc": "Every guide and agency is identity-verified with community reviews you can trust.",
+    "local": "Northern Pakistan Focus",
+    "localDesc": "Built specifically for the Karakoram, Hunza, Skardu, Chitral and beyond.",
+    "trust": "Trusted by Travelers",
+    "trustDesc": "Used by domestic tourists, international visitors, and road trippers alike."
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "step1": "Check Roads",
+    "step1Desc": "Browse real-time status of passes and routes before you leave.",
+    "step2": "Find a Guide",
+    "step2Desc": "Browse verified guides and agencies by location, language, and specialty.",
+    "step3": "Travel Confidently",
+    "step3Desc": "Connect directly via WhatsApp. No middleman, no booking fees."
+  },
+  "roadStatus": {
+    "title": "Road Status",
+    "subtitle": "Live conditions across Northern Pakistan",
+    "search": "Search roads...",
+    "filterStatus": "Status",
+    "filterRegion": "Region",
+    "all": "All",
+    "lastUpdated": "Last updated",
+    "weather": "Weather",
+    "reason": "Reason",
+    "reopening": "Est. reopening",
+    "alternative": "Alternative route",
+    "noResults": "No roads match your search.",
+    "preview": "Road Status Preview"
+  },
+  "guides": {
+    "title": "Local Guides & Agencies",
+    "subtitle": "Verified experts across Northern Pakistan",
+    "featured": "Featured Guides & Agencies",
+    "search": "Search guides or agencies...",
+    "filterType": "Type",
+    "filterLocation": "Location",
+    "filterLanguage": "Language",
+    "types": {
+      "all": "All",
+      "guide": "Individual Guide",
+      "agency": "Travel Agency"
+    },
+    "verifiedGuide": "Verified Guide",
+    "verifiedAgency": "Verified Agency",
+    "experience": "years experience",
+    "perConsultation": "per consultation",
+    "priceOnRequest": "Price on request",
+    "whatsapp": "WhatsApp",
+    "call": "Call",
+    "viewProfile": "View Profile",
+    "noResults": "No guides match your filters.",
+    "bio": "About",
+    "languages": "Languages",
+    "reviews": "Reviews",
+    "services": "Services",
+    "availability": "Availability",
+    "gallery": "Gallery",
+    "contactGuide": "Contact",
+    "bookOnWhatsApp": "Book on WhatsApp",
+    "consultOnWhatsApp": "Consult & Plan",
+    "leaveReview": "Leave a Review",
+    "yourName": "Your name",
+    "yourRating": "Your rating",
+    "yourReview": "Your review",
+    "submitReview": "Submit Review",
+    "reviewSubmitted": "Thank you! Your testimonial was submitted and will appear after admin approval.",
+    "nameRequired": "Please enter your name.",
+    "ratingRequired": "Please select a star rating.",
+    "noReviewsYet": "No reviews yet. Be the first to leave a review!"
+  },
+  "testimonials": {
+    "title": "What Travelers Say"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions"
+  },
+  "about": {
+    "title": "About Travistan",
+    "mission": "Our Mission",
+    "missionText": "Travistan is a travel intelligence platform built for Northern Pakistan. We help travelers make informed decisions with real-time road status and verified local guides and travel agencies — not bookings, not blogs, just the information you need."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Have questions or want to partner with us?",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send Message"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "roads": "Manage Roads",
+    "guides": "Manage Guides & Agencies",
+    "backToSite": "View Site",
+    "totalRoads": "Total Roads",
+    "openRoads": "Open",
+    "cautionRoads": "Caution",
+    "closedRoads": "Closed",
+    "totalGuides": "Total Guides & Agencies",
+    "guidesCount": "Guides",
+    "agenciesCount": "Agencies",
+    "featuredGuides": "Featured",
+    "avgRating": "Avg Rating",
+    "addRoad": "Add Road",
+    "addGuide": "Add Guide",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "quickStatus": "Quick status",
+    "confirmDelete": "Delete this item?",
+    "reviews": "Manage Reviews",
+    "reviewsPending": "pending reviews",
+    "reviewsAllReviewed": "All reviews reviewed",
+    "reviewsNone": "No reviews yet. Reviews appear here once visitors submit them.",
+    "reviewsApproved": "Approved",
+    "reviewsPendingBadge": "Pending",
+    "reviewsApprove": "Approve"
+  },
+  "auth": {
+    "loginTitle": "Admin Login",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign In",
+    "signingIn": "Signing in...",
+    "error": "Invalid credentials. Please try again.",
+    "success": "Logged in successfully.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "changePassword": "Change Password",
+    "passwordChanged": "Password changed successfully.",
+    "passwordMismatch": "New passwords do not match.",
+    "passwordMinLength": "New password must be at least 8 characters."
+  },
+  "footer": {
+    "tagline": "Travel intelligence for Northern Pakistan.",
+    "quickLinks": "Quick Links",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "All rights reserved."
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "message": "The page you're looking for doesn't exist.",
+    "backHome": "Back to Home"
+  },
+  "status": {
+    "open": "Open",
+    "caution": "Caution",
+    "closed": "Closed"
+  },
+  "common": {
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "error": "Something went wrong.",
+    "retry": "Try again",
+    "saved": "Saved successfully.",
+    "deleted": "Deleted successfully."
+  }
+}
