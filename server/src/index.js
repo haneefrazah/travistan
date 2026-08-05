@@ -104,8 +104,11 @@ if (uri && !uri.includes('<user>')) {
   console.log('Set MONGODB_URI in server/.env and run `npm run seed` for live data.');
 }
 
-app.listen(PORT, () => {
-  console.log(`Travistan API running on http://localhost:${PORT}`);
-});
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  app.listen(PORT, () => {
+    console.log(`Travistan API running on http://localhost:${PORT}`);
+  });
+}
 
 export default app;

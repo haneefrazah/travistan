@@ -2,6 +2,7 @@
   "name": "travistan",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Travel intelligence platform for Northern Pakistan — live road updates and verified guides/agencies",
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
