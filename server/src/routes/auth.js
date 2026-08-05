@@ -15,6 +15,15 @@ const loginLimiter = rateLimit({
   message: { message: 'Too many login attempts. Please wait 15 minutes and try again.' },
 });
 
+async function waitForDb(timeoutMs = 20000) {
+  const start = Date.now();
+  while (mongoose.connection.readyState !== 1) {
+    if (Date.now() - start > timeoutMs) return false;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return true;
+}
+
 router.post('/login', loginLimiter, async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -22,7 +31,7 @@ router.post('/login', loginLimiter, async (req, res, next) => {
       return res.status(400).json({ message: 'Email and password are required' });
     }
 
-    if (mongoose.connection.readyState !== 1) {
+    if (!(await waitForDb())) {
       return res.status(503).json({ message: 'Database not configured. Add MONGODB_URI to server/.env and run npm run seed.' });
     }
 

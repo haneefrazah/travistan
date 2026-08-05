@@ -93,7 +93,14 @@ if (uri && !uri.includes('<user>')) {
     try {
       await connectDB(uri);
     } catch (err) {
-      console.warn(`MongoDB connection failed (${err.message}). Retrying in ${RETRY_MS / 1000}s...`);
+      const reason = err && err.reason;
+      let hostErrors = '';
+      if (reason && reason.errors) {
+        const entries =
+          reason.errors instanceof Map ? [...reason.errors.entries()] : Object.entries(reason.errors);
+        hostErrors = JSON.stringify(entries.map(([k, v]) => [k, v && v.message]));
+      }
+      console.warn(`MongoDB connection failed (${err.message}). ${hostErrors} Retrying in ${RETRY_MS / 1000}s...`);
       setTimeout(connectWithRetry, RETRY_MS);
     }
   }
