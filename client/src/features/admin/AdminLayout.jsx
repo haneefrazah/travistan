@@ -24,9 +24,11 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-gray-50 flex">
       <aside className="w-60 bg-karakoram text-white flex flex-col fixed inset-y-0">
         <div className="flex items-center gap-2 px-5 py-5">
-          <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-            <span className="text-white font-bold text-sm">T</span>
-          </div>
+          <img
+            src="/travistanpklogo.png"
+            alt="Travistan"
+            className="w-8 h-8 object-contain"
+          />
           <span className="text-lg font-bold">Travistan</span>
         </div>
 

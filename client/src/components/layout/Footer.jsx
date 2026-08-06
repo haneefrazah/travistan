@@ -12,9 +12,11 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                <span className="text-white font-bold text-sm">T</span>
-              </div>
+              <img
+                src="/travistanpklogo.png"
+                alt="Travistan"
+                className="w-8 h-8 object-contain"
+              />
               <span className="text-xl font-bold text-white">Travistan</span>
             </div>
             <p className="text-sm text-white/60">{t('footer.tagline')}</p>

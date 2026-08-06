@@ -40,9 +40,11 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           <div className="text-center mb-6">
             <Link to="/" className="inline-flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-karakoram flex items-center justify-center">
-                <span className="text-white font-bold text-lg">T</span>
-              </div>
+              <img
+                src="/travistanpklogo.png"
+                alt="Travistan"
+                className="w-10 h-10 object-contain"
+              />
             </Link>
             <h1 className="text-2xl font-bold text-karakoram">{t('auth.loginTitle')}</h1>
           </div>
