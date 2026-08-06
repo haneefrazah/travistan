@@ -6,6 +6,7 @@ import PageTransition from './components/layout/PageTransition';
 import { PageSkeleton } from './components/ui/Skeleton';
 import ProtectedRoute from './features/auth/ProtectedRoute';
 import AdminLayout from './features/admin/AdminLayout';
+import { usePageTracking } from './hooks/usePageTracking';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const RoadStatusPage = lazy(() => import('./pages/RoadStatusPage'));
@@ -34,6 +35,7 @@ function Transitioned({ children }) {
 
 export default function App() {
   const location = useLocation();
+  usePageTracking();
 
   return (
     <AnimatePresence mode="wait">
