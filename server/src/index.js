@@ -10,6 +10,7 @@ import roadsRouter from './routes/roads.js';
 import guidesRouter from './routes/guides.js';
 import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
+import sitemapRouter from './routes/sitemap.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 
 dotenv.config();
@@ -69,6 +70,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/roads', roadsRouter);
 app.use('/api/guides', guidesRouter);
+app.use('/api/sitemap', sitemapRouter);
 app.use('/api/admin', authRouter);
 app.use('/api/admin', adminRouter);
 

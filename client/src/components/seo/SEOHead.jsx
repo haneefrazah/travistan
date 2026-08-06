@@ -11,22 +11,38 @@ function setMeta(name, content) {
   el.setAttribute('content', content || '');
 }
 
+function setCanonical(url) {
+  let el = document.head.querySelector('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', url);
+}
+
 export default function SEOHead({ title, description, path = '/', image }) {
-  const pageTitle = title ? `${title} — Travistan` : `${BRAND.name} — ${BRAND.tagline}`;
+  const pageTitle = title ? `${title} | ${BRAND.name}` : BRAND.seoTitle;
   const desc = description || BRAND.description;
   const url = `${BRAND.url}${path}`;
+  const ogImage = image || `${BRAND.url}/og-image.png`;
 
   useEffect(() => {
     document.title = pageTitle;
+    setCanonical(url);
     setMeta('description', desc);
+    setMeta('og:type', 'website');
+    setMeta('og:site_name', BRAND.name);
+    setMeta('og:locale', 'en');
     setMeta('og:title', pageTitle);
     setMeta('og:description', desc);
     setMeta('og:url', url);
-    setMeta('og:image', image || '');
+    setMeta('og:image', ogImage);
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:title', pageTitle);
     setMeta('twitter:description', desc);
-  }, [pageTitle, desc, url, image]);
+    setMeta('twitter:image', ogImage);
+  }, [pageTitle, desc, url, ogImage]);
 
   return null;
 }

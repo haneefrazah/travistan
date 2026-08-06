@@ -1,9 +1,10 @@
 export const BRAND = {
   name: 'Travistan',
   tagline: 'Know Before You Go.',
+  seoTitle: 'Travistan | Live Road Updates & Verified Local Guides in Gilgit Baltistan',
   description:
-    'Real-time road updates and verified local guides and travel agencies across Northern Pakistan.',
-  url: 'https://travistan.com',
+    'Travistan is a tourism platform for Gilgit Baltistan featuring live road updates, verified local guides, travel planning, and authentic local experiences.',
+  url: 'https://travistanpk.com',
 };
 
 export const ROAD_STATUS = {
