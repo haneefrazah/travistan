@@ -1,4 +1,7 @@
+import clarity from '@microsoft/clarity';
+
 const GA_MEASUREMENT_ID = 'G-7Q4X7FSDDE';
+const CLARITY_PROJECT_ID = 'xy8oowam0a';
 const IS_PRODUCTION = import.meta.env.PROD;
 
 let loaded = false;
@@ -6,6 +9,8 @@ let loaded = false;
 export function initAnalytics() {
   if (!IS_PRODUCTION || loaded) return;
   loaded = true;
+
+  clarity.init(CLARITY_PROJECT_ID);
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
@@ -21,6 +26,9 @@ export function initAnalytics() {
 }
 
 export function trackPageView(path) {
+  if (IS_PRODUCTION) {
+    clarity.event('page_view');
+  }
   if (!IS_PRODUCTION || typeof window.gtag !== 'function') return;
   window.gtag('event', 'page_view', {
     page_path: path,
