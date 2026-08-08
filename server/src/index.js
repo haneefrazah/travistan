@@ -5,7 +5,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
-import { connectDB, configureDns } from './config/db.js';
+import { getDb, configureDns } from './config/db.js';
 import roadsRouter from './routes/roads.js';
 import guidesRouter from './routes/guides.js';
 import authRouter from './routes/auth.js';
@@ -89,32 +89,37 @@ if (fs.existsSync(distDir)) {
 app.use(notFound);
 app.use(errorHandler);
 
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
 const uri = process.env.MONGODB_URI;
-if (uri && !uri.includes('<user>')) {
-  const RETRY_MS = 15000;
-  async function connectWithRetry() {
-    try {
-      await connectDB(uri);
-    } catch (err) {
-      const reason = err && err.reason;
-      let hostErrors = '';
-      if (reason && reason.errors) {
-        const entries =
-          reason.errors instanceof Map ? [...reason.errors.entries()] : Object.entries(reason.errors);
-        hostErrors = JSON.stringify(entries.map(([k, v]) => [k, v && v.message]));
+if (isDirectRun) {
+  if (uri && !uri.includes('<user>')) {
+    const RETRY_MS = 15000;
+    async function connectWithRetry() {
+      try {
+        await getDb();
+      } catch (err) {
+        const reason = err && err.reason;
+        let hostErrors = '';
+        if (reason && reason.errors) {
+          const entries =
+            reason.errors instanceof Map ? [...reason.errors.entries()] : Object.entries(reason.errors);
+          hostErrors = JSON.stringify(entries.map(([k, v]) => [k, v && v.message]));
+        }
+        console.warn(`MongoDB connection failed (${err.message}). ${hostErrors} Retrying in ${RETRY_MS / 1000}s...`);
+        setTimeout(connectWithRetry, RETRY_MS);
       }
-      console.warn(`MongoDB connection failed (${err.message}). ${hostErrors} Retrying in ${RETRY_MS / 1000}s...`);
-      setTimeout(connectWithRetry, RETRY_MS);
     }
+    connectWithRetry();
+    console.log('Connecting to MongoDB (public routes serve sample data until connected)...');
+  } else {
+    console.log('MongoDB not configured — public routes will serve sample data.');
+    console.log('Set MONGODB_URI in server/.env and run `npm run seed` for live data.');
   }
-  connectWithRetry();
-  console.log('Connecting to MongoDB (public routes serve sample data until connected)...');
 } else {
-  console.log('MongoDB not configured — public routes will serve sample data.');
-  console.log('Set MONGODB_URI in server/.env and run `npm run seed` for live data.');
+  console.log('Running as a serverless function — MongoDB connects on demand per request.');
 }
 
-const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isDirectRun) {
   app.listen(PORT, () => {
     console.log(`Travistan API running on http://localhost:${PORT}`);

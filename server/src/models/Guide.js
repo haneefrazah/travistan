@@ -19,6 +19,20 @@ const guideSchema = new mongoose.Schema(
     gallery: { type: [String], default: [] },
     phone: { type: String, default: '' },
     whatsapp: { type: String, default: '' },
+    buttons: {
+      type: [
+        {
+          label: { type: String, default: '' },
+          type: { type: String, enum: ['whatsapp', 'call', 'custom'], default: 'whatsapp' },
+          message: { type: String, default: '' },
+          href: { type: String, default: '' },
+          icon: { type: String, default: 'whatsapp' },
+          color: { type: String, default: 'whatsapp' },
+          enabled: { type: Boolean, default: true },
+        },
+      ],
+      default: [],
+    },
     featured: { type: Boolean, default: false },
     active: { type: Boolean, default: true },
   },

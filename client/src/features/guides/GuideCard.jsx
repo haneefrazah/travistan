@@ -5,7 +5,8 @@ import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import Badge from '../../components/ui/Badge';
 import { fadeInUp } from '../../lib/motion';
-import { whatsappUrl, bookingMessage } from '../../lib/whatsapp';
+import { getEffectiveButtons } from '../../lib/buttons';
+import { ButtonIcon } from '../../components/ui/ButtonIcons';
 
 export function StarRating({ rating, size = 'w-4 h-4' }) {
   return (
@@ -93,22 +94,19 @@ export default function GuideCard({ guide, compact = false }) {
             )}
           </p>
 
-          <div className={`grid gap-2 mt-4 ${compact ? 'grid-cols-1' : 'grid-cols-3'}`}>
-            <Button
-              as="a"
-              href={whatsappUrl(guide.whatsapp, bookingMessage(guide.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="whatsapp"
-              size="sm"
-            >
-              {t('guides.whatsapp')}
-            </Button>
-            {!compact && guide.phone && (
-              <Button as="a" href={`tel:${guide.phone}`} variant="outline" size="sm">
-                {t('guides.call')}
+          <div className={`flex flex-wrap gap-2 mt-4 ${compact ? 'flex-col' : ''}`}>
+            {getEffectiveButtons(guide).map((btn) => (
+              <Button
+                key={btn.id}
+                as="a"
+                href={btn.href}
+                {...(btn.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                variant={btn.color}
+                size="sm"
+              >
+                <ButtonIcon name={btn.icon} /> {btn.label || t(btn.labelKey)}
               </Button>
-            )}
+            ))}
             <Button as={Link} to={`/guides/${guide.slug}`} variant="primary" size="sm">
               {t('guides.viewProfile')}
             </Button>

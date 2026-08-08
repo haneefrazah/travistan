@@ -1,17 +1,27 @@
 import { Router } from 'express';
-import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import Road from '../models/Road.js';
 import Guide from '../models/Guide.js';
 import Review from '../models/Review.js';
 import Admin from '../models/Admin.js';
 import { requireAdmin } from '../middleware/verifyAdmin.js';
+import { getDb } from '../config/db.js';
 import { slugify } from '../utils/slug.js';
 
 const router = Router();
+router.use(requireDb);
 router.use(requireAdmin);
 
-const dbReady = () => mongoose.connection.readyState === 1;
+async function requireDb(req, res, next) {
+  try {
+    await getDb();
+    next();
+  } catch {
+    res
+      .status(503)
+      .json({ message: 'Database unavailable. Check that MONGODB_URI is configured and reachable.' });
+  }
+}
 
 const ROAD_FIELDS = [
   'name', 'slug', 'status', 'weather', 'reason',
@@ -21,7 +31,7 @@ const ROAD_FIELDS = [
 const GUIDE_FIELDS = [
   'name', 'slug', 'type', 'photoUrl', 'location', 'languages',
   'experienceYears', 'specialization', 'pricePerConsultation', 'bio',
-  'services', 'availability', 'gallery', 'phone', 'whatsapp',
+  'services', 'availability', 'gallery', 'phone', 'whatsapp', 'buttons',
   'featured', 'active',
 ];
 
@@ -31,15 +41,6 @@ function pick(obj, keys) {
     if (obj[key] !== undefined) out[key] = obj[key];
   }
   return out;
-}
-
-function ensureDb() {
-  if (!dbReady()) {
-    const err = new Error('Database not configured. Add MONGODB_URI to server/.env and run npm run seed.');
-    err.status = 503;
-    return err;
-  }
-  return null;
 }
 
 router.post('/change-password', async (req, res, next) => {
@@ -74,8 +75,6 @@ async function recomputeGuideRating(guideSlug) {
 
 router.get('/reviews', async (_req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const reviews = await Review.find().sort({ createdAt: -1 }).lean();
     const guides = await Guide.find().select('name slug').lean();
     const nameBySlug = new Map(guides.map((g) => [g.slug, g.name]));
@@ -93,8 +92,6 @@ router.get('/reviews', async (_req, res, next) => {
 
 router.post('/reviews/:id/approve', async (req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const review = await Review.findByIdAndUpdate(
       req.params.id,
       { approved: true },
@@ -110,8 +107,6 @@ router.post('/reviews/:id/approve', async (req, res, next) => {
 
 router.delete('/reviews/:id', async (req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const review = await Review.findByIdAndDelete(req.params.id);
     if (!review) return res.status(404).json({ message: 'Review not found' });
     await recomputeGuideRating(review.guideId);
@@ -123,8 +118,6 @@ router.delete('/reviews/:id', async (req, res, next) => {
 
 router.get('/guides', async (_req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const guides = await Guide.find().sort({ featured: -1, createdAt: -1 });
     res.json(guides);
   } catch (err) {
@@ -134,8 +127,6 @@ router.get('/guides', async (_req, res, next) => {
 
 router.get('/analytics', async (_req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
 
     const [roads, guides, reviews] = await Promise.all([
       Road.find().lean(),
@@ -166,8 +157,6 @@ router.get('/analytics', async (_req, res, next) => {
 
 router.post('/roads', async (req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const data = pick(req.body, ROAD_FIELDS);
     data.slug = slugify(data.slug || data.name);
     const road = await Road.create({ ...data, lastUpdated: new Date() });
@@ -179,8 +168,6 @@ router.post('/roads', async (req, res, next) => {
 
 router.put('/roads/:id', async (req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const data = pick(req.body, ROAD_FIELDS);
     if (data.slug) data.slug = slugify(data.slug);
     const road = await Road.findByIdAndUpdate(
@@ -197,8 +184,6 @@ router.put('/roads/:id', async (req, res, next) => {
 
 router.delete('/roads/:id', async (req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const road = await Road.findByIdAndDelete(req.params.id);
     if (!road) return res.status(404).json({ message: 'Road not found' });
     res.status(204).end();
@@ -209,8 +194,6 @@ router.delete('/roads/:id', async (req, res, next) => {
 
 router.post('/guides', async (req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const data = pick(req.body, GUIDE_FIELDS);
     data.slug = slugify(data.slug || data.name);
     const guide = await Guide.create(data);
@@ -222,8 +205,6 @@ router.post('/guides', async (req, res, next) => {
 
 router.put('/guides/:id', async (req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const data = pick(req.body, GUIDE_FIELDS);
     if (data.slug) data.slug = slugify(data.slug);
     const guide = await Guide.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
@@ -236,8 +217,6 @@ router.put('/guides/:id', async (req, res, next) => {
 
 router.delete('/guides/:id', async (req, res, next) => {
   try {
-    const err = ensureDb();
-    if (err) return next(err);
     const guide = await Guide.findByIdAndDelete(req.params.id);
     if (!guide) return res.status(404).json({ message: 'Guide not found' });
     await Review.deleteMany({ guideId: guide.slug });

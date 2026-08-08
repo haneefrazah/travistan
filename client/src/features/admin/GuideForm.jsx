@@ -3,6 +3,36 @@ import { useTranslation } from 'react-i18next';
 import Modal from '../../components/ui/Modal';
 import Button from '../../components/ui/Button';
 import { Field, Input, Select, Textarea } from '../../components/ui/Fields';
+import { BUTTON_ICON_OPTIONS } from '../../components/ui/ButtonIcons';
+
+function uid() {
+  return `btn-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+const emptyButton = () => ({
+  id: uid(),
+  label: '',
+  type: 'whatsapp',
+  message: '',
+  href: '',
+  icon: 'whatsapp',
+  color: 'whatsapp',
+  enabled: true,
+});
+
+const BUTTON_TYPES = [
+  { value: 'whatsapp', label: 'WhatsApp' },
+  { value: 'call', label: 'Call' },
+  { value: 'custom', label: 'Custom link' },
+];
+
+const BUTTON_COLORS = [
+  { value: 'whatsapp', label: 'WhatsApp green' },
+  { value: 'accent', label: 'Gold' },
+  { value: 'primary', label: 'Dark' },
+  { value: 'secondary', label: 'Blue' },
+  { value: 'outline', label: 'Outline' },
+];
 
 const emptyGuide = {
   name: '',
@@ -18,6 +48,7 @@ const emptyGuide = {
   availability: '',
   phone: '',
   whatsapp: '',
+  buttons: [],
   featured: false,
   active: true,
 };
@@ -38,6 +69,16 @@ function toFormData(guide) {
     availability: guide.availability || '',
     phone: guide.phone || '',
     whatsapp: guide.whatsapp || '',
+    buttons: (guide.buttons || []).map((b) => ({
+      id: b.id || uid(),
+      label: b.label || '',
+      type: b.type || 'whatsapp',
+      message: b.message || '',
+      href: b.href || '',
+      icon: b.icon || 'whatsapp',
+      color: b.color || 'whatsapp',
+      enabled: b.enabled !== false,
+    })),
     featured: !!guide.featured,
     active: guide.active !== false,
   };
@@ -64,6 +105,32 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
+  function setButton(id, patch) {
+    setForm((prev) => ({
+      ...prev,
+      buttons: prev.buttons.map((b) => (b.id === id ? { ...b, ...patch } : b)),
+    }));
+  }
+
+  function addButton() {
+    setForm((prev) => ({ ...prev, buttons: [...prev.buttons, emptyButton()] }));
+  }
+
+  function removeButton(id) {
+    setForm((prev) => ({ ...prev, buttons: prev.buttons.filter((b) => b.id !== id) }));
+  }
+
+  function moveButton(id, dir) {
+    setForm((prev) => {
+      const buttons = [...prev.buttons];
+      const i = buttons.findIndex((b) => b.id === id);
+      const j = i + dir;
+      if (i < 0 || j < 0 || j >= buttons.length) return prev;
+      [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
+      return { ...prev, buttons };
+    });
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     if (!form.name.trim()) {
@@ -79,6 +146,7 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
     try {
       const payload = {
         ...form,
+        buttons: form.buttons.map(({ id, ...rest }) => rest),
         languages: form.languages
           .split(',')
           .map((s) => s.trim())
@@ -162,6 +230,87 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
           <Field label="WhatsApp" hint="Digits only, no +. e.g. 923001234567">
             <Input required value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} placeholder="923001234567" />
           </Field>
+        </div>
+
+        <div className="border border-gray-200 rounded-xl p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-semibold text-gray-700">Contact buttons</label>
+            <Button type="button" variant="outline" size="sm" onClick={addButton}>
+              + Add button
+            </Button>
+          </div>
+          <p className="text-xs text-gray-400">
+            Buttons shown on this guide's profile and card. Leave the list empty to use the default set.
+          </p>
+
+          {form.buttons.length === 0 ? (
+            <p className="text-sm text-gray-400 py-2">No custom buttons — defaults will be shown.</p>
+          ) : (
+            form.buttons.map((b, i) => (
+              <div key={b.id} className="border border-gray-100 rounded-lg p-3 space-y-3 bg-gray-50/50">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-gray-500">Button {i + 1}</span>
+                  <div className="flex items-center gap-1">
+                    <Button type="button" variant="ghost" size="sm" onClick={() => moveButton(b.id, -1)} disabled={i === 0}>
+                      ↑
+                    </Button>
+                    <Button type="button" variant="ghost" size="sm" onClick={() => moveButton(b.id, 1)} disabled={i === form.buttons.length - 1}>
+                      ↓
+                    </Button>
+                    <Button type="button" variant="danger" size="sm" onClick={() => removeButton(b.id)}>
+                      ✕
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <Field label="Label">
+                    <Input value={b.label} onChange={(e) => setButton(b.id, { label: e.target.value })} placeholder="e.g. Book on WhatsApp" />
+                  </Field>
+                  <Field label="Type">
+                    <Select value={b.type} onChange={(e) => setButton(b.id, { type: e.target.value })}>
+                      {BUTTON_TYPES.map((o) => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
+                    </Select>
+                  </Field>
+                </div>
+
+                {b.type === 'whatsapp' && (
+                  <Field label="WhatsApp message" hint="Use {name} for the guide's name. Leave empty for a generic message.">
+                    <Textarea rows={2} value={b.message} onChange={(e) => setButton(b.id, { message: e.target.value })} placeholder="Hi {name}, I found you on Travistan..." />
+                  </Field>
+                )}
+
+                {b.type === 'custom' && (
+                  <Field label="Link URL">
+                    <Input value={b.href} onChange={(e) => setButton(b.id, { href: e.target.value })} placeholder="https://..." />
+                  </Field>
+                )}
+
+                <div className="grid sm:grid-cols-3 gap-3">
+                  <Field label="Icon">
+                    <Select value={b.icon} onChange={(e) => setButton(b.id, { icon: e.target.value })}>
+                      {BUTTON_ICON_OPTIONS.map((o) => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
+                    </Select>
+                  </Field>
+                  <Field label="Color">
+                    <Select value={b.color} onChange={(e) => setButton(b.id, { color: e.target.value })}>
+                      {BUTTON_COLORS.map((o) => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
+                    </Select>
+                  </Field>
+                  <label className="flex items-center gap-2 text-sm text-gray-700 pt-6">
+                    <input type="checkbox" checked={b.enabled} onChange={(e) => setButton(b.id, { enabled: e.target.checked })} className="w-4 h-4" />
+                    Enabled
+                  </label>
+                </div>
+              </div>
+            ))
+          )}
         </div>
 
         <div className="flex gap-6">

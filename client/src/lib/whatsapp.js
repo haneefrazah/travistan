@@ -9,3 +9,10 @@ export function bookingMessage(name) {
 export function consultMessage(name) {
   return `Hi ${name}, I found you on Travistan and would like to plan my trip to Northern Pakistan. Could you help me with an itinerary and budget? My travel dates and preferences are below.`;
 }
+
+export function fillTemplate(template, name) {
+  return (template || '').replace(/\{name\}/g, name);
+}
+
+export const BOOKING_TEMPLATE = bookingMessage('{name}');
+export const CONSULT_TEMPLATE = consultMessage('{name}');
