@@ -46,6 +46,7 @@ const emptyGuide = {
   bio: '',
   services: '',
   availability: '',
+  gallery: [],
   phone: '',
   whatsapp: '',
   buttons: [],
@@ -67,6 +68,7 @@ function toFormData(guide) {
     bio: guide.bio || '',
     services: (guide.services || []).join(', '),
     availability: guide.availability || '',
+    gallery: (guide.gallery || []).filter(Boolean),
     phone: guide.phone || '',
     whatsapp: guide.whatsapp || '',
     buttons: (guide.buttons || []).map((b) => ({
@@ -93,6 +95,7 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
   const [form, setForm] = useState(toFormData(guide));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [galleryInput, setGalleryInput] = useState('');
 
   useEffect(() => {
     if (isOpen) {
@@ -129,6 +132,20 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
       [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
       return { ...prev, buttons };
     });
+  }
+
+  function addGalleryImages() {
+    const urls = galleryInput
+      .split(/[\n,]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (urls.length === 0) return;
+    setForm((prev) => ({ ...prev, gallery: [...prev.gallery, ...urls] }));
+    setGalleryInput('');
+  }
+
+  function removeGalleryImage(url) {
+    setForm((prev) => ({ ...prev, gallery: prev.gallery.filter((u) => u !== url) }));
   }
 
   async function handleSubmit(e) {
@@ -191,6 +208,43 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
         <Field label="Photo URL">
           <Input value={form.photoUrl} onChange={(e) => set('photoUrl', e.target.value)} placeholder="https://..." />
         </Field>
+
+        <div className="border border-gray-200 rounded-xl p-4 space-y-3">
+          <label className="text-sm font-semibold text-gray-700">Gallery</label>
+          <p className="text-xs text-gray-400">
+            Photos shown in the gallery on this guide's profile. Add image URLs (one per line or comma separated).
+          </p>
+          <div className="flex gap-2">
+            <Textarea
+              rows={2}
+              value={galleryInput}
+              onChange={(e) => setGalleryInput(e.target.value)}
+              placeholder="https://example.com/photo1.jpg&#10;https://example.com/photo2.jpg"
+            />
+            <Button type="button" variant="outline" size="sm" onClick={addGalleryImages} className="shrink-0 self-start">
+              Add
+            </Button>
+          </div>
+          {form.gallery.length > 0 ? (
+            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+              {form.gallery.map((url, i) => (
+                <div key={url} className="relative group rounded-lg overflow-hidden border border-gray-200">
+                  <img src={url} alt={`Gallery ${i + 1}`} className="w-full h-20 object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => removeGalleryImage(url)}
+                    aria-label={`Remove image ${i + 1}`}
+                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-gray-400 py-2">No gallery images yet.</p>
+          )}
+        </div>
 
         <div className="grid sm:grid-cols-3 gap-4">
           <div>

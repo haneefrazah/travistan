@@ -1,4 +1,4 @@
-import { whatsappUrl, fillTemplate, BOOKING_TEMPLATE, CONSULT_TEMPLATE } from './whatsapp';
+import { whatsappUrl, fillTemplate, BOOKING_TEMPLATE } from './whatsapp';
 
 const DEFAULT_BUTTONS = [
   {
@@ -7,13 +7,6 @@ const DEFAULT_BUTTONS = [
     message: BOOKING_TEMPLATE,
     icon: 'whatsapp',
     color: 'whatsapp',
-  },
-  {
-    labelKey: 'guides.consultOnWhatsApp',
-    type: 'whatsapp',
-    message: CONSULT_TEMPLATE,
-    icon: 'whatsapp',
-    color: 'accent',
   },
   {
     labelKey: 'guides.call',
