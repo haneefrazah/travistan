@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { NAV_LINKS } from '../../lib/constants';
+import { FacebookIcon, InstagramIcon } from '../ui/ButtonIcons';
+
+const SOCIAL_LINKS = [
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61577425857109', Icon: FacebookIcon },
+  { label: 'Instagram', href: 'https://www.instagram.com/travistanpk', Icon: InstagramIcon },
+];
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -20,6 +26,24 @@ export default function Footer() {
               <span className="text-xl font-bold text-white">Travistan</span>
             </div>
             <p className="text-sm text-white/60">{t('footer.tagline')}</p>
+
+            <div className="mt-4">
+              <h4 className="text-sm font-semibold text-white mb-3">{t('footer.followUs')}</h4>
+              <div className="flex gap-3">
+                {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-white/70 hover:bg-white/20 hover:text-white transition-colors"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div>
