@@ -11,10 +11,14 @@ export default function Hero() {
     <section className="relative">
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80"
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80&auto=format&fit=crop"
+          srcSet="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=480&q=70&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=75&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80&auto=format&fit=crop 1920w"
+          sizes="100vw"
           alt=""
           className="w-full h-full object-cover"
           loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-karakoram/80 via-karakoram/60 to-karakoram/40" />
       </div>
