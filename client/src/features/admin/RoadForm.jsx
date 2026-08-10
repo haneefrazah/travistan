@@ -8,7 +8,6 @@ import { ROAD_STATUS_ORDER, REGIONS } from '../../lib/constants';
 const emptyRoad = {
   name: '',
   status: 'open',
-  weather: '',
   reason: '',
   estimatedReopening: '',
   alternativeRoute: '',
@@ -21,7 +20,6 @@ function toFormData(road) {
   return {
     name: road.name || '',
     status: road.status || 'open',
-    weather: road.weather || '',
     reason: road.reason || '',
     estimatedReopening: road.estimatedReopening ? road.estimatedReopening.slice(0, 10) : '',
     alternativeRoute: road.alternativeRoute || '',
@@ -97,9 +95,6 @@ export default function RoadForm({ isOpen, onClose, road, onSave }) {
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">
-          <Field label="Weather">
-            <Input value={form.weather} onChange={(e) => set('weather', e.target.value)} placeholder="Clear, 18°C" />
-          </Field>
           <Field label={t('roadStatus.reopening')}>
             <Input
               type="date"

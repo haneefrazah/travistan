@@ -24,7 +24,7 @@ async function requireDb(req, res, next) {
 }
 
 const ROAD_FIELDS = [
-  'name', 'slug', 'status', 'weather', 'reason',
+  'name', 'slug', 'status', 'reason',
   'estimatedReopening', 'alternativeRoute', 'region', 'order',
 ];
 

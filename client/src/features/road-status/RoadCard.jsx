@@ -44,12 +44,6 @@ export default function RoadCard({ road }) {
           {t('roadStatus.lastUpdated')}: {formatDate(road.lastUpdated)}
         </div>
 
-        {road.weather && (
-          <p className="text-sm text-gray-600 mb-2">
-            <span className="font-medium">{t('roadStatus.weather')}:</span> {road.weather}
-          </p>
-        )}
-
         {road.reason && <p className="text-sm text-gray-600 mb-4">{road.reason}</p>}
 
         <div className="mt-auto space-y-2 pt-3 border-t border-gray-100">

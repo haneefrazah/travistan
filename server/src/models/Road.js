@@ -6,7 +6,6 @@ const roadSchema = new mongoose.Schema(
     slug: { type: String, required: true, unique: true, trim: true },
     status: { type: String, enum: ['open', 'caution', 'closed'], default: 'open', index: true },
     lastUpdated: { type: Date, default: Date.now },
-    weather: { type: String, default: '' },
     reason: { type: String, default: '' },
     estimatedReopening: { type: Date, default: null },
     alternativeRoute: { type: String, default: '' },
