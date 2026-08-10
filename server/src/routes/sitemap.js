@@ -2,6 +2,7 @@ import { Router } from 'express';
 import mongoose from 'mongoose';
 import Guide from '../models/Guide.js';
 import { sampleGuides } from '../seed/sampleData.js';
+import { getDb } from '../config/db.js';
 
 const router = Router();
 const dbReady = () => mongoose.connection.readyState === 1;
@@ -45,6 +46,8 @@ function buildSitemap(guides) {
 export const sitemapHandler = async (_req, res, next) => {
   try {
     let guides = [];
+
+    await getDb().catch(() => {});
 
     if (!dbReady()) {
       guides = sampleGuides.filter((g) => g.active);

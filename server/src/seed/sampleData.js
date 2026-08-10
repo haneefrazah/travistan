@@ -75,8 +75,8 @@ export const sampleRoads = [
 
 export const sampleGuides = [
   {
-    name: 'Ali Hassan',
-    slug: 'ali-hassan',
+    name: 'Haneef Raza',
+    slug: 'haneef-raza',
     type: 'guide',
     photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
     location: 'Hunza Valley',
@@ -86,7 +86,7 @@ export const sampleGuides = [
     reviewCount: 47,
     specialization: 'Trekking & Cultural Tours',
     pricePerConsultation: 2500,
-    bio: 'Born and raised in Karimabad, Ali has guided hundreds of trekkers through the Karakoram. Specializes in multi-day treks to Rakaposhi Base Camp and cultural immersion in Hunza villages.',
+    bio: 'Born and raised in Karimabad, Haneef has guided hundreds of trekkers through the Karakoram. Specializes in multi-day treks to Rakaposhi Base Camp and cultural immersion in Hunza villages.',
     services: ['Multi-day trekking', 'Cultural tours', 'Photography tours', 'Homestay arrangements'],
     availability: 'Available May–October',
     gallery: [
@@ -292,8 +292,8 @@ export const sampleGuides = [
     active: true,
   },
   {
-    name: 'Karakoram Expeditions',
-    slug: 'karakoram-expeditions',
+    name: 'Haxwing Expeditions',
+    slug: 'haxwing-expeditions',
     type: 'agency',
     photoUrl: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=400&fit=crop',
     location: 'Hunza Valley',
@@ -381,8 +381,8 @@ export const sampleGuides = [
 ];
 
 export const sampleReviews = {
-  'ali-hassan': [
-    { author: 'James W.', rating: 5, text: 'Ali made our Rakaposhi trek unforgettable. His local knowledge is unmatched.', createdAt: '2026-06-15' },
+  'haneef-raza': [
+    { author: 'James W.', rating: 5, text: 'Haneef made our Rakaposhi trek unforgettable. His local knowledge is unmatched.', createdAt: '2026-06-15' },
     { author: 'Priya S.', rating: 5, text: 'Professional, friendly, and incredibly knowledgeable about Hunza culture.', createdAt: '2026-05-20' },
   ],
   'fatima-khan': [
@@ -391,7 +391,7 @@ export const sampleReviews = {
   'imran-shah': [
     { author: 'Marco B.', rating: 4, text: 'Great road trip planner. Saved us hours with his route advice.', createdAt: '2026-06-28' },
   ],
-  'karakoram-expeditions': [
+  'haxwing-expeditions': [
     { author: 'Sophie L.', rating: 5, text: 'Everything arranged perfectly — transport, hotels, permits. Stress-free honeymoon in Hunza.', createdAt: '2026-07-10' },
     { author: 'David T.', rating: 5, text: 'Handled our K2 trek logistics flawlessly. Highly recommended.', createdAt: '2026-06-20' },
   ],

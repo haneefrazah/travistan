@@ -4,9 +4,12 @@ import rateLimit from 'express-rate-limit';
 import Guide from '../models/Guide.js';
 import Review from '../models/Review.js';
 import { sampleGuides, sampleReviews } from '../seed/sampleData.js';
+import { getDb } from '../config/db.js';
 
 const router = Router();
 const dbReady = () => mongoose.connection.readyState === 1;
+
+const ensureDb = () => getDb().catch(() => {});
 
 const reviewLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
@@ -19,6 +22,8 @@ const reviewLimiter = rateLimit({
 router.get('/', async (req, res, next) => {
   try {
     const { type } = req.query;
+
+    await ensureDb();
 
     if (!dbReady()) {
       let data = sampleGuides.filter((g) => g.active);
@@ -39,6 +44,8 @@ router.get('/', async (req, res, next) => {
 router.get('/:slug', async (req, res, next) => {
   try {
     const { slug } = req.params;
+
+    await ensureDb();
 
     if (!dbReady()) {
       const guide = sampleGuides.find((g) => g.slug === slug && g.active);
