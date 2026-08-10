@@ -19,8 +19,13 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: BRAND.name,
+    alternateName: 'Travistan PK',
     description: BRAND.description,
     url: BRAND.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${BRAND.url}/favicon-96x96.png`,
+    },
   };
 
   return (
