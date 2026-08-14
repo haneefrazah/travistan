@@ -30,14 +30,15 @@ function formatDateOnly(iso) {
 
 export default function RoadCard({ road }) {
   const { t } = useTranslation();
-  const status = ROAD_STATUS[road.status] || ROAD_STATUS.caution;
+  const statusKey = ROAD_STATUS[road.status] ? road.status : 'caution';
+  const status = ROAD_STATUS[statusKey];
 
   return (
     <motion.div variants={fadeInUp}>
       <Card hover className="p-6 h-full flex flex-col">
         <div className="flex items-start justify-between gap-3 mb-3">
           <h3 className="text-lg font-bold text-karakoram leading-snug">{road.name}</h3>
-          <Badge className={`shrink-0 ${status.classes}`}>{t(`status.${road.status}`)}</Badge>
+          <Badge className={`shrink-0 ${status.classes}`}>{t(`status.${statusKey}`)}</Badge>
         </div>
 
         <div className="text-xs text-gray-400 mb-4">

@@ -27,7 +27,7 @@ export function RoadSearch({ value, onChange }) {
   );
 }
 
-export default function RoadFilters({ statusFilter, setStatusFilter, regionFilter, setRegionFilter, regions }) {
+export default function RoadFilters({ statusFilter, setStatusFilter, regionFilter, setRegionFilter, regions = [] }) {
   const { t } = useTranslation();
 
   return (

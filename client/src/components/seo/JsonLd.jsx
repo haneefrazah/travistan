@@ -11,7 +11,7 @@ export default function JsonLd({ data }) {
     return () => {
       document.getElementById(id)?.remove();
     };
-  }, [data]);
+  }, [JSON.stringify(data)]);
 
   return null;
 }

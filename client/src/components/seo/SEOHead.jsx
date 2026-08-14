@@ -25,7 +25,8 @@ export default function SEOHead({ title, description, path = '/', image }) {
   const pageTitle = title ? `${title} | ${BRAND.name}` : BRAND.seoTitle;
   const desc = description || BRAND.description;
   const url = `${BRAND.url}${path}`;
-  const ogImage = image || `${BRAND.url}/og-image.png`;
+  const ogImage =
+    image && !image.startsWith('data:') ? image : `${BRAND.url}/og-image.png`;
 
   useEffect(() => {
     document.title = pageTitle;

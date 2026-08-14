@@ -121,7 +121,7 @@ export default function GuideProfilePage() {
     '@type': isAgency ? 'TravelAgency' : 'TouristGuide',
     name: guide.name,
     description: guide.bio,
-    image: guide.photoUrl,
+    image: guide.photoUrl && !guide.photoUrl.startsWith('data:') ? guide.photoUrl : undefined,
     address: { '@type': 'PostalAddress', addressLocality: guide.location },
     aggregateRating: guide.reviewCount
       ? { '@type': 'AggregateRating', ratingValue: guide.rating, reviewCount: guide.reviewCount }
