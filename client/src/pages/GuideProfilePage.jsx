@@ -206,24 +206,6 @@ export default function GuideProfilePage() {
               </Card>
             )}
 
-            {/* Gallery */}
-            {(guide.gallery || []).length > 0 && (
-              <Card className="p-6">
-                <h2 className="text-lg font-bold text-karakoram mb-3">{t('guides.gallery')}</h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {guide.gallery.map((img, i) => (
-                    <img
-                      key={i}
-                      src={img}
-                      alt={`${guide.name} ${i + 1}`}
-                      loading="lazy"
-                      className="w-full h-40 object-cover rounded-xl"
-                    />
-                  ))}
-                </div>
-              </Card>
-            )}
-
             {/* Reviews */}
             <Card className="p-6">
               <h2 className="text-lg font-bold text-karakoram mb-4">

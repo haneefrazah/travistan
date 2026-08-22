@@ -4,9 +4,7 @@ import Modal from '../../components/ui/Modal';
 import Button from '../../components/ui/Button';
 import { Field, Input, Select, Textarea } from '../../components/ui/Fields';
 import { BUTTON_ICON_OPTIONS } from '../../components/ui/ButtonIcons';
-import { filesToDataUrls, fileToResizedDataUrl, estimateDataUrlBytes } from '../../lib/imageUpload';
-
-const GALLERY_SIZE_LIMIT = 3.5 * 1024 * 1024;
+import { fileToResizedDataUrl } from '../../lib/imageUpload';
 
 function uid() {
   return `btn-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -49,7 +47,6 @@ const emptyGuide = {
   bio: '',
   services: '',
   availability: '',
-  gallery: [],
   phone: '',
   whatsapp: '',
   buttons: [],
@@ -71,7 +68,6 @@ function toFormData(guide) {
     bio: guide.bio || '',
     services: (guide.services || []).join(', '),
     availability: guide.availability || '',
-    gallery: (guide.gallery || []).filter(Boolean),
     phone: guide.phone || '',
     whatsapp: guide.whatsapp || '',
     buttons: (guide.buttons || []).map((b) => ({
@@ -99,9 +95,7 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [uploading, setUploading] = useState(false);
-  const [repoPath, setRepoPath] = useState('');
   const photoInputRef = useRef(null);
-  const galleryInputRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -154,44 +148,6 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
       setUploading(false);
     }
   }
-
-  async function handleGalleryFiles(files) {
-    const fileList = Array.from(files || []);
-    if (fileList.length === 0) return;
-    setUploading(true);
-    try {
-      const converted = await filesToDataUrls(fileList);
-      if (converted.length === 0) {
-        setError('No valid image files were selected.');
-        return;
-      }
-      setForm((prev) => ({
-        ...prev,
-        gallery: [...prev.gallery, ...converted.map((c) => c.dataUrl)],
-      }));
-      setError('');
-    } finally {
-      setUploading(false);
-    }
-  }
-
-  function handleGalleryDrop(e) {
-    e.preventDefault();
-    handleGalleryFiles(e.dataTransfer && e.dataTransfer.files);
-  }
-
-  function addRepoPath() {
-    const path = repoPath.trim();
-    if (!path) return;
-    setForm((prev) => ({ ...prev, gallery: [...prev.gallery, path] }));
-    setRepoPath('');
-  }
-
-  function removeGalleryImage(url) {
-    setForm((prev) => ({ ...prev, gallery: prev.gallery.filter((u) => u !== url) }));
-  }
-
-  const galleryBytes = form.gallery.reduce((sum, u) => sum + estimateDataUrlBytes(u), 0);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -288,80 +244,6 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
           <p className="text-xs text-gray-400 mt-1">Optional URL still works:</p>
           <Input value={form.photoUrl.startsWith('data:') ? '' : form.photoUrl} onChange={(e) => set('photoUrl', e.target.value)} placeholder="https://... or /uploads/guides/guide-name/photo.jpg" className="mt-1" />
         </Field>
-
-        <div className="border border-gray-200 rounded-xl p-4 space-y-3">
-          <label className="text-sm font-semibold text-gray-700">Gallery</label>
-          <p className="text-xs text-gray-400">
-            Photos shown in the gallery on this guide's profile. Two ways to add them:
-          </p>
-          <ul className="text-xs text-gray-400 list-disc pl-4 space-y-0.5">
-            <li>
-              <strong>Repo path</strong> (no MongoDB storage): drop files into{' '}
-              <code className="bg-gray-100 px-1 rounded">client/public/uploads/guides/&lt;guide&gt;/</code> in VS Code, push to GitHub, then enter{' '}
-              <code className="bg-gray-100 px-1 rounded">/uploads/guides/&lt;guide&gt;/photo.jpg</code> below.
-            </li>
-            <li>
-              <strong>Device upload</strong>: compressed and stored with the guide in MongoDB.
-            </li>
-          </ul>
-          <div className="flex gap-2">
-            <Input
-              value={repoPath}
-              onChange={(e) => setRepoPath(e.target.value)}
-              placeholder="/uploads/guides/guide-name/photo.jpg"
-            />
-            <Button type="button" variant="outline" size="sm" onClick={addRepoPath} className="shrink-0 self-start">
-              Add
-            </Button>
-          </div>
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={handleGalleryDrop}
-            className="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center cursor-pointer hover:border-mountain/40 transition-colors"
-            onClick={() => galleryInputRef.current && galleryInputRef.current.click()}
-          >
-            <input
-              ref={galleryInputRef}
-              type="file"
-              accept="image/*"
-              multiple
-              className="hidden"
-              onClick={(e) => e.stopPropagation()}
-              onChange={(e) => {
-                handleGalleryFiles(e.target.files);
-                e.target.value = '';
-              }}
-            />
-            <p className="text-sm text-gray-600">
-              {uploading ? 'Processing images…' : 'Click to choose photos or drop them here'}
-            </p>
-            <p className="text-xs text-gray-400 mt-1">You can select multiple images at once</p>
-          </div>
-          {galleryBytes > GALLERY_SIZE_LIMIT && (
-            <p className="text-xs text-red-600">
-              Uploaded gallery is about {Math.round(galleryBytes / 1024 / 1024)}MB. Keep it under ~3.5MB so it saves reliably.
-            </p>
-          )}
-          {form.gallery.length > 0 ? (
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-              {form.gallery.map((url, i) => (
-                <div key={`${url.slice(0, 24)}-${i}`} className="relative group rounded-lg overflow-hidden border border-gray-200">
-                  <img src={url} alt={`Gallery ${i + 1}`} className="w-full h-20 object-cover" />
-                  <button
-                    type="button"
-                    onClick={() => removeGalleryImage(url)}
-                    aria-label={`Remove image ${i + 1}`}
-                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                  >
-                    ✕
-                  </button>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="text-sm text-gray-400 py-2">No gallery images yet.</p>
-          )}
-        </div>
 
         <div className="grid sm:grid-cols-3 gap-4">
           <div>
