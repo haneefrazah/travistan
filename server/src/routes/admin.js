@@ -32,7 +32,7 @@ const GUIDE_FIELDS = [
   'name', 'slug', 'type', 'photoUrl', 'location', 'languages',
   'experienceYears', 'specialization', 'pricePerConsultation', 'bio',
   'services', 'availability', 'gallery', 'phone', 'whatsapp', 'buttons',
-  'featured', 'active',
+  'featured', 'active', 'order',
 ];
 
 function pick(obj, keys) {
@@ -118,7 +118,7 @@ router.delete('/reviews/:id', async (req, res, next) => {
 
 router.get('/guides', async (_req, res, next) => {
   try {
-    const guides = await Guide.find().sort({ featured: -1, createdAt: -1 });
+    const guides = await Guide.find().sort({ order: 1, featured: -1, createdAt: -1 });
     res.json(guides);
   } catch (err) {
     next(err);
@@ -210,6 +210,22 @@ router.put('/guides/:id', async (req, res, next) => {
     const guide = await Guide.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
     if (!guide) return res.status(404).json({ message: 'Guide not found' });
     res.json(guide);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.put('/guides/reorder', async (req, res, next) => {
+  try {
+    const { orderedIds } = req.body;
+    if (!Array.isArray(orderedIds)) {
+      return res.status(400).json({ message: 'orderedIds must be an array' });
+    }
+    const ops = orderedIds.map((id, index) => ({
+      updateOne: { filter: { _id: id }, update: { $set: { order: index } } },
+    }));
+    await Guide.bulkWrite(ops);
+    res.json({ message: 'Order updated' });
   } catch (err) {
     next(err);
   }

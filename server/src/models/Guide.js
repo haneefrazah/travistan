@@ -33,6 +33,7 @@ const guideSchema = new mongoose.Schema(
       ],
       default: [],
     },
+    order: { type: Number, default: 0 },
     featured: { type: Boolean, default: false },
     active: { type: Boolean, default: true },
   },

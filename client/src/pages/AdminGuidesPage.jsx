@@ -69,6 +69,21 @@ export default function AdminGuidesPage() {
     }
   }
 
+  async function moveGuide(index, direction) {
+    const newIndex = index + direction;
+    if (newIndex < 0 || newIndex >= guides.length) return;
+    const reordered = [...guides];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(newIndex, 0, moved);
+    setGuides(reordered);
+    try {
+      await api.reorderGuides(reordered.map((g) => g.id || g._id), token);
+    } catch (err) {
+      setError(err.message);
+      await load();
+    }
+  }
+
   function openAdd() {
     setEditing(null);
     setModalOpen(true);
@@ -103,11 +118,34 @@ export default function AdminGuidesPage() {
         <Card className="p-8 text-center text-gray-500">No listings yet. Add your first guide or agency.</Card>
       ) : (
         <div className="space-y-3">
-          {guides.map((guide) => {
+          {guides.map((guide, index) => {
             const isAgency = guide.type === 'agency';
             return (
               <Card key={guide.id || guide.slug} className="p-4 sm:p-5">
                 <div className="flex flex-col md:flex-row md:items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    <div className="flex flex-col">
+                      <Button
+                        onClick={() => moveGuide(index, -1)}
+                        variant="ghost"
+                        size="sm"
+                        disabled={index === 0}
+                        className="h-6 w-6 p-0 text-gray-400 hover:text-karakoram disabled:opacity-30"
+                      >
+                        &#9650;
+                      </Button>
+                      <Button
+                        onClick={() => moveGuide(index, 1)}
+                        variant="ghost"
+                        size="sm"
+                        disabled={index === guides.length - 1}
+                        className="h-6 w-6 p-0 text-gray-400 hover:text-karakoram disabled:opacity-30"
+                      >
+                        &#9660;
+                      </Button>
+                    </div>
+                  </div>
+
                   <div className="flex items-center gap-4 flex-1 min-w-0">
                     {guide.photoUrl ? (
                       <img src={guide.photoUrl} alt={guide.name} className="w-14 h-14 rounded-xl object-cover shrink-0" />

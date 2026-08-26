@@ -68,4 +68,6 @@ export const api = {
   updateGuide: (id, data, token) =>
     request(`/api/admin/guides/${id}`, { method: 'PUT', body: JSON.stringify(data), token }),
   deleteGuide: (id, token) => request(`/api/admin/guides/${id}`, { method: 'DELETE', token }),
+  reorderGuides: (orderedIds, token) =>
+    request('/api/admin/guides/reorder', { method: 'PUT', body: JSON.stringify({ orderedIds }), token }),
 };

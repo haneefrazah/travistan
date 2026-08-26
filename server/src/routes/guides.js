@@ -34,7 +34,7 @@ router.get('/', async (req, res, next) => {
     const filter = { active: true };
     if (type === 'guide' || type === 'agency') filter.type = type;
 
-    const guides = await Guide.find(filter).sort({ featured: -1, rating: -1 });
+    const guides = await Guide.find(filter).sort({ order: 1, featured: -1, rating: -1 });
     res.json(guides);
   } catch (err) {
     next(err);
