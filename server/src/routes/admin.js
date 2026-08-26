@@ -203,18 +203,6 @@ router.post('/guides', async (req, res, next) => {
   }
 });
 
-router.put('/guides/:id', async (req, res, next) => {
-  try {
-    const data = pick(req.body, GUIDE_FIELDS);
-    if (data.slug) data.slug = slugify(data.slug);
-    const guide = await Guide.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
-    if (!guide) return res.status(404).json({ message: 'Guide not found' });
-    res.json(guide);
-  } catch (err) {
-    next(err);
-  }
-});
-
 router.put('/guides/reorder', async (req, res, next) => {
   try {
     const { orderedIds } = req.body;
@@ -226,6 +214,18 @@ router.put('/guides/reorder', async (req, res, next) => {
     }));
     await Guide.bulkWrite(ops);
     res.json({ message: 'Order updated' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.put('/guides/:id', async (req, res, next) => {
+  try {
+    const data = pick(req.body, GUIDE_FIELDS);
+    if (data.slug) data.slug = slugify(data.slug);
+    const guide = await Guide.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
+    if (!guide) return res.status(404).json({ message: 'Guide not found' });
+    res.json(guide);
   } catch (err) {
     next(err);
   }
