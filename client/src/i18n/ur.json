@@ -65,6 +65,16 @@
     },
     "verifiedGuide": "تصدیق شدہ گائیڈ",
     "verifiedAgency": "تصدیق شدہ ایجنسی",
+    "travistanVerified": "ٹریوسٹان تصدیق شدہ",
+    "verifiedTitle": "ٹریوسٹان کی جانب سے تصدیق شدہ",
+    "verified": {
+      "identity": "شناخت کی تصدیق",
+      "license": "لائسنس کی جانچ",
+      "contact": "رابطے کی تصدیق"
+    },
+    "identityVerified": "شناخت کی تصدیق",
+    "experienceVerified": "تجربے کی تصدیق",
+    "viewProvider": "پروائیڈر دیکھیں",
     "experience": "سال تجربہ",
     "perConsultation": "فی مشاورت",
     "priceOnRequest": "قیمت درخواست پر",

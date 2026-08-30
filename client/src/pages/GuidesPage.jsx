@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import SEOHead from '../components/seo/SEOHead';
 import { useGuides, useGuideFilters } from '../hooks/useGuides';
-import { GuideGrid } from '../features/guides/GuideCard';
 import GuideFilters from '../features/guides/GuideFilters';
+import { ProviderGrid } from '../features/guides/ProviderCard';
 import { GuideCardSkeleton } from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
 import { staggerContainer } from '../lib/motion';
@@ -30,7 +30,7 @@ export default function GuidesPage() {
         {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
 
         {loading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
               <GuideCardSkeleton key={i} />
             ))}
@@ -39,7 +39,7 @@ export default function GuidesPage() {
           <EmptyState message={t('guides.noResults')} />
         ) : (
           <motion.div variants={staggerContainer} initial="hidden" animate="visible">
-            <GuideGrid guides={filters.filtered} />
+            <ProviderGrid guides={filters.filtered} />
           </motion.div>
         )}
       </div>

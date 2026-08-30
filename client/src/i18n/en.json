@@ -65,6 +65,16 @@
     },
     "verifiedGuide": "Verified Guide",
     "verifiedAgency": "Verified Agency",
+    "travistanVerified": "Travistan Verified",
+    "verifiedTitle": "Verified by Travistan",
+    "verified": {
+      "identity": "Identity verified",
+      "license": "License checked",
+      "contact": "Contact verified"
+    },
+    "identityVerified": "Identity verified",
+    "experienceVerified": "Experience verified",
+    "viewProvider": "View Provider",
     "experience": "years experience",
     "perConsultation": "per consultation",
     "priceOnRequest": "Price on request",
