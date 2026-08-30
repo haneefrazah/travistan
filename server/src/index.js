@@ -8,6 +8,7 @@ import dotenv from 'dotenv';
 import { getDb, configureDns } from './config/db.js';
 import roadsRouter from './routes/roads.js';
 import guidesRouter from './routes/guides.js';
+import contactRouter from './routes/contact.js';
 import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
 import sitemapRouter, { sitemapHandler } from './routes/sitemap.js';
@@ -70,6 +71,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/roads', roadsRouter);
 app.use('/api/guides', guidesRouter);
+app.use('/api/contact', contactRouter);
 app.use('/api/sitemap', sitemapRouter);
 app.get('/sitemap.xml', sitemapHandler);
 app.use('/api/admin', authRouter);

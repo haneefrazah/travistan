@@ -3,19 +3,29 @@ import { useTranslation } from 'react-i18next';
 import SEOHead from '../components/seo/SEOHead';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
+import Alert from '../components/ui/Alert';
 import { Field, Input, Textarea } from '../components/ui/Fields';
+import { api } from '../lib/api';
 
 export default function ContactPage() {
   const { t } = useTranslation();
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Message from ${form.name} via Travistan`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    window.location.href = `mailto:hello@travistan.com?subject=${subject}&body=${body}`;
-    setSent(true);
+    setError('');
+    setSending(true);
+    try {
+      await api.submitContact(form);
+      setSent(true);
+    } catch (err) {
+      setError(err.message || t('common.error'));
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -28,11 +38,12 @@ export default function ContactPage() {
         <Card className="p-6">
           {sent ? (
             <div className="text-center py-8">
-              <div className="text-4xl mb-3">📧</div>
-              <p className="text-gray-600">Your email client should have opened. Thanks for reaching out!</p>
+              <div className="text-4xl mb-3">📨</div>
+              <p className="text-gray-600">{t('contact.sent')}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
+              {error && <Alert type="error">{error}</Alert>}
               <div className="grid sm:grid-cols-2 gap-4">
                 <Field label={t('contact.name')}>
                   <Input
@@ -58,7 +69,9 @@ export default function ContactPage() {
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                 />
               </Field>
-              <Button type="submit">{t('contact.send')}</Button>
+              <Button type="submit" disabled={sending}>
+                {sending ? t('common.saving') : t('contact.send')}
+              </Button>
             </form>
           )}
         </Card>

@@ -19,6 +19,7 @@ const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const AdminRoadsPage = lazy(() => import('./pages/AdminRoadsPage'));
 const AdminGuidesPage = lazy(() => import('./pages/AdminGuidesPage'));
 const AdminReviewsPage = lazy(() => import('./pages/AdminReviewsPage'));
+const AdminMessagesPage = lazy(() => import('./pages/AdminMessagesPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function SuspenseWrap({ children }) {
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="roads" element={<SuspenseWrap><AdminRoadsPage /></SuspenseWrap>} />
           <Route path="guides" element={<SuspenseWrap><AdminGuidesPage /></SuspenseWrap>} />
           <Route path="reviews" element={<SuspenseWrap><AdminReviewsPage /></SuspenseWrap>} />
+          <Route path="messages" element={<SuspenseWrap><AdminMessagesPage /></SuspenseWrap>} />
         </Route>
       </Routes>
     </AnimatePresence>

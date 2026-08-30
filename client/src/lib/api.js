@@ -43,6 +43,8 @@ export const api = {
   getGuide: (slug) => request(`/api/guides/${slug}`),
   submitReview: (slug, data) =>
     request(`/api/guides/${slug}/reviews`, { method: 'POST', body: JSON.stringify(data) }),
+  submitContact: (data) =>
+    request('/api/contact', { method: 'POST', body: JSON.stringify(data) }),
 
   login: (email, password) =>
     request('/api/admin/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
@@ -51,6 +53,11 @@ export const api = {
   getReviews: (token) => request('/api/admin/reviews', { token }),
   approveReview: (id, token) => request(`/api/admin/reviews/${id}/approve`, { method: 'POST', token }),
   deleteReview: (id, token) => request(`/api/admin/reviews/${id}`, { method: 'DELETE', token }),
+  getMessages: (token) => request('/api/admin/messages', { token }),
+  markMessageRead: (id, token) => request(`/api/admin/messages/${id}/read`, { method: 'PUT', token }),
+  markAllMessagesRead: (token) =>
+    request('/api/admin/messages/read-all', { method: 'PUT', token }),
+  deleteMessage: (id, token) => request(`/api/admin/messages/${id}`, { method: 'DELETE', token }),
   changePassword: (currentPassword, newPassword, token) =>
     request('/api/admin/change-password', {
       method: 'POST',

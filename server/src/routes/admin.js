@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import Road from '../models/Road.js';
 import Guide from '../models/Guide.js';
 import Review from '../models/Review.js';
+import Message from '../models/Message.js';
 import Admin from '../models/Admin.js';
 import { requireAdmin } from '../middleware/verifyAdmin.js';
 import { getDb } from '../config/db.js';
@@ -116,6 +117,55 @@ router.delete('/reviews/:id', async (req, res, next) => {
   }
 });
 
+router.get('/messages', async (_req, res, next) => {
+  try {
+    const messages = await Message.find().sort({ createdAt: -1 }).lean();
+    res.json(
+      messages.map((m) => ({
+        ...m,
+        id: m._id.toString(),
+        _id: undefined,
+        __v: undefined,
+      }))
+    );
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.put('/messages/:id/read', async (req, res, next) => {
+  try {
+    const message = await Message.findByIdAndUpdate(
+      req.params.id,
+      req.body.read === false ? { read: false } : { read: true },
+      { new: true }
+    );
+    if (!message) return res.status(404).json({ message: 'Message not found' });
+    res.json(message);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.put('/messages/read-all', async (_req, res, next) => {
+  try {
+    await Message.updateMany({ read: false }, { $set: { read: true } });
+    res.json({ message: 'All messages marked as read' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/messages/:id', async (req, res, next) => {
+  try {
+    const message = await Message.findByIdAndDelete(req.params.id);
+    if (!message) return res.status(404).json({ message: 'Message not found' });
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/guides', async (_req, res, next) => {
   try {
     const guides = await Guide.find().sort({ order: 1, featured: -1, createdAt: -1 });
@@ -128,10 +178,11 @@ router.get('/guides', async (_req, res, next) => {
 router.get('/analytics', async (_req, res, next) => {
   try {
 
-    const [roads, guides, reviews] = await Promise.all([
+    const [roads, guides, reviews, messages] = await Promise.all([
       Road.find().lean(),
       Guide.find().lean(),
       Review.find().lean(),
+      Message.find().lean(),
     ]);
 
     const avgRating = guides.length
@@ -149,6 +200,8 @@ router.get('/analytics', async (_req, res, next) => {
       featuredGuides: guides.filter((g) => g.featured).length,
       avgRating,
       totalReviews: reviews.length,
+      unreadMessages: messages.filter((m) => !m.read).length,
+      totalMessages: messages.length,
     });
   } catch (err) {
     next(err);

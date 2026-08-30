@@ -121,7 +121,8 @@
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "send": "Send Message"
+    "send": "Send Message",
+    "sent": "Thanks! Your message has been received. We'll get back to you soon."
   },
   "admin": {
     "dashboard": "Dashboard",
@@ -151,7 +152,15 @@
     "reviewsNone": "No reviews yet. Reviews appear here once visitors submit them.",
     "reviewsApproved": "Approved",
     "reviewsPendingBadge": "Pending",
-    "reviewsApprove": "Approve"
+    "reviewsApprove": "Approve",
+    "messages": "Messages",
+    "messagesUnread": "unread",
+    "messagesAllRead": "all read",
+    "messagesNone": "No messages yet. Messages appear here once visitors submit the contact form.",
+    "messagesNewBadge": "New",
+    "markRead": "Mark read",
+    "markAllRead": "Mark all as read",
+    "replyViaEmail": "Reply via email"
   },
   "auth": {
     "loginTitle": "Admin Login",

@@ -1,6 +1,8 @@
 import { NavLink, Outlet, Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
+import { api } from '../../lib/api';
 import Button from '../../components/ui/Button';
 
 const navItems = [
@@ -8,12 +10,22 @@ const navItems = [
   { to: '/admin/roads', label: 'roads', end: false },
   { to: '/admin/guides', label: 'guides', end: false },
   { to: '/admin/reviews', label: 'reviews', end: false },
+  { to: '/admin/messages', label: 'messages', end: false },
 ];
 
 export default function AdminLayout() {
   const { t } = useTranslation();
-  const { logout } = useAuth();
+  const { logout, token } = useAuth();
   const navigate = useNavigate();
+  const [unread, setUnread] = useState(0);
+
+  useEffect(() => {
+    if (!token) return;
+    api
+      .getAnalytics(token)
+      .then((data) => setUnread(data?.unreadMessages || 0))
+      .catch(() => {});
+  }, [token]);
 
   const handleLogout = async () => {
     logout();
@@ -44,7 +56,14 @@ export default function AdminLayout() {
                 }`
               }
             >
-              {t(`admin.${item.label}`)}
+              <span className="flex items-center justify-between">
+                <span>{t(`admin.${item.label}`)}</span>
+                {item.to === '/admin/messages' && unread > 0 && (
+                  <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-golden text-white text-[11px] font-bold">
+                    {unread}
+                  </span>
+                )}
+              </span>
             </NavLink>
           ))}
         </nav>
