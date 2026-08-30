@@ -44,15 +44,15 @@ export default function ProviderCard({ guide }) {
       >
         {/* Photo (clickable to profile) — grows to fill the space when middle info closes */}
         <motion.div
-          animate={open ? { scale: 1.05 } : { scale: 1 }}
+          animate={open ? { scale: 1.02 } : { scale: 1 }}
           transition={{ duration: 0.4, ease: 'easeInOut' }}
           className="relative flex-1 min-h-0"
         >
-          <div className="relative h-full min-h-[180px]">
+          <div className="relative h-full min-h-[200px]">
             <Link
               to={profileUrl}
               aria-label={guide.name}
-              className="block h-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
+              className="block absolute inset-0 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
             >
               {guide.photoUrl ? (
                 <img
@@ -68,7 +68,26 @@ export default function ProviderCard({ guide }) {
               )}
             </Link>
 
-            <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
+            {/* Bottom gradient so name stays readable over any photo */}
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent z-10" />
+
+            {/* Name — always visible, even when photo enlarges */}
+            <div className="absolute inset-x-0 bottom-0 p-4 pb-3 z-10">
+              <h3 className="text-white text-lg font-bold leading-tight drop-shadow-sm line-clamp-2">
+                {guide.name}
+              </h3>
+              {guide.location && (
+                <p className="text-white/85 text-xs mt-0.5 truncate flex items-center gap-1">
+                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                  </svg>
+                  <span className="truncate">{guide.location}</span>
+                </p>
+              )}
+            </div>
+
+            {/* Logo / verified badge — padded so it is never cut off */}
+            <div className="absolute top-4 left-4 right-4 flex flex-wrap items-start gap-1.5 z-10">
               <VerifiedBadge guide={guide} light />
               {guide.featured && (
                 <Badge className="bg-golden border-golden text-white shadow-soft">★ Featured</Badge>
@@ -89,19 +108,6 @@ export default function ProviderCard({ guide }) {
                 transition={{ duration: 0.35, ease: 'easeInOut' }}
                 className="overflow-hidden"
               >
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
-                  <h3 className="text-lg font-bold text-karakoram leading-tight">{guide.name}</h3>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 mb-2">
-                  <span className="inline-flex items-center gap-1">
-                    <svg className="w-3.5 h-3.5 text-karakoram" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                    </svg>
-                    {guide.location || t('guides.types.all')}
-                  </span>
-                </div>
-
                 {guide.reviewCount > 0 && (
                   <div className="flex items-center gap-2 mb-2">
                     <StarRating rating={guide.rating} />
