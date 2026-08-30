@@ -41,25 +41,31 @@ export default function ProviderCard({ guide }) {
         className="overflow-hidden h-full flex flex-col transition-all duration-300 group-hover:border-karakoram/25"
       >
         {/* Photo on top — classic card look */}
-        <div className="relative overflow-hidden">
-          <Link
-            to={profileUrl}
-            aria-label={guide.name}
-            className="block overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
+        <div className="relative overflow-hidden [perspective:1200px]">
+          <motion.div
+            whileHover={{ rotateY: 360 }}
+            transition={{ duration: 0.8, ease: 'easeInOut' }}
+            style={{ transformStyle: 'preserve-3d' }}
           >
-            {guide.photoUrl ? (
-              <img
-                src={guide.photoUrl}
-                alt={guide.name}
-                loading="lazy"
-                className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="w-full aspect-[4/3] bg-karakoram/10 flex items-center justify-center text-6xl">
-                {isAgency ? '🏔️' : '🧭'}
-              </div>
-            )}
-          </Link>
+            <Link
+              to={profileUrl}
+              aria-label={guide.name}
+              className="block overflow-hidden [backface-visibility:hidden] focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
+            >
+              {guide.photoUrl ? (
+                <img
+                  src={guide.photoUrl}
+                  alt={guide.name}
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="w-full aspect-[4/3] bg-karakoram/10 flex items-center justify-center text-6xl">
+                  {isAgency ? '🏔️' : '🧭'}
+                </div>
+              )}
+            </Link>
+          </motion.div>
 
           <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
             <VerifiedBadge guide={guide} light />
