@@ -135,7 +135,7 @@ export default function ProviderCard({ guide }) {
                 )}
 
                 {/* Trust strip */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-gray-100 pt-3 mb-3 text-xs text-gray-500">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-gray-100 pt-3 text-xs text-gray-500">
                   <span className="inline-flex items-center gap-1">
                     <span className="text-mountain">✓</span> {t('guides.identityVerified')}
                   </span>
