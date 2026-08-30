@@ -62,7 +62,7 @@ export default function ProviderCard({ guide }) {
           </Link>
 
           <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
-            <VerifiedBadge isAgency={isAgency} light />
+            <VerifiedBadge guide={guide} light />
             {guide.featured && (
               <Badge className="bg-golden border-golden text-white shadow-soft">★ Featured</Badge>
             )}

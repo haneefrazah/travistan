@@ -92,6 +92,8 @@ export const sampleGuides = [
     whatsapp: '923001234567',
     featured: true,
     active: true,
+    verificationStatus: 'verified',
+    verificationItems: ['cnic', 'license'],
   },
   {
     name: 'Fatima Khan',
@@ -116,6 +118,8 @@ export const sampleGuides = [
     whatsapp: '923011234567',
     featured: true,
     active: true,
+    verificationStatus: 'verified',
+    verificationItems: ['cnic'],
   },
   {
     name: 'Imran Shah',
@@ -137,6 +141,8 @@ export const sampleGuides = [
     whatsapp: '923021234567',
     featured: true,
     active: true,
+    verificationStatus: 'verified',
+    verificationItems: ['cnic', 'license', 'other'],
   },
   {
     name: 'Sara Ahmed',
@@ -308,6 +314,8 @@ export const sampleGuides = [
     whatsapp: '923101234567',
     featured: true,
     active: true,
+    verificationStatus: 'verified',
+    verificationItems: ['cnic', 'license', 'other'],
   },
   {
     name: 'Skardu Travel House',
@@ -329,6 +337,8 @@ export const sampleGuides = [
     whatsapp: '923111234567',
     featured: true,
     active: true,
+    verificationStatus: 'verified',
+    verificationItems: ['cnic', 'license'],
   },
   {
     name: 'Northern Escapes Tours',

@@ -36,6 +36,8 @@ const guideSchema = new mongoose.Schema(
     order: { type: Number, default: 0 },
     featured: { type: Boolean, default: false },
     active: { type: Boolean, default: true },
+    verificationStatus: { type: String, enum: ['verified', 'pending'], default: 'pending' },
+    verificationItems: { type: [String], enum: ['cnic', 'license', 'other'], default: [] },
   },
   { timestamps: true }
 );

@@ -68,10 +68,15 @@
     "verifiedAgency": "Verified Agency",
     "travistanVerified": "Travistan Verified",
     "verifiedTitle": "Verified by Travistan",
+    "verificationPending": "Pending Verification",
+    "verificationPendingTitle": "Verification in progress",
     "verified": {
-      "identity": "Identity verified",
-      "license": "License checked",
-      "contact": "Contact verified"
+      "cnic": "CNIC verified",
+      "license": "License verified",
+      "other": "Other verified",
+      "cnicPending": "CNIC pending",
+      "licensePending": "License pending",
+      "otherPending": "Verification pending"
     },
     "identityVerified": "Identity verified",
     "experienceVerified": "Experience verified",

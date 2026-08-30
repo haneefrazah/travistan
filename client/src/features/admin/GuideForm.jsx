@@ -52,6 +52,8 @@ const emptyGuide = {
   buttons: [],
   featured: false,
   active: true,
+  verificationStatus: 'pending',
+  verificationItems: [],
 };
 
 function toFormData(guide) {
@@ -82,6 +84,8 @@ function toFormData(guide) {
     })),
     featured: !!guide.featured,
     active: guide.active !== false,
+    verificationStatus: guide.verificationStatus === 'verified' ? 'verified' : 'pending',
+    verificationItems: Array.isArray(guide.verificationItems) ? [...guide.verificationItems] : [],
   };
 }
 
@@ -132,6 +136,15 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
       [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
       return { ...prev, buttons };
     });
+  }
+
+  function toggleVerificationItem(item) {
+    setForm((prev) => ({
+      ...prev,
+      verificationItems: prev.verificationItems.includes(item)
+        ? prev.verificationItems.filter((i) => i !== item)
+        : [...prev.verificationItems, item],
+    }));
   }
 
   async function handlePhotoChange(e) {
@@ -364,6 +377,66 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
               </div>
             ))
           )}
+        </div>
+
+        <div className="border border-gray-200 rounded-xl p-4 space-y-3">
+          <div>
+            <label className="text-sm font-semibold text-gray-700 mb-2 block">Verification</label>
+            <p className="text-xs text-gray-400 mb-3">
+              Choose which documents/details have been verified. If not verified, the profile will show "Pending Verification" to tourists.
+            </p>
+            <div className="space-y-2">
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="radio"
+                  name="verificationStatus"
+                  checked={form.verificationStatus === 'verified'}
+                  onChange={() => set('verificationStatus', 'verified')}
+                  className="w-4 h-4"
+                />
+                Verified
+              </label>
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="radio"
+                  name="verificationStatus"
+                  checked={form.verificationStatus === 'pending'}
+                  onChange={() => set('verificationStatus', 'pending')}
+                  className="w-4 h-4"
+                />
+                Pending
+              </label>
+            </div>
+            <div className="mt-3 space-y-2 border-t border-gray-100 pt-3">
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={form.verificationItems.includes('cnic')}
+                  onChange={() => toggleVerificationItem('cnic')}
+                  className="w-4 h-4"
+                />
+                CNIC verified
+              </label>
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={form.verificationItems.includes('license')}
+                  onChange={() => toggleVerificationItem('license')}
+                  className="w-4 h-4"
+                />
+                License verified
+              </label>
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={form.verificationItems.includes('other')}
+                  onChange={() => toggleVerificationItem('other')}
+                  className="w-4 h-4"
+                />
+                Other verified
+              </label>
+            </div>
+          </div>
         </div>
 
         <div className="flex gap-6">

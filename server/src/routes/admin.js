@@ -33,7 +33,7 @@ const GUIDE_FIELDS = [
   'name', 'slug', 'type', 'photoUrl', 'location', 'languages',
   'experienceYears', 'specialization', 'pricePerConsultation', 'bio',
   'services', 'availability', 'gallery', 'phone', 'whatsapp', 'buttons',
-  'featured', 'active', 'order',
+  'featured', 'active', 'order', 'verificationStatus', 'verificationItems',
 ];
 
 function pick(obj, keys) {

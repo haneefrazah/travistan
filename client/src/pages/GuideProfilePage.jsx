@@ -187,8 +187,8 @@ export default function GuideProfilePage() {
       <JsonLd data={jsonLd} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-karakoram">
+      <section className="relative">
+        <div className="absolute inset-0 bg-karakoram overflow-hidden rounded-b-[2.5rem]">
           <div className="w-full h-full bg-gradient-to-br from-karakoram via-karakoram-light to-mountain" />
           <ContourWatermark className="h-64 opacity-[0.06] text-white/40" />
         </div>
@@ -215,8 +215,8 @@ export default function GuideProfilePage() {
                   loading="eager"
                   fetchPriority="high"
                 />
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2">
-                  <VerifiedBadge isAgency={isAgency} light />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20">
+                  <VerifiedBadge guide={guide} light />
                 </div>
               </div>
             )}
@@ -248,7 +248,7 @@ export default function GuideProfilePage() {
                 )}
               </div>
 
-              {!guide.photoUrl && <VerifiedBadge isAgency={isAgency} light className="mb-5" />}
+              {!guide.photoUrl && <VerifiedBadge guide={guide} light className="mb-5" />}
 
               {/* Stats bar */}
               {stats.length > 0 && (

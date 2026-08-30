@@ -68,10 +68,15 @@
     "verifiedAgency": "تصدیق شدہ ایجنسی",
     "travistanVerified": "ٹریوسٹان تصدیق شدہ",
     "verifiedTitle": "ٹریوسٹان کی جانب سے تصدیق شدہ",
+    "verificationPending": "زیر تصدیق",
+    "verificationPendingTitle": "تصدیق جاری ہے",
     "verified": {
-      "identity": "شناخت کی تصدیق",
-      "license": "لائسنس کی جانچ",
-      "contact": "رابطے کی تصدیق"
+      "cnic": "شناختی کارڈ تصدیق شدہ",
+      "license": "لائسنس تصدیق شدہ",
+      "other": "دیگر تصدیق شدہ",
+      "cnicPending": "شناختی کارڈ زیر التوا",
+      "licensePending": "لائسنس زیر التوا",
+      "otherPending": "تصدیق زیر التوا"
     },
     "identityVerified": "شناخت کی تصدیق",
     "experienceVerified": "تجربے کی تصدیق",
