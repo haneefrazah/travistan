@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -28,6 +29,7 @@ function ContourWatermark() {
 
 export default function ProviderCard({ guide }) {
   const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
   const isAgency = guide.type === 'agency';
   const profileUrl = `/guides/${guide.slug}`;
   const buttons = getEffectiveButtons(guide);
@@ -40,98 +42,117 @@ export default function ProviderCard({ guide }) {
         hover
         className="overflow-hidden h-full flex flex-col transition-all duration-300 group-hover:border-karakoram/25"
       >
-        {/* Photo (clickable to profile) */}
-        <div className="relative">
-          <Link
-            to={profileUrl}
-            aria-label={guide.name}
-            className="block overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
-          >
-            {guide.photoUrl ? (
-              <img
-                src={guide.photoUrl}
-                alt={guide.name}
-                loading="lazy"
-                className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="w-full aspect-[4/3] bg-karakoram/10 flex items-center justify-center text-6xl">
-                {isAgency ? '🏔️' : '🧭'}
-              </div>
-            )}
-          </Link>
+        {/* Photo (clickable to profile) — rises out like a letter on hover */}
+        <motion.div
+          animate={open ? { y: -18, scale: 1.05 } : { y: 0, scale: 1 }}
+          transition={{ duration: 0.4, ease: 'easeInOut' }}
+          className="relative pointer-events-none"
+        >
+          <div className="pointer-events-auto relative">
+            <Link
+              to={profileUrl}
+              aria-label={guide.name}
+              className="block overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
+            >
+              {guide.photoUrl ? (
+                <img
+                  src={guide.photoUrl}
+                  alt={guide.name}
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="w-full aspect-[4/3] bg-karakoram/10 flex items-center justify-center text-6xl">
+                  {isAgency ? '🏔️' : '🧭'}
+                </div>
+              )}
+            </Link>
 
-          <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
-            <VerifiedBadge guide={guide} light />
-            {guide.featured && (
-              <Badge className="bg-golden border-golden text-white shadow-soft">★ Featured</Badge>
-            )}
+            <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
+              <VerifiedBadge guide={guide} light />
+              {guide.featured && (
+                <Badge className="bg-golden border-golden text-white shadow-soft">★ Featured</Badge>
+              )}
+            </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Info panel: overlaps photo bottom */}
         <div className="relative -mt-6 flex-1 flex flex-col">
           <div className="mx-3 rounded-2xl bg-white border border-gray-100 shadow-soft px-4 py-4 flex-1 flex flex-col relative overflow-hidden">
             <ContourWatermark />
 
-            <div className="relative">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
-                <h3 className="text-lg font-bold text-karakoram leading-tight">{guide.name}</h3>
-                <span className="inline-flex items-center rounded-full border border-karakoram/20 bg-karakoram/5 px-2 py-0.5 text-[11px] font-semibold text-karakoram">
-                  {isAgency ? t('guides.types.agency') : t('guides.types.guide')}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 mb-2">
-                <span className="inline-flex items-center gap-1">
-                  <svg className="w-3.5 h-3.5 text-karakoram" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                  </svg>
-                  {guide.location || t('guides.types.all')}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <svg className="w-3.5 h-3.5 text-karakoram" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  {guide.experienceYears} {t('guides.experience')}
-                </span>
-              </div>
-
-              {guide.reviewCount > 0 && (
-                <div className="flex items-center gap-2 mb-2">
-                  <StarRating rating={guide.rating} />
-                  <span className="text-sm text-gray-600 font-medium">
-                    {Number(guide.rating || 0).toFixed(1)} · {guide.reviewCount} {t('guides.reviews')}
+            {/* Middle info — collapses (shuts) when bottom is hovered */}
+            <div className="relative overflow-hidden">
+              <motion.div
+                animate={open ? { height: 0, opacity: 0, marginBottom: 0 } : { height: 'auto', opacity: 1, marginBottom: 0 }}
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+                className="overflow-hidden"
+              >
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
+                  <h3 className="text-lg font-bold text-karakoram leading-tight">{guide.name}</h3>
+                  <span className="inline-flex items-center rounded-full border border-karakoram/20 bg-karakoram/5 px-2 py-0.5 text-[11px] font-semibold text-karakoram">
+                    {isAgency ? t('guides.types.agency') : t('guides.types.guide')}
                   </span>
                 </div>
-              )}
 
-              {guide.specialization && (
-                <p className="text-sm text-gray-600 mb-2">{guide.specialization}</p>
-              )}
-
-              {(guide.languages || []).length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {(guide.languages || []).slice(0, 4).map((lang) => (
-                    <span key={lang} className="px-2 py-0.5 bg-karakoram/5 text-karakoram/80 text-[11px] rounded-md">
-                      {lang}
-                    </span>
-                  ))}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 mb-2">
+                  <span className="inline-flex items-center gap-1">
+                    <svg className="w-3.5 h-3.5 text-karakoram" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                    </svg>
+                    {guide.location || t('guides.types.all')}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <svg className="w-3.5 h-3.5 text-karakoram" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {guide.experienceYears} {t('guides.experience')}
+                  </span>
                 </div>
-              )}
 
-              {/* Trust strip */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-gray-100 pt-3 mb-3 text-xs text-gray-500">
-                <span className="inline-flex items-center gap-1">
-                  <span className="text-mountain">✓</span> {t('guides.identityVerified')}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="text-mountain">✓</span> {t('guides.experienceVerified')}
-                </span>
-              </div>
+                {guide.reviewCount > 0 && (
+                  <div className="flex items-center gap-2 mb-2">
+                    <StarRating rating={guide.rating} />
+                    <span className="text-sm text-gray-600 font-medium">
+                      {Number(guide.rating || 0).toFixed(1)} · {guide.reviewCount} {t('guides.reviews')}
+                    </span>
+                  </div>
+                )}
 
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row gap-2 mt-auto">
+                {guide.specialization && (
+                  <p className="text-sm text-gray-600 mb-2">{guide.specialization}</p>
+                )}
+
+                {(guide.languages || []).length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    {(guide.languages || []).slice(0, 4).map((lang) => (
+                      <span key={lang} className="px-2 py-0.5 bg-karakoram/5 text-karakoram/80 text-[11px] rounded-md">
+                        {lang}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Trust strip */}
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-gray-100 pt-3 mb-3 text-xs text-gray-500">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="text-mountain">✓</span> {t('guides.identityVerified')}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="text-mountain">✓</span> {t('guides.experienceVerified')}
+                  </span>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Bottom CTAs — fixed, hover trigger */}
+            <div
+              onMouseEnter={() => setOpen(true)}
+              onMouseLeave={() => setOpen(false)}
+              className="relative mt-auto pt-3"
+            >
+              <div className="flex flex-col sm:flex-row gap-2">
                 {whatsappBtn && (
                   <Button
                     as="a"
