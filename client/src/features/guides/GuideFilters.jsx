@@ -1,7 +1,22 @@
 import { useTranslation } from 'react-i18next';
 
+const selectWrapClass =
+  'relative flex-1 min-w-[140px]';
 const selectClass =
-  'px-4 py-2 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-karakoram/30';
+  'w-full appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pl-4 pr-10 text-sm text-gray-700 transition-colors hover:border-karakoram/40 focus:outline-none focus:ring-2 focus:ring-karakoram/30 focus:border-karakoram truncate';
+
+function Chevron() {
+  return (
+    <svg
+      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+    </svg>
+  );
+}
 
 export default function GuideFilters({
   search,
@@ -38,33 +53,42 @@ export default function GuideFilters({
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={selectClass}>
-          <option value="all">{t('guides.types.all')}</option>
-          <option value="guide">{t('guides.types.guide')}</option>
-          <option value="agency">{t('guides.types.agency')}</option>
-        </select>
+        <div className={`${selectWrapClass} max-w-[180px]`}>
+          <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={selectClass} aria-label={t('guides.filterType')}>
+            <option value="all">{t('guides.types.all')}</option>
+            <option value="guide">{t('guides.types.guide')}</option>
+            <option value="agency">{t('guides.types.agency')}</option>
+          </select>
+          <Chevron />
+        </div>
 
-        <select value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)} className={selectClass}>
-          <option value="all">
-            {t('guides.filterLocation')}: {t('guides.types.all')}
-          </option>
-          {locations.map((loc) => (
-            <option key={loc} value={loc}>
-              {loc}
+        <div className={`${selectWrapClass} max-w-[220px]`}>
+          <select value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)} className={selectClass} aria-label={t('guides.filterLocation')}>
+            <option value="all">
+              {t('guides.filterLocation')}: {t('guides.types.all')}
             </option>
-          ))}
-        </select>
+            {locations.map((loc) => (
+              <option key={loc} value={loc}>
+                {loc}
+              </option>
+            ))}
+          </select>
+          <Chevron />
+        </div>
 
-        <select value={languageFilter} onChange={(e) => setLanguageFilter(e.target.value)} className={selectClass}>
-          <option value="all">
-            {t('guides.filterLanguage')}: {t('guides.types.all')}
-          </option>
-          {languages.map((lang) => (
-            <option key={lang} value={lang}>
-              {lang}
+        <div className={`${selectWrapClass} max-w-[220px]`}>
+          <select value={languageFilter} onChange={(e) => setLanguageFilter(e.target.value)} className={selectClass} aria-label={t('guides.filterLanguage')}>
+            <option value="all">
+              {t('guides.filterLanguage')}: {t('guides.types.all')}
             </option>
-          ))}
-        </select>
+            {languages.map((lang) => (
+              <option key={lang} value={lang}>
+                {lang}
+              </option>
+            ))}
+          </select>
+          <Chevron />
+        </div>
       </div>
     </div>
   );
