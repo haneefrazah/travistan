@@ -42,27 +42,27 @@ export default function ProviderCard({ guide }) {
         hover
         className="overflow-hidden h-full flex flex-col transition-all duration-300 group-hover:border-karakoram/25"
       >
-        {/* Photo (clickable to profile) — rises out like a letter on hover */}
+        {/* Photo (clickable to profile) — grows to fill the space when middle info closes */}
         <motion.div
-          animate={open ? { y: -18, scale: 1.05 } : { y: 0, scale: 1 }}
+          animate={open ? { scale: 1.05 } : { scale: 1 }}
           transition={{ duration: 0.4, ease: 'easeInOut' }}
-          className="relative pointer-events-none"
+          className="relative flex-1 min-h-0"
         >
-          <div className="pointer-events-auto relative">
+          <div className="relative h-full min-h-[180px]">
             <Link
               to={profileUrl}
               aria-label={guide.name}
-              className="block overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
+              className="block h-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
             >
               {guide.photoUrl ? (
                 <img
                   src={guide.photoUrl}
                   alt={guide.name}
                   loading="lazy"
-                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
-                <div className="w-full aspect-[4/3] bg-karakoram/10 flex items-center justify-center text-6xl">
+                <div className="w-full h-full bg-karakoram/10 flex items-center justify-center text-6xl">
                   {isAgency ? '🏔️' : '🧭'}
                 </div>
               )}
@@ -78,7 +78,7 @@ export default function ProviderCard({ guide }) {
         </motion.div>
 
         {/* Info panel: overlaps photo bottom */}
-        <div className="relative -mt-6 flex-1 flex flex-col">
+        <div className="relative -mt-6 flex flex-col">
           <div className="mx-3 rounded-2xl bg-white border border-gray-100 shadow-soft px-4 py-4 flex-1 flex flex-col relative overflow-hidden">
             <ContourWatermark />
 
