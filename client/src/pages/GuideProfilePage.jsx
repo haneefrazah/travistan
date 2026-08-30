@@ -189,63 +189,73 @@ export default function GuideProfilePage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-karakoram">
-          {guide.photoUrl ? (
-            <img
-              src={guide.photoUrl}
-              alt={guide.name}
-              className="w-full h-full object-cover"
-              loading="eager"
-              fetchPriority="high"
-            />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-karakoram via-karakoram-light to-mountain flex items-center justify-center text-9xl">
-              {isAgency ? '🏔️' : '🧭'}
-            </div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-karakoram/95 via-karakoram/50 to-karakoram/20" />
+          <div className="w-full h-full bg-gradient-to-br from-karakoram via-karakoram-light to-mountain" />
+          <ContourWatermark className="h-64 opacity-[0.06] text-white/40" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <Badge className="bg-white/15 text-white border-white/30 backdrop-blur-sm text-sm px-3 py-1">
-              {isAgency ? '🏔️ ' + t('guides.types.agency') : '🧭 ' + t('guides.types.guide')}
-            </Badge>
-            {guide.featured && (
-              <Badge className="bg-golden text-white border-golden">★ {t('guides.featuredBadge')}</Badge>
-            )}
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-bold text-white drop-shadow-sm mb-3">{guide.name}</h1>
-
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/90 mb-5">
-            <span className="inline-flex items-center gap-1.5">
-              <svg className="w-4 h-4 text-golden" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-              </svg>
-              {guide.location}
-            </span>
-            {guide.specialization && (
-              <span className="inline-flex items-center gap-1.5 text-sm sm:text-base">
-                <span className="w-1.5 h-1.5 rounded-full bg-golden" /> {guide.specialization}
-              </span>
-            )}
-          </div>
-
-          <VerifiedBadge isAgency={isAgency} light />
-
-          {/* Stats bar */}
-          {stats.length > 0 && (
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
-              {stats.map((s, i) => (
-                <div key={i} className="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md px-4 py-3">
-                  <div className="text-xl sm:text-2xl font-bold text-white">
-                    {s.icon} {s.value}
-                  </div>
-                  <div className="text-xs text-white/75 mt-0.5">{s.label}</div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className={`grid gap-8 ${guide.photoUrl ? 'lg:grid-cols-2 items-center' : 'max-w-3xl'}`}>
+            {/* Photo — fills the remaining space without being cropped into a strip */}
+            {guide.photoUrl && (
+              <div className="relative mx-auto w-full max-w-xs sm:max-w-sm">
+                <div className="absolute -inset-3 rounded-[2rem] bg-white/10 blur-2xl" />
+                <img
+                  src={guide.photoUrl}
+                  alt={guide.name}
+                  className="relative w-full aspect-square object-cover rounded-[1.75rem] border-4 border-white/20 shadow-card"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2">
+                  <VerifiedBadge isAgency={isAgency} light />
                 </div>
-              ))}
+              </div>
+            )}
+
+            {/* Identity */}
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                <Badge className="bg-white/15 text-white border-white/30 backdrop-blur-sm text-sm px-3 py-1">
+                  {isAgency ? '🏔️ ' + t('guides.types.agency') : '🧭 ' + t('guides.types.guide')}
+                </Badge>
+                {guide.featured && (
+                  <Badge className="bg-golden text-white border-golden">★ {t('guides.featuredBadge')}</Badge>
+                )}
+              </div>
+
+              <h1 className="text-3xl sm:text-5xl font-bold text-white drop-shadow-sm mb-3">{guide.name}</h1>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/90 mb-5">
+                <span className="inline-flex items-center gap-1.5">
+                  <svg className="w-4 h-4 text-golden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                  </svg>
+                  {guide.location}
+                </span>
+                {guide.specialization && (
+                  <span className="inline-flex items-center gap-1.5 text-sm sm:text-base">
+                    <span className="w-1.5 h-1.5 rounded-full bg-golden" /> {guide.specialization}
+                  </span>
+                )}
+              </div>
+
+              {!guide.photoUrl && <VerifiedBadge isAgency={isAgency} light className="mb-5" />}
+
+              {/* Stats bar */}
+              {stats.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {stats.map((s, i) => (
+                    <div key={i} className="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md px-4 py-3">
+                      <div className="text-xl sm:text-2xl font-bold text-white">
+                        {s.icon} {s.value}
+                      </div>
+                      <div className="text-xs text-white/75 mt-0.5">{s.label}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </section>
 
