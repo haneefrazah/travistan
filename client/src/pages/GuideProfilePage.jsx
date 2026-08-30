@@ -194,6 +194,15 @@ export default function GuideProfilePage() {
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <Link
+            to="/guides"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors mb-6 text-sm font-medium"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            {t('guides.backToGuides')}
+          </Link>
           <div className={`grid gap-8 ${guide.photoUrl ? 'lg:grid-cols-2 items-center' : 'max-w-3xl'}`}>
             {/* Photo — fills the remaining space without being cropped into a strip */}
             {guide.photoUrl && (
