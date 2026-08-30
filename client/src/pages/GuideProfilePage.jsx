@@ -12,8 +12,49 @@ import { PageSkeleton } from '../components/ui/Skeleton';
 import { useGuide } from '../hooks/useGuides';
 import { api } from '../lib/api';
 import { StarRating } from '../features/guides/GuideCard';
+import VerifiedBadge from '../features/guides/VerifiedBadge';
 import { getEffectiveButtons } from '../lib/buttons';
 import { ButtonIcon } from '../components/ui/ButtonIcons';
+
+function ContourWatermark({ className = '' }) {
+  return (
+    <svg
+      className={`pointer-events-none absolute inset-x-0 bottom-0 w-full h-32 opacity-[0.05] text-karakoram ${className}`}
+      preserveAspectRatio="none"
+      viewBox="0 0 400 120"
+      fill="none"
+    >
+      <path d="M0 30 Q50 0 100 30 T200 30 T300 30 T400 30" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M0 55 Q50 25 100 55 T200 55 T300 55 T400 55" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M0 80 Q50 50 100 80 T200 80 T300 80 T400 80" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M0 105 Q50 75 100 105 T200 105 T300 105 T400 105" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function ServiceTile({ label }) {
+  let icon;
+  const l = (label || '').toLowerCase();
+  if (/(trek|hike|mount|climb)/.test(l)) {
+    icon = 'M12 2l1.6 4.2L18 8l-4.4 1.8L12 14l-1.6-4.2L6 8l4.4-1.8L12 2z';
+  } else if (/(jeep|drive|road|tour|transport)/.test(l)) {
+    icon = 'M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6m14-6v6M7 17h0m10 0h0';
+  } else if (/(culture|culture|photo|photograph|history|heritage)/.test(l)) {
+    icon = 'M3 9a2 2 0 012-2h2L9 5h6l2 2h2a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V9zm9 1a4 4 0 100 8 4 4 0 000-8zm0 2a2 2 0 110 4 2 2 0 010-4z';
+  } else {
+    icon = 'M12 3l1.9 1.9a2 2 0 001.4.6H17a2 2 0 012 2v1.7c0 .5.2 1 .6 1.4l1.4 1.4a2 2 0 010 2.8l-1.4 1.4a2 2 0 00-.6 1.4V19a2 2 0 01-2 2h-1.7a2 2 0 00-1.4.6l-1.9 1.4-1.9-1.4a2 2 0 00-1.4-.6H7a2 2 0 01-2-2v-1.7c0-.5-.2-1-.6-1.4L3 13.9a2 2 0 010-2.8l1.4-1.4a2 2 0 00.6-1.4V7a2 2 0 012-2h1.7c.5 0 1-.2 1.4-.6L12 3z';
+  }
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50/50 px-3 py-2.5">
+      <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-karakoram/10 text-karakoram shrink-0">
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <path strokeLinecap="round" strokeLinejoin="round" d={icon} />
+        </svg>
+      </span>
+      <span className="text-sm text-gray-700">{label}</span>
+    </div>
+  );
+}
 
 function ReviewForm({ slug }) {
   const { t } = useTranslation();
@@ -128,6 +169,13 @@ export default function GuideProfilePage() {
       : undefined,
   };
 
+  const stats = [
+    { show: guide.reviewCount > 0, value: Number(guide.rating || 0).toFixed(1), icon: '⭐', label: `${guide.reviewCount} ${t('guides.reviews')}` },
+    { show: guide.reviewCount > 0, value: guide.reviewCount, icon: '💬', label: t('guides.reviews') },
+    { show: guide.experienceYears > 0, value: `${guide.experienceYears}${t('guides.yearsShort')}`, icon: '🧭', label: t('guides.experienceLabel') },
+    { show: (guide.languages || []).length > 0, value: (guide.languages || []).length, icon: '🌐', label: t('guides.languages') },
+  ].filter((s) => s.show);
+
   return (
     <>
       <SEOHead
@@ -138,95 +186,155 @@ export default function GuideProfilePage() {
       />
       <JsonLd data={jsonLd} />
 
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-karakoram">
+          {guide.photoUrl ? (
+            <img
+              src={guide.photoUrl}
+              alt={guide.name}
+              className="w-full h-full object-cover"
+              loading="eager"
+              fetchPriority="high"
+            />
+          ) : (
+            <div className="w-full h-full bg-gradient-to-br from-karakoram via-karakoram-light to-mountain flex items-center justify-center text-9xl">
+              {isAgency ? '🏔️' : '🧭'}
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-karakoram/95 via-karakoram/50 to-karakoram/20" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+          <div className="flex flex-wrap items-center gap-2 mb-4">
+            <Badge className="bg-white/15 text-white border-white/30 backdrop-blur-sm text-sm px-3 py-1">
+              {isAgency ? '🏔️ ' + t('guides.types.agency') : '🧭 ' + t('guides.types.guide')}
+            </Badge>
+            {guide.featured && (
+              <Badge className="bg-golden text-white border-golden">★ {t('guides.featuredBadge')}</Badge>
+            )}
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-bold text-white drop-shadow-sm mb-3">{guide.name}</h1>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/90 mb-5">
+            <span className="inline-flex items-center gap-1.5">
+              <svg className="w-4 h-4 text-golden" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+              </svg>
+              {guide.location}
+            </span>
+            {guide.specialization && (
+              <span className="inline-flex items-center gap-1.5 text-sm sm:text-base">
+                <span className="w-1.5 h-1.5 rounded-full bg-golden" /> {guide.specialization}
+              </span>
+            )}
+          </div>
+
+          <VerifiedBadge isAgency={isAgency} light />
+
+          {/* Stats bar */}
+          {stats.length > 0 && (
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+              {stats.map((s, i) => (
+                <div key={i} className="rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md px-4 py-3">
+                  <div className="text-xl sm:text-2xl font-bold text-white">
+                    {s.icon} {s.value}
+                  </div>
+                  <div className="text-xs text-white/75 mt-0.5">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Body */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Left column: info */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Header */}
-            <Card className="p-6">
-              <div className="flex flex-col sm:flex-row gap-6">
-                {guide.photoUrl ? (
-                  <img
-                    src={guide.photoUrl}
-                    alt={guide.name}
-                    className="w-28 h-28 rounded-2xl object-cover shrink-0"
-                  />
-                ) : (
-                  <div className="w-28 h-28 rounded-2xl bg-karakoram/10 flex items-center justify-center text-5xl shrink-0">
-                    {isAgency ? '🏔️' : '🧭'}
-                  </div>
-                )}
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <h1 className="text-2xl sm:text-3xl font-bold text-karakoram">{guide.name}</h1>
-                    <Badge className="bg-mountain/10 text-mountain border-mountain/20">
-                      {isAgency ? t('guides.verifiedAgency') : t('guides.verifiedGuide')}
-                    </Badge>
-                  </div>
-                  <p className="text-gray-500 mb-2">{guide.location}</p>
-                  {guide.reviewCount > 0 && (
-                    <div className="flex items-center gap-2">
-                      <StarRating rating={guide.rating} />
-                      <span className="text-sm text-gray-500">
-                        {guide.rating || 0} ({guide.reviewCount || 0} {t('guides.reviews')})
-                      </span>
-                    </div>
-                  )}
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {(guide.languages || []).map((lang) => (
-                      <span key={lang} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-md">
-                        {lang}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-sm text-gray-500 mt-2">
-                    {guide.experienceYears} {t('guides.experience')}
-                  </p>
-                </div>
-              </div>
-            </Card>
-
             {/* Bio */}
-            <Card className="p-6">
-              <h2 className="text-lg font-bold text-karakoram mb-2">{t('guides.bio')}</h2>
-              <p className="text-gray-600 leading-relaxed">{guide.bio}</p>
+            <Card className="p-6 relative overflow-hidden">
+              <ContourWatermark />
+              <div className="relative">
+                <h2 className="text-lg font-bold text-karakoram mb-2">{t('guides.bio')}</h2>
+                {guide.bio ? (
+                  <p className="text-gray-600 leading-relaxed">
+                    <span className="text-3xl leading-none text-karakoram/20 align-middle mr-1">“</span>
+                    {guide.bio}
+                  </p>
+                ) : (
+                  <p className="text-gray-400 italic">{t('guides.noBio')}</p>
+                )}
+              </div>
             </Card>
 
             {/* Services */}
             {(guide.services || []).length > 0 && (
               <Card className="p-6">
                 <h2 className="text-lg font-bold text-karakoram mb-3">{t('guides.services')}</h2>
-                <ul className="grid sm:grid-cols-2 gap-2">
+                <div className="grid sm:grid-cols-2 gap-3">
                   {guide.services.map((service) => (
-                    <li key={service} className="flex items-center gap-2 text-sm text-gray-600">
-                      <span className="text-mountain">✓</span> {service}
-                    </li>
+                    <ServiceTile key={service} label={service} />
                   ))}
-                </ul>
+                </div>
+              </Card>
+            )}
+
+            {/* Languages */}
+            {(guide.languages || []).length > 0 && (
+              <Card className="p-6">
+                <h2 className="text-lg font-bold text-karakoram mb-3">🌐 {t('guides.languages')}</h2>
+                <div className="flex flex-wrap gap-2">
+                  {(guide.languages || []).map((lang) => (
+                    <span key={lang} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-karakoram/5 text-karakoram/90 text-sm rounded-lg border border-karakoram/10">
+                      <span className="w-1.5 h-1.5 rounded-full bg-golden" /> {lang}
+                    </span>
+                  ))}
+                </div>
               </Card>
             )}
 
             {/* Reviews */}
             <Card className="p-6">
-              <h2 className="text-lg font-bold text-karakoram mb-4">
-                {t('guides.reviews')} ({reviews.length})
-              </h2>
+              <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+                <h2 className="text-lg font-bold text-karakoram">
+                  {t('guides.reviews')} ({reviews.length})
+                </h2>
+                {reviews.length > 0 && (
+                  <div className="flex items-center gap-2">
+                    <StarRating rating={guide.rating} />
+                    <span className="text-sm text-gray-500 font-medium">
+                      {Number(guide.rating || 0).toFixed(1)}
+                    </span>
+                  </div>
+                )}
+              </div>
               {reviews.length === 0 ? (
                 <p className="text-sm text-gray-500">{t('guides.noReviewsYet')}</p>
               ) : (
                 <ul className="space-y-4">
-                  {reviews.map((review) => (
-                    <li key={review.id || `${review.author}-${review.createdAt}`} className="border-b border-gray-100 last:border-0 pb-4 last:pb-0">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="font-semibold text-karakoram text-sm">{review.author}</span>
-                        <span className="text-xs text-gray-400">
-                          {review.createdAt ? new Date(review.createdAt).toLocaleDateString() : ''}
-                        </span>
-                      </div>
-                      <StarRating rating={review.rating} size="w-3.5 h-3.5" />
-                      <p className="text-sm text-gray-600 mt-1">{review.text}</p>
-                    </li>
-                  ))}
+                  {reviews.map((review) => {
+                    const initial = (review.author || '?').charAt(0).toUpperCase();
+                    return (
+                      <li key={review.id || `${review.author}-${review.createdAt}`} className="border-b border-gray-100 last:border-0 pb-4 last:pb-0">
+                        <div className="flex items-center gap-3 mb-1">
+                          <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-karakoram/10 text-karakoram font-bold shrink-0">
+                            {initial}
+                          </span>
+                          <div>
+                            <div className="font-semibold text-karakoram text-sm">{review.author}</div>
+                            <div className="text-xs text-gray-400">
+                              {review.createdAt ? new Date(review.createdAt).toLocaleDateString() : ''}
+                            </div>
+                          </div>
+                        </div>
+                        <StarRating rating={review.rating} size="w-3.5 h-3.5" />
+                        <p className="text-sm text-gray-600 mt-1">{review.text}</p>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </Card>
@@ -238,20 +346,27 @@ export default function GuideProfilePage() {
           {/* Right column: contact */}
           <div className="space-y-6">
             <div className="lg:sticky lg:top-24 space-y-4">
-              <Card className="p-6">
-                <p className="text-2xl font-bold text-karakoram">
-                  {guide.pricePerConsultation > 0 ? (
-                    <>
-                      PKR {Number(guide.pricePerConsultation).toLocaleString()}
-                      <span className="text-sm font-normal text-gray-500"> / {t('guides.perConsultation')}</span>
-                    </>
-                  ) : (
-                    t('guides.priceOnRequest')
+              <Card className="p-6 relative overflow-hidden">
+                <ContourWatermark />
+                <div className="relative">
+                  <div className="flex items-end justify-between mb-1">
+                    <p className="text-2xl font-bold text-karakoram">
+                      {guide.pricePerConsultation > 0 ? (
+                        <>
+                          PKR {Number(guide.pricePerConsultation).toLocaleString()}
+                          <span className="text-sm font-normal text-gray-500"> / {t('guides.perConsultation')}</span>
+                        </>
+                      ) : (
+                        t('guides.priceOnRequest')
+                      )}
+                    </p>
+                  </div>
+                  {guide.availability && (
+                    <p className="text-sm text-gray-500 mt-1">
+                      🕒 {t('guides.availability')}: {guide.availability}
+                    </p>
                   )}
-                </p>
-                {guide.availability && (
-                  <p className="text-sm text-gray-500 mt-1">{t('guides.availability')}: {guide.availability}</p>
-                )}
+                </div>
               </Card>
 
               <Card className="p-6 space-y-3">
@@ -272,7 +387,7 @@ export default function GuideProfilePage() {
 
               {guide.featured && (
                 <Card className="p-4 text-center">
-                  <Badge className="bg-golden/15 text-golden border-golden/30">★ Featured</Badge>
+                  <Badge className="bg-golden/15 text-golden border-golden/30">★ {t('guides.featuredBadge')}</Badge>
                 </Card>
               )}
             </div>
