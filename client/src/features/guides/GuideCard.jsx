@@ -39,7 +39,7 @@ export default function GuideCard({ guide, compact = false }) {
         <div className="relative">
           {guide.photoUrl ? (
             isLogo(guide.photoUrl) ? (
-              <div className={`w-full ${compact ? 'h-40' : 'h-48'} bg-gray-50 flex items-center justify-center p-6`}>
+              <div className={`w-full ${compact ? 'h-40' : 'h-48'} bg-gray-50 flex items-center justify-center p-3`}>
                 <img src={guide.photoUrl} alt={guide.name} loading="lazy" className="w-full h-full object-contain" />
               </div>
             ) : (
@@ -112,7 +112,7 @@ export default function GuideCard({ guide, compact = false }) {
 
           <div className={`flex ${compact ? 'flex-col mt-4' : 'flex-wrap gap-2 mt-4'}`}>
             {compact ? (
-              <Button as={Link} to={`/guides/${guide.slug}`} variant="primary" size="md" className="w-full">
+              <Button as={Link} to={`/guides/${guide.slug}`} variant="accent" size="md" className="w-full">
                 {t('guides.viewProfile')}
               </Button>
             ) : (
@@ -129,7 +129,7 @@ export default function GuideCard({ guide, compact = false }) {
                     <ButtonIcon name={btn.icon} /> {btn.label || t(btn.labelKey)}
                   </Button>
                 ))}
-                <Button as={Link} to={`/guides/${guide.slug}`} variant="primary" size="sm">
+                <Button as={Link} to={`/guides/${guide.slug}`} variant="accent" size="sm">
                   {t('guides.viewProfile')}
                 </Button>
               </>

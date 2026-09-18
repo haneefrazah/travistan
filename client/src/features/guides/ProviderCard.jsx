@@ -56,7 +56,7 @@ export default function ProviderCard({ guide }) {
             >
               {guide.photoUrl ? (
                 guide.photoUrl.startsWith('data:') ? (
-                  <div className="w-full aspect-[4/3] bg-gray-50 flex items-center justify-center p-6">
+                  <div className="w-full aspect-[4/3] bg-gray-50 flex items-center justify-center p-3">
                     <img src={guide.photoUrl} alt={guide.name} loading="lazy" className="w-full h-full object-contain" />
                   </div>
                 ) : (
@@ -140,7 +140,7 @@ export default function ProviderCard({ guide }) {
                     <ButtonIcon name={whatsappBtn.icon} /> {whatsappBtn.label || t('guides.whatsapp')}
                   </Button>
                 )}
-                <Button as={Link} to={profileUrl} variant="primary" size="sm" className="flex-1">
+                <Button as={Link} to={profileUrl} variant="accent" size="sm" className="flex-1">
                   {t('guides.viewProvider')} →
                 </Button>
               </div>

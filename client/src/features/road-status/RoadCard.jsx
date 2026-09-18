@@ -36,7 +36,7 @@ export default function RoadCard({ road }) {
   return (
     <motion.div variants={fadeInUp} className="h-full">
       <Card hover className="p-6 h-full flex flex-col">
-        <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mb-3">
           <h3 className="text-lg font-bold text-karakoram leading-snug">{road.name}</h3>
           <Badge className={`shrink-0 px-3 py-1 text-sm font-bold ${status.classes}`}>{t(`status.${statusKey}`)}</Badge>
         </div>
