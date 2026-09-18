@@ -29,6 +29,10 @@ export default function GuideCard({ guide, compact = false }) {
   const { t } = useTranslation();
   const isAgency = guide.type === 'agency';
   const isRental = guide.type === 'rental';
+  const langs = (guide.languages || [])
+    .flatMap((l) => l.split(',').map((s) => s.trim()))
+    .filter(Boolean)
+    .slice(0, 3);
 
   return (
     <motion.div variants={fadeInUp} className="h-full">
@@ -62,14 +66,11 @@ export default function GuideCard({ guide, compact = false }) {
                 {t('guides.verificationPending')}
               </Badge>
             )}
-            {guide.featured && (
-              <Badge className="bg-golden border-golden text-white">★ Featured</Badge>
-            )}
           </div>
         </div>
 
         <div className="p-5 flex-1 flex flex-col">
-          <h3 className="text-lg font-bold text-karakoram">{guide.name}</h3>
+          <h3 className="text-lg font-bold text-karakoram capitalize">{guide.name}</h3>
           <p className="text-sm text-gray-500 mb-2">{guide.location}</p>
           {guide.reviewCount > 0 && (
             <div className="flex items-center gap-2">
@@ -81,8 +82,8 @@ export default function GuideCard({ guide, compact = false }) {
           )}
 
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {(guide.languages || []).slice(0, 3).map((lang) => (
-              <span key={lang} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-md">
+            {langs.map((lang) => (
+              <span key={lang} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-md capitalize">
                 {lang}
               </span>
             ))}
@@ -104,22 +105,30 @@ export default function GuideCard({ guide, compact = false }) {
             )}
           </p>
 
-          <div className={`flex flex-wrap gap-2 mt-4 ${compact ? 'flex-col' : ''}`}>
-            {getEffectiveButtons(guide).map((btn) => (
-              <Button
-                key={btn.id}
-                as="a"
-                href={btn.href}
-                {...(btn.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                variant="outline"
-                size="sm"
-              >
-                <ButtonIcon name={btn.icon} /> {btn.label || t(btn.labelKey)}
+          <div className={`flex ${compact ? 'flex-col mt-4' : 'flex-wrap gap-2 mt-4'}`}>
+            {compact ? (
+              <Button as={Link} to={`/guides/${guide.slug}`} variant="primary" size="md" className="w-full">
+                {t('guides.viewProfile')}
               </Button>
-            ))}
-            <Button as={Link} to={`/guides/${guide.slug}`} variant="primary" size="sm">
-              {t('guides.viewProfile')}
-            </Button>
+            ) : (
+              <>
+                {getEffectiveButtons(guide).map((btn) => (
+                  <Button
+                    key={btn.id}
+                    as="a"
+                    href={btn.href}
+                    {...(btn.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    variant="outline"
+                    size="sm"
+                  >
+                    <ButtonIcon name={btn.icon} /> {btn.label || t(btn.labelKey)}
+                  </Button>
+                ))}
+                <Button as={Link} to={`/guides/${guide.slug}`} variant="primary" size="sm">
+                  {t('guides.viewProfile')}
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </Card>

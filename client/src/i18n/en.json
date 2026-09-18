@@ -48,6 +48,7 @@
     "reopening": "Est. reopening",
     "alternative": "Alternative route",
     "noResults": "No roads match your search.",
+    "noUpdate": "No specific update available for this road.",
     "preview": "Road Status Preview"
   },
   "guides": {

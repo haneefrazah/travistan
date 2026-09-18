@@ -45,7 +45,7 @@ function FaqItem({ question, answer }) {
       >
         {question}
         <span
-          className={`text-xl text-gray-400 transition-transform duration-200 ${open ? 'rotate-45' : ''}`}
+          className={`text-2xl font-bold text-karakoram transition-transform duration-200 ${open ? 'rotate-45' : ''}`}
         >
           +
         </span>

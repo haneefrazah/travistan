@@ -37,7 +37,7 @@ export default function Hero() {
           >
             {t('hero.subheading')}
           </motion.p>
-          <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 justify-center">
+          <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-5 justify-center">
             <Button as={Link} to="/road-status" variant="accent" size="lg">
               {t('hero.ctaRoad')}
             </Button>
@@ -46,7 +46,7 @@ export default function Hero() {
               to="/guides"
               variant="primary"
               size="lg"
-              className="bg-white/15 backdrop-blur-sm hover:bg-white/25 border border-white/30"
+              className="bg-white/10 backdrop-blur-md hover:bg-white/20 border-2 border-white/40"
             >
               {t('hero.ctaGuide')}
             </Button>

@@ -45,7 +45,11 @@ export default function RoadCard({ road }) {
           {t('roadStatus.lastUpdated')}: {formatDate(road.lastUpdated)}
         </div>
 
-        {road.reason && <p className="text-sm text-gray-600 mb-4">{road.reason}</p>}
+        {road.reason ? (
+          <p className="text-sm text-gray-600 mb-4 line-clamp-2">{road.reason}</p>
+        ) : (
+          <p className="text-sm text-gray-400 italic mb-4">{t('roadStatus.noUpdate')}</p>
+        )}
 
         <div className="mt-auto space-y-2 pt-3 border-t border-gray-100">
           {road.estimatedReopening && (
