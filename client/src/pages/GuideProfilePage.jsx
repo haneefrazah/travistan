@@ -15,6 +15,7 @@ import { StarRating } from '../features/guides/GuideCard';
 import VerifiedBadge from '../features/guides/VerifiedBadge';
 import { getEffectiveButtons } from '../lib/buttons';
 import { ButtonIcon } from '../components/ui/ButtonIcons';
+import { titleCase } from '../lib/format';
 
 function ContourWatermark({ className = '' }) {
   return (
@@ -212,7 +213,9 @@ export default function GuideProfilePage() {
                 <img
                   src={guide.photoUrl}
                   alt={guide.name}
-                  className="relative w-full aspect-square object-cover rounded-[1.75rem] border-4 border-white/20 shadow-card"
+                  className={`relative w-full aspect-square rounded-[1.75rem] border-4 border-white/20 shadow-card ${
+                    guide.photoUrl.startsWith('data:') ? 'object-contain bg-white' : 'object-cover'
+                  }`}
                   loading="eager"
                   fetchPriority="high"
                 />
@@ -240,7 +243,7 @@ export default function GuideProfilePage() {
                   <svg className="w-4 h-4 text-golden" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                   </svg>
-                  {guide.location}
+{titleCase(guide.location)}
                 </span>
                 {guide.specialization && (
                   <span className="inline-flex items-center gap-1.5 text-sm sm:text-base">

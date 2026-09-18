@@ -46,7 +46,7 @@ export default function Hero() {
               to="/guides"
               variant="primary"
               size="lg"
-              className="bg-white/10 backdrop-blur-md hover:bg-white/20 border-2 border-white/40"
+              className="bg-white/25 backdrop-blur-md hover:bg-white/35 border-2 border-white/60 hover:border-white/80 shadow-lg"
             >
               {t('hero.ctaGuide')}
             </Button>

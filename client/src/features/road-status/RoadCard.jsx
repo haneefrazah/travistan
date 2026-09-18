@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import Card from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
-import { ROAD_STATUS } from '../../lib/constants';
+import { ROAD_STATUS, resolveRoadStatus } from '../../lib/constants';
 import { fadeInUp } from '../../lib/motion';
 
 function formatDate(iso) {
@@ -30,7 +30,7 @@ function formatDateOnly(iso) {
 
 export default function RoadCard({ road }) {
   const { t } = useTranslation();
-  const statusKey = ROAD_STATUS[road.status] ? road.status : 'caution';
+  const statusKey = resolveRoadStatus(road);
   const status = ROAD_STATUS[statusKey];
 
   return (
@@ -45,13 +45,15 @@ export default function RoadCard({ road }) {
           {t('roadStatus.lastUpdated')}: {formatDate(road.lastUpdated)}
         </div>
 
-        {road.reason ? (
-          <p className="text-sm text-gray-600 mb-4 line-clamp-2">{road.reason}</p>
-        ) : (
-          <p className="text-sm text-gray-400 italic mb-4">{t('roadStatus.noUpdate')}</p>
-        )}
+        <div className="flex-1">
+          {road.reason ? (
+            <p className="text-sm text-gray-600 line-clamp-2">{road.reason}</p>
+          ) : (
+            <p className="text-sm text-gray-600">{t('roadStatus.noUpdate')}</p>
+          )}
+        </div>
 
-        <div className="mt-auto space-y-2 pt-3 border-t border-gray-100">
+        <div className="mt-4 space-y-2 pt-3 border-t border-gray-100">
           {road.estimatedReopening && (
             <p className="text-sm text-gray-500">
               <span className="font-medium">{t('roadStatus.reopening')}:</span>{' '}

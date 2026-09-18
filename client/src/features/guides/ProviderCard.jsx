@@ -9,6 +9,7 @@ import { fadeInUp } from '../../lib/motion';
 import { getEffectiveButtons } from '../../lib/buttons';
 import { ButtonIcon } from '../../components/ui/ButtonIcons';
 import VerifiedBadge from './VerifiedBadge';
+import { titleCase } from '../../lib/format';
 
 function ContourWatermark() {
   return (
@@ -54,12 +55,18 @@ export default function ProviderCard({ guide }) {
               className="block overflow-hidden [backface-visibility:hidden] focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
             >
               {guide.photoUrl ? (
-                <img
-                  src={guide.photoUrl}
-                  alt={guide.name}
-                  loading="lazy"
-                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                guide.photoUrl.startsWith('data:') ? (
+                  <div className="w-full aspect-[4/3] bg-gray-50 flex items-center justify-center p-6">
+                    <img src={guide.photoUrl} alt={guide.name} loading="lazy" className="w-full h-full object-contain" />
+                  </div>
+                ) : (
+                  <img
+                    src={guide.photoUrl}
+                    alt={guide.name}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )
               ) : (
                 <div className="w-full aspect-[4/3] bg-karakoram/10 flex items-center justify-center text-6xl">
                   {isAgency ? '🏔️' : isRental ? '🚙' : '🧭'}
@@ -91,7 +98,7 @@ export default function ProviderCard({ guide }) {
                   <svg className="w-3.5 h-3.5 text-karakoram" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                   </svg>
-                  {guide.location || t('guides.types.all')}
+                  {titleCase(guide.location) || t('guides.types.all')}
                 </span>
               </div>
 

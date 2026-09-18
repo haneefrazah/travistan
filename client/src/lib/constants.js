@@ -15,6 +15,21 @@ export const ROAD_STATUS = {
 
 export const ROAD_STATUS_ORDER = ['open', 'caution', 'closed'];
 
+export function resolveRoadStatus(road) {
+  const raw = road && ROAD_STATUS[road.status] ? road.status : 'caution';
+  if (raw === 'closed') return 'closed';
+  const reason = (road?.reason || '').toLowerCase();
+  const clear =
+    /clear and passable|passable for all vehicle types|fully open|completely open|no restrictions|no issues/.test(
+      reason
+    );
+  const hazardous =
+    /snow|chain|ice|avalanche|landslide|rockfall|muddy|flood|caution|advis|heavy rain|risk/.test(reason);
+  if (clear) return 'open';
+  if (hazardous) return 'caution';
+  return raw;
+}
+
 export const NAV_LINKS = [
   { key: 'home', path: '/' },
   { key: 'roadStatus', path: '/road-status' },

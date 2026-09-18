@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { api } from '../lib/api';
+import { resolveRoadStatus } from '../lib/constants';
 
 export function useRoads() {
   const [roads, setRoads] = useState([]);
@@ -35,7 +36,7 @@ export function useRoadFilters(roads) {
 
   const filtered = roads.filter((road) => {
     const matchesSearch = (road.name || '').toLowerCase().includes(search.toLowerCase());
-    const matchesStatus = statusFilter === 'all' || road.status === statusFilter;
+    const matchesStatus = statusFilter === 'all' || resolveRoadStatus(road) === statusFilter;
     const matchesRegion = regionFilter === 'all' || road.region === regionFilter;
     return matchesSearch && matchesStatus && matchesRegion;
   });

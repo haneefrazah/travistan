@@ -7,6 +7,7 @@ import Badge from '../../components/ui/Badge';
 import { fadeInUp } from '../../lib/motion';
 import { getEffectiveButtons } from '../../lib/buttons';
 import { ButtonIcon } from '../../components/ui/ButtonIcons';
+import { titleCase, normalizeLanguages } from '../../lib/format';
 
 export function StarRating({ rating, size = 'w-4 h-4' }) {
   return (
@@ -29,22 +30,26 @@ export default function GuideCard({ guide, compact = false }) {
   const { t } = useTranslation();
   const isAgency = guide.type === 'agency';
   const isRental = guide.type === 'rental';
-  const langs = (guide.languages || [])
-    .flatMap((l) => l.split(',').map((s) => s.trim()))
-    .filter(Boolean)
-    .slice(0, 3);
+  const langs = normalizeLanguages(guide.languages).slice(0, 3);
+  const isLogo = (url) => typeof url === 'string' && url.startsWith('data:');
 
   return (
     <motion.div variants={fadeInUp} className="h-full">
       <Card hover className="overflow-hidden h-full flex flex-col">
         <div className="relative">
           {guide.photoUrl ? (
-            <img
-              src={guide.photoUrl}
-              alt={guide.name}
-              loading="lazy"
-              className={`w-full object-cover ${compact ? 'h-40' : 'h-48'}`}
-            />
+            isLogo(guide.photoUrl) ? (
+              <div className={`w-full ${compact ? 'h-40' : 'h-48'} bg-gray-50 flex items-center justify-center p-6`}>
+                <img src={guide.photoUrl} alt={guide.name} loading="lazy" className="w-full h-full object-contain" />
+              </div>
+            ) : (
+              <img
+                src={guide.photoUrl}
+                alt={guide.name}
+                loading="lazy"
+                className={`w-full object-cover ${compact ? 'h-40' : 'h-48'}`}
+              />
+            )
           ) : (
             <div className={`w-full ${compact ? 'h-40' : 'h-48'} bg-karakoram/10 flex items-center justify-center`}>
               <span className="text-4xl">{isAgency ? '🏔️' : isRental ? '🚙' : '🧭'}</span>
@@ -71,7 +76,7 @@ export default function GuideCard({ guide, compact = false }) {
 
         <div className="p-5 flex-1 flex flex-col">
           <h3 className="text-lg font-bold text-karakoram capitalize">{guide.name}</h3>
-          <p className="text-sm text-gray-500 mb-2">{guide.location}</p>
+          <p className="text-sm text-gray-500 mb-2">{titleCase(guide.location)}</p>
           {guide.reviewCount > 0 && (
             <div className="flex items-center gap-2">
               <StarRating rating={guide.rating} />

@@ -18,7 +18,7 @@ export default function RoadStatusPreview({ roads, loading }) {
             </h2>
             <p className="text-gray-500">{t('roadStatus.subtitle')}</p>
           </div>
-          <Button as={Link} to="/road-status" variant="outline" size="sm">
+          <Button as={Link} to="/road-status" variant="accent" size="sm">
             {t('hero.ctaRoad')}
           </Button>
         </div>
