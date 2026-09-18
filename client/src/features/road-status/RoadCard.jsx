@@ -34,7 +34,7 @@ export default function RoadCard({ road }) {
   const status = ROAD_STATUS[statusKey];
 
   return (
-    <motion.div variants={fadeInUp}>
+    <motion.div variants={fadeInUp} className="h-full">
       <Card hover className="p-6 h-full flex flex-col">
         <div className="flex items-start justify-between gap-3 mb-3">
           <h3 className="text-lg font-bold text-karakoram leading-snug">{road.name}</h3>

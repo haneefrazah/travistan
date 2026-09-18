@@ -28,7 +28,7 @@ export default function Footer() {
             <p className="text-sm text-white/60">{t('footer.tagline')}</p>
 
             <div className="mt-4">
-              <h4 className="text-sm font-semibold text-white mb-3">{t('footer.followUs')}</h4>
+              <h3 className="text-sm font-semibold text-white mb-3">{t('footer.followUs')}</h3>
               <div className="flex gap-3">
                 {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                   <a
@@ -47,7 +47,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white mb-3">{t('footer.quickLinks')}</h4>
+            <h3 className="text-sm font-semibold text-white mb-3">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.path}>
@@ -60,7 +60,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white mb-3">{t('footer.legal')}</h4>
+            <h3 className="text-sm font-semibold text-white mb-3">{t('footer.legal')}</h3>
             <ul className="space-y-2">
               <li>
                 <Link to="/about" className="text-sm text-white/60 hover:text-white transition-colors">

@@ -30,10 +30,12 @@ export default function HowItWorks() {
               <div className="w-16 h-16 mx-auto rounded-2xl bg-white shadow-soft border border-gray-100 flex items-center justify-center text-2xl mb-4">
                 {item.icon}
               </div>
-              <div className="absolute top-0 right-1/2 translate-x-14 -translate-y-1 w-7 h-7 rounded-full bg-golden text-white flex items-center justify-center text-xs font-bold">
-                {item.step}
-              </div>
-              <h3 className="font-bold text-karakoram mb-2">{t(`howItWorks.${item.key}`)}</h3>
+              <h3 className="font-bold text-karakoram mb-2">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-golden text-white text-xs font-bold mr-2 align-[-1px]">
+                  {item.step}
+                </span>
+                {t(`howItWorks.${item.key}`)}
+              </h3>
               <p className="text-sm text-gray-500 max-w-xs mx-auto">{t(`howItWorks.${item.key}Desc`)}</p>
             </motion.div>
           ))}

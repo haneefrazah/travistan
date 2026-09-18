@@ -31,7 +31,7 @@ export default function GuideCard({ guide, compact = false }) {
   const isRental = guide.type === 'rental';
 
   return (
-    <motion.div variants={fadeInUp}>
+    <motion.div variants={fadeInUp} className="h-full">
       <Card hover className="overflow-hidden h-full flex flex-col">
         <div className="relative">
           {guide.photoUrl ? (
@@ -111,7 +111,7 @@ export default function GuideCard({ guide, compact = false }) {
                 as="a"
                 href={btn.href}
                 {...(btn.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                variant={btn.color}
+                variant="outline"
                 size="sm"
               >
                 <ButtonIcon name={btn.icon} /> {btn.label || t(btn.labelKey)}
