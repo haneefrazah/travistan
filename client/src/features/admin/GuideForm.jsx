@@ -211,6 +211,7 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
             <Select value={form.type} onChange={(e) => set('type', e.target.value)} className={inputCls}>
               <option value="guide">{t('guides.types.guide')}</option>
               <option value="agency">{t('guides.types.agency')}</option>
+              <option value="rental">{t('guides.types.rental')}</option>
             </Select>
           </div>
         </div>

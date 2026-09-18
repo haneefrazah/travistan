@@ -28,6 +28,7 @@ export function StarRating({ rating, size = 'w-4 h-4' }) {
 export default function GuideCard({ guide, compact = false }) {
   const { t } = useTranslation();
   const isAgency = guide.type === 'agency';
+  const isRental = guide.type === 'rental';
 
   return (
     <motion.div variants={fadeInUp}>
@@ -42,7 +43,7 @@ export default function GuideCard({ guide, compact = false }) {
             />
           ) : (
             <div className={`w-full ${compact ? 'h-40' : 'h-48'} bg-karakoram/10 flex items-center justify-center`}>
-              <span className="text-4xl">{isAgency ? '🏔️' : '🧭'}</span>
+              <span className="text-4xl">{isAgency ? '🏔️' : isRental ? '🚙' : '🧭'}</span>
             </div>
           )}
           <div className="absolute top-3 left-3 flex flex-col gap-1.5">

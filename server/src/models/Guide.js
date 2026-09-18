@@ -4,7 +4,7 @@ const guideSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, trim: true },
-    type: { type: String, enum: ['guide', 'agency'], default: 'guide', index: true },
+    type: { type: String, enum: ['guide', 'agency', 'rental'], default: 'guide', index: true },
     photoUrl: { type: String, default: '' },
     location: { type: String, default: '' },
     languages: { type: [String], default: [] },

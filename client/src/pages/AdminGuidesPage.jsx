@@ -120,6 +120,7 @@ export default function AdminGuidesPage() {
         <div className="space-y-3">
           {guides.map((guide, index) => {
             const isAgency = guide.type === 'agency';
+            const isRental = guide.type === 'rental';
             return (
               <Card key={guide.id || guide.slug} className="p-4 sm:p-5">
                 <div className="flex flex-col md:flex-row md:items-center gap-4">
@@ -151,14 +152,14 @@ export default function AdminGuidesPage() {
                       <img src={guide.photoUrl} alt={guide.name} className="w-14 h-14 rounded-xl object-cover shrink-0" />
                     ) : (
                       <div className="w-14 h-14 rounded-xl bg-karakoram/10 flex items-center justify-center text-2xl shrink-0">
-                        {isAgency ? '🏔️' : '🧭'}
+                        {isAgency ? '🏔️' : isRental ? '🚙' : '🧭'}
                       </div>
                     )}
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="font-semibold text-karakoram truncate">{guide.name}</h3>
                         <Badge className={isAgency ? 'bg-golden/15 text-golden border-golden/30' : 'bg-mountain/10 text-mountain border-mountain/20'}>
-                          {isAgency ? t('guides.types.agency') : t('guides.types.guide')}
+                          {isAgency ? t('guides.types.agency') : isRental ? t('guides.types.rental') : t('guides.types.guide')}
                         </Badge>
                         {!guide.active && (
                           <Badge className="bg-gray-100 text-gray-500 border-gray-200">Inactive</Badge>

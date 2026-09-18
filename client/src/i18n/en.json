@@ -62,7 +62,8 @@
     "types": {
       "all": "All",
       "guide": "Individual Guide",
-      "agency": "Travel Agency"
+      "agency": "Travel Agency",
+      "rental": "Rental Service"
     },
     "verifiedGuide": "Verified Guide",
     "verifiedAgency": "Verified Agency",

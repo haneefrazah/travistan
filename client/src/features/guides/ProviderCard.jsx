@@ -29,6 +29,7 @@ function ContourWatermark() {
 export default function ProviderCard({ guide }) {
   const { t } = useTranslation();
   const isAgency = guide.type === 'agency';
+  const isRental = guide.type === 'rental';
   const profileUrl = `/guides/${guide.slug}`;
   const buttons = getEffectiveButtons(guide);
   const whatsappBtn = buttons.find((b) => b.id === 'whatsapp');
@@ -61,7 +62,7 @@ export default function ProviderCard({ guide }) {
                 />
               ) : (
                 <div className="w-full aspect-[4/3] bg-karakoram/10 flex items-center justify-center text-6xl">
-                  {isAgency ? '🏔️' : '🧭'}
+                  {isAgency ? '🏔️' : isRental ? '🚙' : '🧭'}
                 </div>
               )}
             </Link>

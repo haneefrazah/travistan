@@ -157,9 +157,10 @@ export default function GuideProfilePage() {
   }
 
   const isAgency = guide.type === 'agency';
+  const isRental = guide.type === 'rental';
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': isAgency ? 'TravelAgency' : 'TouristGuide',
+    '@type': isAgency ? 'TravelAgency' : isRental ? 'RentalService' : 'TouristGuide',
     name: guide.name,
     description: guide.bio,
     image: guide.photoUrl && !guide.photoUrl.startsWith('data:') ? guide.photoUrl : undefined,
@@ -225,7 +226,7 @@ export default function GuideProfilePage() {
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-4">
                 <Badge className="bg-white/15 text-white border-white/30 backdrop-blur-sm text-sm px-3 py-1">
-                  {isAgency ? '🏔️ ' + t('guides.types.agency') : '🧭 ' + t('guides.types.guide')}
+                  {isAgency ? '🏔️ ' + t('guides.types.agency') : isRental ? '🚙 ' + t('guides.types.rental') : '🧭 ' + t('guides.types.guide')}
                 </Badge>
                 {guide.featured && (
                   <Badge className="bg-golden text-white border-golden">★ {t('guides.featuredBadge')}</Badge>

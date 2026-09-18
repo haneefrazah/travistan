@@ -58,6 +58,7 @@ export default function GuideFilters({
             <option value="all">{t('guides.types.all')}</option>
             <option value="guide">{t('guides.types.guide')}</option>
             <option value="agency">{t('guides.types.agency')}</option>
+            <option value="rental">{t('guides.types.rental')}</option>
           </select>
           <Chevron />
         </div>
