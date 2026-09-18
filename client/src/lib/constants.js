@@ -8,9 +8,9 @@ export const BRAND = {
 };
 
 export const ROAD_STATUS = {
-  open: { label: 'Open', classes: 'bg-mountain/10 text-mountain border-mountain/20' },
-  caution: { label: 'Caution', classes: 'bg-golden/15 text-golden border-golden/30' },
-  closed: { label: 'Closed', classes: 'bg-red-50 text-red-600 border-red-200' },
+  open: { label: 'Open', classes: 'bg-mountain text-white border-mountain' },
+  caution: { label: 'Caution', classes: 'bg-golden text-white border-golden' },
+  closed: { label: 'Closed', classes: 'bg-red-600 text-white border-red-600' },
 };
 
 export const ROAD_STATUS_ORDER = ['open', 'caution', 'closed'];

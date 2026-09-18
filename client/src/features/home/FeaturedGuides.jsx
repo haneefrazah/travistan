@@ -11,7 +11,7 @@ export default function FeaturedGuides({ guides, loading }) {
   return (
     <section className="py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-8">
+        <div className="flex items-center justify-between mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-karakoram mb-1">
               {t('guides.featured')}
