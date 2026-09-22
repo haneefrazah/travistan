@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import rateLimit from 'express-rate-limit';
 import Guide from '../models/Guide.js';
 import Review from '../models/Review.js';
+import Lead from '../models/Lead.js';
 import { sampleGuides, sampleReviews } from '../seed/sampleData.js';
 import { getDb } from '../config/db.js';
 
@@ -17,6 +18,14 @@ const reviewLimiter = rateLimit({
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   message: { message: 'Too many reviews submitted. Please try again later.' },
+});
+
+const leadLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 60,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { message: 'Too many requests. Please try again later.' },
 });
 
 router.get('/', async (req, res, next) => {
@@ -99,6 +108,29 @@ router.post('/:slug/reviews', reviewLimiter, async (req, res, next) => {
     res.status(201).json({
       message: 'Thank you! Your testimonial was submitted and will appear after admin approval.',
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/:slug/leads', leadLimiter, async (req, res, next) => {
+  try {
+    const { slug } = req.params;
+    const { type } = req.body;
+
+    if (type !== 'whatsapp' && type !== 'call' && type !== 'custom') {
+      return res.status(400).json({ message: 'Invalid lead type' });
+    }
+
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(204).end();
+    }
+
+    const guide = await Guide.findOne({ slug, active: true }).select('name').lean();
+    if (!guide) return res.status(204).end();
+
+    await Lead.create({ guideSlug: slug, guideName: guide.name, type });
+    res.status(204).end();
   } catch (err) {
     next(err);
   }

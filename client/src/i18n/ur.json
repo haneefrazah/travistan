@@ -168,7 +168,18 @@
     "messagesNewBadge": "نیا",
     "markRead": "پڑھا ہوا نشان لگائیں",
     "markAllRead": "سب کو پڑھا ہوا نشان لگائیں",
-    "replyViaEmail": "ای میل کے ذریعے جواب دیں"
+    "replyViaEmail": "ای میل کے ذریعے جواب دیں",
+    "leads": "واٹس ایپ لیڈز",
+    "leadsSubtitle": "ہر لسٹنگ کے واٹس ایپ بٹن پر کتنی بار کلک ہوا",
+    "leadsTotal": "کل واٹس ایپ لیڈز",
+    "leadsThisWeek": "اس ہفتے کے لیڈز",
+    "leadsTableTitle": "لسٹنگ کے لحاظ سے لیڈز",
+    "leadsColumnGuide": "لسٹنگ",
+    "leadsColumnLast": "آخری لیڈ",
+    "leadsColumnCount": "لیڈز",
+    "leadsEmpty": "ابھی کوئی لیڈ نہیں۔ واٹس ایپ کلکس یہاں ظاہر ہوں گے۔",
+    "leadsRecent": "حالیہ سرگرمی",
+    "leadsRecentEmpty": "ابھی کوئی واٹس ایپ کلک ریکارڈ نہیں ہوا۔"
   },
   "auth": {
     "loginTitle": "ایڈمن لاگ ان",

@@ -8,6 +8,7 @@ import Badge from '../../components/ui/Badge';
 import { fadeInUp } from '../../lib/motion';
 import { getEffectiveButtons } from '../../lib/buttons';
 import { ButtonIcon } from '../../components/ui/ButtonIcons';
+import { trackWhatsAppClick } from '../../lib/leads';
 import { titleCase } from '../../lib/format';
 
 function ContourWatermark() {
@@ -119,6 +120,7 @@ export default function ProviderCard({ guide }) {
                   <Button
                     as="a"
                     href={whatsappBtn.href}
+                    onClick={() => trackWhatsAppClick(guide)}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="whatsapp"

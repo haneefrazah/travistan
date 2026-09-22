@@ -90,6 +90,11 @@ export default function AdminDashboardPage() {
             <StatCard label={t('admin.avgRating')} value={data.avgRating || '—'} accent="text-golden" />
           </div>
 
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+            <StatCard label={t('admin.leadsTotal')} value={data.totalLeads || 0} accent="text-mountain" />
+            <StatCard label={t('admin.leadsThisWeek')} value={data.leadsThisWeek || 0} accent="text-golden" />
+          </div>
+
           <div className="mt-8">
             <h2 className="text-sm font-semibold text-gray-500 mb-3">Road status breakdown</h2>
             <div className="h-4 rounded-full bg-gray-100 overflow-hidden flex">

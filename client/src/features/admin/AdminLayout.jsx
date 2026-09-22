@@ -11,6 +11,7 @@ const navItems = [
   { to: '/admin/guides', label: 'guides', end: false },
   { to: '/admin/reviews', label: 'reviews', end: false },
   { to: '/admin/messages', label: 'messages', end: false },
+  { to: '/admin/leads', label: 'leads', end: false },
 ];
 
 export default function AdminLayout() {

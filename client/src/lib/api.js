@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || '';
+export const API_BASE = import.meta.env.VITE_API_URL || '';
 
 export class ApiError extends Error {
   constructor(message, status) {
@@ -65,6 +65,9 @@ export const api = {
       token,
     }),
   getAllGuides: (token) => request('/api/admin/guides', { token }),
+  getLeads: (token) => request('/api/admin/leads', { token }),
+  trackLead: (slug, type) =>
+    request(`/api/guides/${slug}/leads`, { method: 'POST', body: JSON.stringify({ type }) }),
   createRoad: (data, token) =>
     request('/api/admin/roads', { method: 'POST', body: JSON.stringify(data), token }),
   updateRoad: (id, data, token) =>

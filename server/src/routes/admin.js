@@ -4,6 +4,7 @@ import Road from '../models/Road.js';
 import Guide from '../models/Guide.js';
 import Review from '../models/Review.js';
 import Message from '../models/Message.js';
+import Lead from '../models/Lead.js';
 import Admin from '../models/Admin.js';
 import { requireAdmin } from '../middleware/verifyAdmin.js';
 import { getDb } from '../config/db.js';
@@ -178,11 +179,13 @@ router.get('/guides', async (_req, res, next) => {
 router.get('/analytics', async (_req, res, next) => {
   try {
 
-    const [roads, guides, reviews, messages] = await Promise.all([
+    const [roads, guides, reviews, messages, totalLeads, leadsThisWeek] = await Promise.all([
       Road.find().lean(),
       Guide.find().lean(),
       Review.find().lean(),
       Message.find().lean(),
+      Lead.countDocuments(),
+      Lead.countDocuments({ createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } }),
     ]);
 
     const avgRating = guides.length
@@ -202,6 +205,8 @@ router.get('/analytics', async (_req, res, next) => {
       totalReviews: reviews.length,
       unreadMessages: messages.filter((m) => !m.read).length,
       totalMessages: messages.length,
+      totalLeads,
+      leadsThisWeek,
     });
   } catch (err) {
     next(err);
@@ -290,6 +295,38 @@ router.delete('/guides/:id', async (req, res, next) => {
     if (!guide) return res.status(404).json({ message: 'Guide not found' });
     await Review.deleteMany({ guideId: guide.slug });
     res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/leads', async (_req, res, next) => {
+  try {
+    const [rows, recent, total] = await Promise.all([
+      Lead.aggregate([
+        {
+          $group: {
+            _id: '$guideSlug',
+            guideName: { $first: '$guideName' },
+            count: { $sum: 1 },
+            lastAt: { $max: '$createdAt' },
+          },
+        },
+        { $sort: { count: -1 } },
+      ]),
+      Lead.find().sort({ createdAt: -1 }).limit(10).lean(),
+      Lead.countDocuments(),
+    ]);
+
+    res.json({
+      total,
+      rows,
+      recent: recent.map((r) => ({
+        guideSlug: r.guideSlug,
+        guideName: r.guideName,
+        createdAt: r.createdAt,
+      })),
+    });
   } catch (err) {
     next(err);
   }

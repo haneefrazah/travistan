@@ -15,6 +15,7 @@ import { StarRating } from '../features/guides/GuideCard';
 import { getEffectiveButtons } from '../lib/buttons';
 import { ButtonIcon } from '../components/ui/ButtonIcons';
 import { titleCase } from '../lib/format';
+import { trackWhatsAppClick } from '../lib/leads';
 
 function ContourWatermark({ className = '' }) {
   return (
@@ -392,6 +393,7 @@ export default function GuideProfilePage() {
                     key={btn.id}
                     as="a"
                     href={btn.href}
+                    onClick={() => btn.id === 'whatsapp' && trackWhatsAppClick(guide)}
                     {...(btn.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     variant={btn.color}
                     className="w-full"

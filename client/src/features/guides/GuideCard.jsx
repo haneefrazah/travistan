@@ -7,6 +7,7 @@ import { fadeInUp } from '../../lib/motion';
 import { getEffectiveButtons } from '../../lib/buttons';
 import { ButtonIcon } from '../../components/ui/ButtonIcons';
 import { titleCase, normalizeLanguages } from '../../lib/format';
+import { trackWhatsAppClick } from '../../lib/leads';
 
 export function StarRating({ rating, size = 'w-4 h-4' }) {
   return (
@@ -104,6 +105,7 @@ export default function GuideCard({ guide, compact = false }) {
                     key={btn.id}
                     as="a"
                     href={btn.href}
+                    onClick={() => btn.id === 'whatsapp' && trackWhatsAppClick(guide)}
                     {...(btn.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     variant="outline"
                     size="sm"

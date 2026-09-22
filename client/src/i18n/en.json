@@ -168,7 +168,18 @@
     "messagesNewBadge": "New",
     "markRead": "Mark read",
     "markAllRead": "Mark all as read",
-    "replyViaEmail": "Reply via email"
+    "replyViaEmail": "Reply via email",
+    "leads": "WhatsApp Leads",
+    "leadsSubtitle": "How many people clicked the WhatsApp button on each listing",
+    "leadsTotal": "Total WhatsApp Leads",
+    "leadsThisWeek": "Leads This Week",
+    "leadsTableTitle": "Leads by Listing",
+    "leadsColumnGuide": "Listing",
+    "leadsColumnLast": "Last Lead",
+    "leadsColumnCount": "Leads",
+    "leadsEmpty": "No leads yet. WhatsApp clicks will show up here.",
+    "leadsRecent": "Recent Activity",
+    "leadsRecentEmpty": "No WhatsApp clicks recorded yet."
   },
   "auth": {
     "loginTitle": "Admin Login",
