@@ -12,7 +12,6 @@ import { PageSkeleton } from '../components/ui/Skeleton';
 import { useGuide } from '../hooks/useGuides';
 import { api } from '../lib/api';
 import { StarRating } from '../features/guides/GuideCard';
-import VerifiedBadge from '../features/guides/VerifiedBadge';
 import { getEffectiveButtons } from '../lib/buttons';
 import { ButtonIcon } from '../components/ui/ButtonIcons';
 import { titleCase } from '../lib/format';
@@ -182,7 +181,7 @@ export default function GuideProfilePage() {
     <>
       <SEOHead
         title={guide.name}
-        description={`${guide.specialization} in ${guide.location} — verified on Travistan.`}
+        description={`${guide.specialization} in ${guide.location} — on Travistan.`}
         path={`/guides/${guide.slug}`}
         image={guide.photoUrl}
       />
@@ -219,9 +218,6 @@ export default function GuideProfilePage() {
                   loading="eager"
                   fetchPriority="high"
                 />
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20">
-                  <VerifiedBadge guide={guide} light />
-                </div>
               </div>
             )}
 
@@ -251,8 +247,6 @@ export default function GuideProfilePage() {
                   </span>
                 )}
               </div>
-
-              {!guide.photoUrl && <VerifiedBadge guide={guide} light className="mb-5" />}
 
               {/* Stats bar */}
               {stats.length > 0 && (

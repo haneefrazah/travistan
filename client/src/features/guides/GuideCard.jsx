@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
-import Badge from '../../components/ui/Badge';
 import { fadeInUp } from '../../lib/motion';
 import { getEffectiveButtons } from '../../lib/buttons';
 import { ButtonIcon } from '../../components/ui/ButtonIcons';
@@ -55,23 +54,6 @@ export default function GuideCard({ guide, compact = false }) {
               <span className="text-4xl">{isAgency ? '🏔️' : isRental ? '🚙' : '🧭'}</span>
             </div>
           )}
-          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-            {guide.verificationStatus === 'verified' ? (
-              <Badge className="bg-white/95 border-white text-karakoram shadow-soft">
-                <svg className="w-3 h-3 text-mountain" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                {isAgency ? t('guides.verifiedAgency') : t('guides.verifiedGuide')}
-              </Badge>
-            ) : (
-              <Badge className="bg-amber-50/95 border-amber-200 text-amber-700 shadow-soft">
-                <svg className="w-3 h-3 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .27.108.512.293.695l3.5 3.5a.75.75 0 001.06-1.06l-3.353-3.354V5z" clipRule="evenodd" />
-                </svg>
-                {t('guides.verificationPending')}
-              </Badge>
-            )}
-          </div>
         </div>
 
         <div className="p-5 flex-1 flex flex-col">

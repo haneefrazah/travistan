@@ -8,7 +8,6 @@ import Badge from '../../components/ui/Badge';
 import { fadeInUp } from '../../lib/motion';
 import { getEffectiveButtons } from '../../lib/buttons';
 import { ButtonIcon } from '../../components/ui/ButtonIcons';
-import VerifiedBadge from './VerifiedBadge';
 import { titleCase } from '../../lib/format';
 
 function ContourWatermark() {
@@ -76,7 +75,6 @@ export default function ProviderCard({ guide }) {
           </motion.div>
 
           <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
-            <VerifiedBadge guide={guide} light />
             {guide.featured && (
               <Badge className="bg-golden border-golden text-white shadow-soft">★ Featured</Badge>
             )}
@@ -90,7 +88,7 @@ export default function ProviderCard({ guide }) {
 
             <div className="relative">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
-                <h3 className="text-lg font-bold text-karakoram leading-tight">{guide.name}</h3>
+                <h2 className="text-lg font-bold text-karakoram leading-tight">{guide.name}</h2>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 mb-2">
@@ -114,16 +112,6 @@ export default function ProviderCard({ guide }) {
               {guide.specialization && (
                 <p className="text-sm text-gray-600 mb-2">{guide.specialization}</p>
               )}
-
-              {/* Trust strip */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-gray-100 pt-3 mb-3 text-xs text-gray-500">
-                <span className="inline-flex items-center gap-1">
-                  <span className="text-mountain">✓</span> {t('guides.identityVerified')}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="text-mountain">✓</span> {t('guides.experienceVerified')}
-                </span>
-              </div>
 
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row gap-2 mt-auto">
