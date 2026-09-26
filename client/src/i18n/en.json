@@ -66,6 +66,11 @@
       "agency": "Travel Agency",
       "rental": "Rental Service"
     },
+    "typeLabels": {
+      "guide": "Guide",
+      "agency": "Travel Agency",
+      "rental": "Rentals"
+    },
     "verifiedGuide": "Verified Guide",
     "verifiedAgency": "Verified Agency",
     "travistanVerified": "Travistan Verified",

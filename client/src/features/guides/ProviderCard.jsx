@@ -31,6 +31,16 @@ export default function ProviderCard({ guide }) {
   const { t } = useTranslation();
   const isAgency = guide.type === 'agency';
   const isRental = guide.type === 'rental';
+  const typeLabel = isAgency
+    ? t('guides.typeLabels.agency')
+    : isRental
+      ? t('guides.typeLabels.rental')
+      : t('guides.typeLabels.guide');
+  const typeBadgeClass = isAgency
+    ? 'bg-golden/15 text-golden border-golden/30'
+    : isRental
+      ? 'bg-karakoram/10 text-karakoram border-karakoram/20'
+      : 'bg-mountain/10 text-mountain border-mountain/20';
   const profileUrl = `/guides/${guide.slug}`;
   const buttons = getEffectiveButtons(guide);
   const whatsappBtn = buttons.find((b) => b.id === 'whatsapp');
@@ -88,8 +98,9 @@ export default function ProviderCard({ guide }) {
             <ContourWatermark />
 
             <div className="relative">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
-                <h2 className="text-lg font-bold text-karakoram leading-tight">{guide.name}</h2>
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1">
+                <h2 className="text-lg font-bold text-karakoram leading-tight min-w-0">{guide.name}</h2>
+                <Badge className={`${typeBadgeClass} shrink-0 ms-auto`}>{typeLabel}</Badge>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 mb-2">

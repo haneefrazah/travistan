@@ -66,6 +66,11 @@
       "agency": "ٹریول ایجنسی",
       "rental": "رینٹل سروس"
     },
+    "typeLabels": {
+      "guide": "گائیڈ",
+      "agency": "ٹریول ایجنسی",
+      "rental": "رینٹل"
+    },
     "verifiedGuide": "تصدیق شدہ گائیڈ",
     "verifiedAgency": "تصدیق شدہ ایجنسی",
     "travistanVerified": "ٹریوسٹان تصدیق شدہ",
