@@ -31,6 +31,7 @@ export default function ProviderCard({ guide }) {
   const { t } = useTranslation();
   const isAgency = guide.type === 'agency';
   const isRental = guide.type === 'rental';
+  const photoIsUpload = guide.photoIsUpload ?? (guide.photoUrl || '').startsWith('data:');
   const typeLabel = isAgency
     ? t('guides.typeLabels.agency')
     : isRental
@@ -65,15 +66,16 @@ export default function ProviderCard({ guide }) {
               className="block overflow-hidden [backface-visibility:hidden] focus:outline-none focus-visible:ring-2 focus-visible:ring-karakoram/40"
             >
               {guide.photoUrl ? (
-                guide.photoUrl.startsWith('data:') ? (
+                photoIsUpload ? (
                   <div className="w-full aspect-[4/3] bg-gray-50 flex items-center justify-center p-3">
-                    <img src={guide.photoUrl} alt={guide.name} loading="lazy" className="w-full h-full object-contain" />
+                    <img src={guide.photoUrl} alt={guide.name} loading="lazy" decoding="async" className="w-full h-full object-contain" />
                   </div>
                 ) : (
                   <img
                     src={guide.photoUrl}
                     alt={guide.name}
                     loading="lazy"
+                    decoding="async"
                     className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 )

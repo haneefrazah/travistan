@@ -159,12 +159,13 @@ export default function GuideProfilePage() {
 
   const isAgency = guide.type === 'agency';
   const isRental = guide.type === 'rental';
+  const photoIsUpload = guide.photoIsUpload ?? (guide.photoUrl || '').startsWith('data:');
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': isAgency ? 'TravelAgency' : isRental ? 'RentalService' : 'TouristGuide',
     name: guide.name,
     description: guide.bio,
-    image: guide.photoUrl && !guide.photoUrl.startsWith('data:') ? guide.photoUrl : undefined,
+    image: guide.photoUrl && !photoIsUpload ? guide.photoUrl : undefined,
     address: { '@type': 'PostalAddress', addressLocality: guide.location },
     aggregateRating: guide.reviewCount
       ? { '@type': 'AggregateRating', ratingValue: guide.rating, reviewCount: guide.reviewCount }
@@ -213,8 +214,9 @@ export default function GuideProfilePage() {
                 <img
                   src={guide.photoUrl}
                   alt={guide.name}
+                  decoding="async"
                   className={`relative w-full aspect-square rounded-[1.75rem] border-4 border-white/20 shadow-card ${
-                    guide.photoUrl.startsWith('data:') ? 'object-contain bg-white' : 'object-cover'
+                    photoIsUpload ? 'object-contain bg-white' : 'object-cover'
                   }`}
                   loading="eager"
                   fetchPriority="high"

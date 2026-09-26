@@ -31,22 +31,23 @@ export default function GuideCard({ guide, compact = false }) {
   const isAgency = guide.type === 'agency';
   const isRental = guide.type === 'rental';
   const langs = normalizeLanguages(guide.languages).slice(0, 3);
-  const isLogo = (url) => typeof url === 'string' && url.startsWith('data:');
+  const isLogo = guide.photoIsUpload ?? (guide.photoUrl || '').startsWith('data:');
 
   return (
     <motion.div variants={fadeInUp} className="h-full">
       <Card hover className="overflow-hidden h-full flex flex-col">
         <div className="relative">
           {guide.photoUrl ? (
-            isLogo(guide.photoUrl) ? (
+            isLogo ? (
               <div className={`w-full ${compact ? 'h-40' : 'h-48'} bg-gray-50 flex items-center justify-center p-3`}>
-                <img src={guide.photoUrl} alt={guide.name} loading="lazy" className="w-full h-full object-contain" />
+                <img src={guide.photoUrl} alt={guide.name} loading="lazy" decoding="async" className="w-full h-full object-contain" />
               </div>
             ) : (
               <img
                 src={guide.photoUrl}
                 alt={guide.name}
                 loading="lazy"
+                decoding="async"
                 className={`w-full object-cover ${compact ? 'h-40' : 'h-48'}`}
               />
             )

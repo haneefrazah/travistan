@@ -12,6 +12,40 @@ const dbReady = () => mongoose.connection.readyState === 1;
 
 const ensureDb = () => getDb().catch(() => {});
 
+const PHOTO_CACHE_CONTROL = 'public, max-age=31536000, immutable';
+const LIST_CACHE_CONTROL = 'public, max-age=30, s-maxage=120, stale-while-revalidate=600';
+
+const isRemoteUrl = (value) => /^https?:\/\//i.test(value);
+const isDataUrl = (value) => typeof value === 'string' && value.startsWith('data:');
+
+function mediaPath(req, guide, value, index) {
+  if (!isDataUrl(value) || !guide.slug) return value;
+  const stamp = guide.updatedAt ? new Date(guide.updatedAt).getTime() : String(value).length;
+  const suffix = index === undefined ? '' : `/${index}`;
+  return `${req.protocol}://${req.get('host')}/api/guides/photo/${encodeURIComponent(guide.slug)}${suffix}?v=${stamp}`;
+}
+
+function publicGuide(req, guide) {
+  if (!guide || typeof guide !== 'object') return guide;
+  const photo = mediaPath(req, guide, guide.photoUrl);
+  return {
+    ...guide,
+    photoUrl: photo,
+    photoIsUpload: isDataUrl(guide.photoUrl),
+    gallery: Array.isArray(guide.gallery)
+      ? guide.gallery.map((item, i) => mediaPath(req, guide, item, i))
+      : guide.gallery,
+  };
+}
+
+function parseDataUrl(value) {
+  const match = /^data:([^;,]+)?(;base64)?,([\s\S]*)$/.exec(value);
+  if (!match) return null;
+  const mime = match[1] || 'application/octet-stream';
+  const body = match[2] ? Buffer.from(match[3], 'base64') : Buffer.from(decodeURIComponent(match[3]), 'utf8');
+  return { mime, body };
+}
+
 const reviewLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   limit: 10,
@@ -28,6 +62,51 @@ const leadLimiter = rateLimit({
   message: { message: 'Too many requests. Please try again later.' },
 });
 
+async function sendPhoto(req, res, next) {
+  try {
+    const { slug } = req.params;
+    const index = Number.parseInt(req.params.index, 10);
+
+    await ensureDb();
+
+    let source;
+    if (!dbReady()) {
+      source = sampleGuides.find((g) => g.slug === slug);
+    } else {
+      source = await Guide.findOne({ slug }).select('photoUrl gallery').lean();
+    }
+
+    if (!source) return res.status(404).end();
+
+    const value = Number.isInteger(index)
+      ? Array.isArray(source.gallery) && source.gallery[index]
+      : source.photoUrl;
+
+    if (!value) return res.status(404).end();
+
+    if (isRemoteUrl(value)) {
+      res.set('Cache-Control', PHOTO_CACHE_CONTROL);
+      return res.redirect(302, value);
+    }
+
+    const parsed = parseDataUrl(value);
+    if (!parsed) return res.status(404).end();
+
+    res.set({
+      'Content-Type': parsed.mime,
+      'Content-Length': String(parsed.body.length),
+      'Cache-Control': PHOTO_CACHE_CONTROL,
+    });
+    if (req.method === 'HEAD') return res.end();
+    return res.end(parsed.body);
+  } catch (err) {
+    next(err);
+  }
+}
+
+router.get('/photo/:slug/:index', sendPhoto);
+router.get('/photo/:slug', sendPhoto);
+
 router.get('/', async (req, res, next) => {
   try {
     const { type } = req.query;
@@ -37,14 +116,16 @@ router.get('/', async (req, res, next) => {
     if (!dbReady()) {
       let data = sampleGuides.filter((g) => g.active);
       if (type) data = data.filter((g) => g.type === type);
-      return res.json(data);
+      res.set('Cache-Control', LIST_CACHE_CONTROL);
+      return res.json(data.map((g) => publicGuide(req, g)));
     }
 
     const filter = { active: true };
     if (type === 'guide' || type === 'agency' || type === 'rental') filter.type = type;
 
-    const guides = await Guide.find(filter).sort({ order: 1, featured: -1, rating: -1 });
-    res.json(guides);
+    const guides = await Guide.find(filter).sort({ order: 1, featured: -1, rating: -1 }).lean();
+    res.set('Cache-Control', LIST_CACHE_CONTROL);
+    res.json(guides.map((g) => publicGuide(req, g)));
   } catch (err) {
     next(err);
   }
@@ -59,17 +140,19 @@ router.get('/:slug', async (req, res, next) => {
     if (!dbReady()) {
       const guide = sampleGuides.find((g) => g.slug === slug && g.active);
       if (!guide) return res.status(404).json({ message: 'Guide not found' });
-      return res.json({ guide, reviews: sampleReviews[slug] || [] });
+      res.set('Cache-Control', LIST_CACHE_CONTROL);
+      return res.json({ guide: publicGuide(req, guide), reviews: sampleReviews[slug] || [] });
     }
 
-    const guide = await Guide.findOne({ slug, active: true });
+    const guide = await Guide.findOne({ slug, active: true }).lean();
     if (!guide) return res.status(404).json({ message: 'Guide not found' });
 
     const reviews = await Review.find({ guideId: slug, approved: true })
       .sort({ createdAt: -1 })
       .lean();
+    res.set('Cache-Control', LIST_CACHE_CONTROL);
     res.json({
-      guide,
+      guide: publicGuide(req, guide),
       reviews: reviews.map((r) => ({ ...r, id: r._id.toString(), _id: undefined, __v: undefined })),
     });
   } catch (err) {

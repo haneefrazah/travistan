@@ -1,5 +1,5 @@
-const DEFAULT_MAX_DIM = 1600;
-const DEFAULT_QUALITY = 0.8;
+const DEFAULT_MAX_DIM = 900;
+const DEFAULT_QUALITY = 0.82;
 
 export function isImageFile(file) {
   return !!file && file.type.startsWith('image/');

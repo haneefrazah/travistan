@@ -5,6 +5,9 @@ import Button from '../../components/ui/Button';
 import { Field, Input, Select, Textarea } from '../../components/ui/Fields';
 import { BUTTON_ICON_OPTIONS } from '../../components/ui/ButtonIcons';
 import { fileToResizedDataUrl } from '../../lib/imageUpload';
+import { knownPlaceOptions } from '../../lib/locations';
+
+const KNOWN_PLACES = knownPlaceOptions();
 
 function uid() {
   return `btn-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -217,7 +220,17 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
         </div>
 
         <Field label="Location">
-          <Input value={form.location} onChange={(e) => set('location', e.target.value)} placeholder="Hunza Valley" />
+          <Input
+            list="known-locations"
+            value={form.location}
+            onChange={(e) => set('location', e.target.value)}
+            placeholder="Hunza Valley"
+          />
+          <datalist id="known-locations">
+            {KNOWN_PLACES.map((place) => (
+              <option key={place} value={place} />
+            ))}
+          </datalist>
         </Field>
 
         <Field label="Photo">

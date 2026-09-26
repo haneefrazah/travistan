@@ -51,6 +51,20 @@
     "noUpdate": "No specific update available for this road.",
     "preview": "Road Status Preview"
   },
+  "locations": {
+    "hint": "Pick a region or a specific place",
+    "other": "Other locations",
+    "regionCount": "{{count}} in this area",
+    "regions": {
+      "northern": "Northern Pakistan",
+      "gbt": "Gilgit-Baltistan",
+      "chitral": "Chitral",
+      "kaghan": "Kaghan Valley",
+      "hazara": "Hazara",
+      "punjab": "Punjab & Islamabad",
+      "kpk": "Khyber Pakhtunkhwa"
+    }
+  },
   "guides": {
     "title": "Local Guides & Agencies",
     "subtitle": "Verified experts across Northern Pakistan",

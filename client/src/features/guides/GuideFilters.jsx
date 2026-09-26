@@ -1,4 +1,8 @@
+import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ALL_LOCATIONS, REGION_PREFIX } from '../../lib/locations';
+
+const NESTED_INDENT = '\u00a0\u00a0\u00a0';
 
 const selectWrapClass =
   'relative flex-1 min-w-[140px]';
@@ -27,7 +31,7 @@ export default function GuideFilters({
   setLocationFilter,
   languageFilter,
   setLanguageFilter,
-  locations,
+  locationOptions,
   languages,
 }) {
   const { t } = useTranslation();
@@ -63,14 +67,32 @@ export default function GuideFilters({
           <Chevron />
         </div>
 
-        <div className={`${selectWrapClass} max-w-[220px]`}>
-          <select value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)} className={selectClass} aria-label={t('guides.filterLocation')}>
-            <option value="all">
+        <div className={`${selectWrapClass} max-w-[240px]`}>
+          <select
+            value={locationFilter}
+            onChange={(e) => setLocationFilter(e.target.value)}
+            className={selectClass}
+            aria-label={t('guides.filterLocation')}
+          >
+            <option value={ALL_LOCATIONS}>
               {t('guides.filterLocation')}: {t('guides.types.all')}
             </option>
-            {locations.map((loc) => (
-              <option key={loc} value={loc}>
-                {loc}
+            {locationOptions.groups.map((group) => (
+              <Fragment key={group.regionId}>
+                <option value={`${REGION_PREFIX}${group.regionId}`}>
+                  {t(`locations.regions.${group.regionId}`, group.regionId)} ({group.count})
+                </option>
+                {group.places.map((place) => (
+                  <option key={place.value} value={place.value}>
+                    {NESTED_INDENT}
+                    {place.label} ({place.count})
+                  </option>
+                ))}
+              </Fragment>
+            ))}
+            {locationOptions.ungrouped.map((place) => (
+              <option key={place.value} value={place.value}>
+                {place.label} ({place.count})
               </option>
             ))}
           </select>

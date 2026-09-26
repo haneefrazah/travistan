@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { api } from '../lib/api';
+import { ALL_LOCATIONS, buildLocationOptions, locationMatches } from '../lib/locations';
 
 export function useGuides() {
   const [guides, setGuides] = useState([]);
@@ -58,11 +59,17 @@ export function useGuide(slug) {
 export function useGuideFilters(guides) {
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
-  const [locationFilter, setLocationFilter] = useState('all');
+  const [locationFilter, setLocationFilter] = useState(ALL_LOCATIONS);
   const [languageFilter, setLanguageFilter] = useState('all');
 
-  const locations = [...new Set(guides.map((g) => g.location))];
-  const languages = [...new Set(guides.flatMap((g) => g.languages || []))];
+  const locationOptions = useMemo(
+    () => buildLocationOptions(guides.map((g) => g.location)),
+    [guides]
+  );
+  const languages = useMemo(
+    () => [...new Set(guides.flatMap((g) => g.languages || []))],
+    [guides]
+  );
 
   const filtered = guides.filter((guide) => {
     const matchesSearch =
@@ -70,7 +77,7 @@ export function useGuideFilters(guides) {
       (guide.location || '').toLowerCase().includes(search.toLowerCase()) ||
       (guide.specialization || '').toLowerCase().includes(search.toLowerCase());
     const matchesType = typeFilter === 'all' || guide.type === typeFilter;
-    const matchesLocation = locationFilter === 'all' || guide.location === locationFilter;
+    const matchesLocation = locationMatches(guide.location, locationFilter);
     const matchesLanguage =
       languageFilter === 'all' || (guide.languages || []).includes(languageFilter);
     return matchesSearch && matchesType && matchesLocation && matchesLanguage;
@@ -86,7 +93,7 @@ export function useGuideFilters(guides) {
     languageFilter,
     setLanguageFilter,
     filtered,
-    locations,
+    locationOptions,
     languages,
   };
 }
