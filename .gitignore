@@ -10,3 +10,6 @@ dist-analyze/
 
 .vercel
 .env*
+
+# Downloaded master for scripts/generate-images.mjs; re-fetched on demand.
+scripts/.hero-source.jpg

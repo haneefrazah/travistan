@@ -2,6 +2,7 @@ const REVEAL_SELECTOR = '[data-reveal]:not([data-reveal-done])';
 
 let observer = null;
 let domObserver = null;
+let scanQueued = false;
 
 function revealAll() {
   document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
@@ -10,8 +11,18 @@ function revealAll() {
 }
 
 function scan() {
+  scanQueued = false;
   if (!observer) return;
   document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => observer.observe(el));
+}
+
+// The mutation observer watches the whole subtree, so the initial React render
+// fires it hundreds of times. Collapsing a burst into one scan per frame keeps
+// that from turning into a long main-thread task.
+function queueScan() {
+  if (scanQueued) return;
+  scanQueued = true;
+  requestAnimationFrame(scan);
 }
 
 export function initReveal() {
@@ -32,7 +43,7 @@ export function initReveal() {
     { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
   );
 
-  domObserver = new MutationObserver(scan);
+  domObserver = new MutationObserver(queueScan);
   domObserver.observe(document.documentElement, { childList: true, subtree: true });
 
   scan();

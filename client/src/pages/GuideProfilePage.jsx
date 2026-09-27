@@ -115,7 +115,7 @@ function ReviewForm({ slug }) {
                 >
                   <svg
                     className={`w-7 h-7 transition-colors ${
-                      star <= (hover || rating) ? 'text-golden' : 'text-gray-200'
+                      star <= (hover || rating) ? 'text-golden-strong' : 'text-gray-200'
                     }`}
                     fill="currentColor"
                     viewBox="0 0 20 20"
@@ -233,7 +233,7 @@ export default function GuideProfilePage() {
                   {isAgency ? '🏔️ ' + t('guides.types.agency') : isRental ? '🚙 ' + t('guides.types.rental') : '🧭 ' + t('guides.types.guide')}
                 </Badge>
                 {guide.featured && (
-                  <Badge className="bg-golden text-white border-golden">★ {t('guides.featuredBadge')}</Badge>
+                  <Badge className="bg-golden-strong text-white border-golden-strong">★ {t('guides.featuredBadge')}</Badge>
                 )}
               </div>
 
@@ -241,7 +241,7 @@ export default function GuideProfilePage() {
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/90 mb-5">
                 <span className="inline-flex items-center gap-1.5">
-                  <svg className="w-4 h-4 text-golden" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="w-4 h-4 text-golden-strong" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                   </svg>
 {titleCase(guide.location)}
@@ -410,7 +410,7 @@ export default function GuideProfilePage() {
 
               {guide.featured && (
                 <Card className="p-4 text-center">
-                  <Badge className="bg-golden/15 text-golden border-golden/30">★ {t('guides.featuredBadge')}</Badge>
+                  <Badge className="bg-golden-strong/10 text-golden-strong border-golden-strong/25">★ {t('guides.featuredBadge')}</Badge>
                 </Card>
               )}
             </div>

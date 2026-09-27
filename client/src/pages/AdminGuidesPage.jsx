@@ -158,7 +158,7 @@ export default function AdminGuidesPage() {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="font-semibold text-karakoram truncate">{guide.name}</h3>
-                        <Badge className={isAgency ? 'bg-golden/15 text-golden border-golden/30' : 'bg-mountain/10 text-mountain border-mountain/20'}>
+                        <Badge className={isAgency ? 'bg-golden-strong/10 text-golden-strong border-golden-strong/25' : 'bg-mountain/10 text-mountain border-mountain/20'}>
                           {isAgency ? t('guides.types.agency') : isRental ? t('guides.types.rental') : t('guides.types.guide')}
                         </Badge>
                         {!guide.active && (

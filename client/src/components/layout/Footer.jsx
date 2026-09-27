@@ -19,7 +19,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <img
-                src="/travistanpklogo.png"
+                src="/img/logo-128.png"
                 alt=""
                 width={32}
                 height={32}

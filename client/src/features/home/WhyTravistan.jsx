@@ -3,7 +3,7 @@ import Card from '../../components/ui/Card';
 import { revealStyle } from '../../lib/motion';
 
 const features = [
-  { key: 'realtime', icon: '⚡', color: 'bg-golden/10 text-golden' },
+  { key: 'realtime', icon: '⚡', color: 'bg-golden-strong/10 text-golden-strong' },
   { key: 'verified', icon: '✓', color: 'bg-mountain/10 text-mountain' },
   { key: 'local', icon: '🏔️', color: 'bg-karakoram/10 text-karakoram' },
   { key: 'trust', icon: '🤝', color: 'bg-red-50 text-red-500' },

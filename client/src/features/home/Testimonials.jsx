@@ -34,7 +34,7 @@ export default function Testimonials() {
           {testimonials.map((item, i) => (
             <div key={item.name} data-reveal style={revealStyle(i, 100)} className="h-full">
               <Card hover className="p-6 h-full flex flex-col">
-                <div className="text-golden text-lg mb-3" aria-label="Rated 5 out of 5">
+                <div className="text-golden-strong text-lg mb-3" aria-label="Rated 5 out of 5">
                   ★★★★★
                 </div>
                 <p className="text-gray-600 flex-1 mb-4">“{item.text}”</p>

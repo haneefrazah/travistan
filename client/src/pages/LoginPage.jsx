@@ -41,7 +41,7 @@ export default function LoginPage() {
           <div className="text-center mb-6">
             <Link to="/" className="inline-flex items-center gap-2 mb-4">
               <img
-                src="/travistanpklogo.png"
+                src="/img/logo-128.png"
                 alt="Travistan"
                 className="w-10 h-10 object-contain"
               />

@@ -113,7 +113,7 @@ export default function AdminReviewsPage() {
                         {t('admin.reviewsApproved')}
                       </Badge>
                     ) : (
-                      <Badge className="bg-golden/15 text-golden border-golden/30">
+                      <Badge className="bg-golden-strong/10 text-golden-strong border-golden-strong/25">
                         {t('admin.reviewsPendingBadge')}
                       </Badge>
                     )}

@@ -1,7 +1,7 @@
 const variants = {
   primary: 'bg-karakoram text-white hover:bg-karakoram-light shadow-soft',
   secondary: 'bg-mountain text-white hover:bg-mountain-light shadow-soft',
-  accent: 'bg-golden text-white hover:bg-golden-light shadow-soft',
+  accent: 'bg-golden-strong text-white hover:bg-golden-strong-hover shadow-soft',
   outline: 'border-2 border-karakoram text-karakoram hover:bg-karakoram hover:text-white',
   ghost: 'text-karakoram hover:bg-karakoram/5',
   danger: 'bg-red-600 text-white hover:bg-red-700',

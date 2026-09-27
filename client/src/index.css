@@ -7,6 +7,10 @@
   --color-mountain-light: #2A8F5D;
   --color-golden: #E8A020;
   --color-golden-light: #F0B53E;
+  /* #E8A020 only reaches 2.2:1 against white, so anything that carries text or
+     sits on a light surface uses these darker ambers instead (5.0:1 and 7.1:1). */
+  --color-golden-strong: #B45309;
+  --color-golden-strong-hover: #92400E;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 

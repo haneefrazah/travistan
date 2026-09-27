@@ -13,7 +13,7 @@ export function StarRating({ rating, size = 'w-4 h-4' }) {
       {[1, 2, 3, 4, 5].map((star) => (
         <svg
           key={star}
-          className={`${size} ${star <= Math.round(rating || 0) ? 'text-golden' : 'text-gray-200'}`}
+          className={`${size} ${star <= Math.round(rating || 0) ? 'text-golden-strong' : 'text-gray-200'}`}
           fill="currentColor"
           viewBox="0 0 20 20"
         >

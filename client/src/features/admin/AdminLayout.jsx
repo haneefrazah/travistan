@@ -38,7 +38,7 @@ export default function AdminLayout() {
       <aside className="w-60 bg-karakoram text-white flex flex-col fixed inset-y-0">
         <div className="flex items-center gap-2 px-5 py-5">
           <img
-            src="/travistanpklogo.png"
+            src="/img/logo-128.png"
             alt="Travistan"
             className="w-8 h-8 object-contain"
           />
@@ -60,7 +60,7 @@ export default function AdminLayout() {
               <span className="flex items-center justify-between">
                 <span>{t(`admin.${item.label}`)}</span>
                 {item.to === '/admin/messages' && unread > 0 && (
-                  <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-golden text-white text-[11px] font-bold">
+                  <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-golden-strong text-white text-[11px] font-bold">
                     {unread}
                   </span>
                 )}

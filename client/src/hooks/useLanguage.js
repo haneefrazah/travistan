@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { loadLanguage } from '../i18n';
 
 export function useLanguage() {
   const { i18n } = useTranslation();
@@ -14,7 +15,7 @@ export function useLanguage() {
   const toggleLanguage = () => {
     const next = language === 'en' ? 'ur' : 'en';
     setLanguage(next);
-    i18n.changeLanguage(next);
+    loadLanguage(next).then(() => i18n.changeLanguage(next));
   };
 
   return { language, toggleLanguage };

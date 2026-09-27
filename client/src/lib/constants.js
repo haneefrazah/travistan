@@ -9,7 +9,7 @@ export const BRAND = {
 
 export const ROAD_STATUS = {
   open: { label: 'Open', classes: 'bg-mountain text-white border-mountain' },
-  caution: { label: 'Caution', classes: 'bg-golden text-white border-golden' },
+  caution: { label: 'Caution', classes: 'bg-golden-strong text-white border-golden-strong' },
   closed: { label: 'Closed', classes: 'bg-red-600 text-white border-red-600' },
 };
 

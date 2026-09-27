@@ -122,7 +122,7 @@ export default function AdminMessagesPage() {
                   <div className="flex flex-wrap items-center gap-2 mb-1">
                     <span className="font-semibold text-karakoram">{m.name}</span>
                     {!m.read && (
-                      <Badge className="bg-golden/15 text-golden border-golden/30">
+                      <Badge className="bg-golden-strong/10 text-golden-strong border-golden-strong/25">
                         {t('admin.messagesNewBadge')}
                       </Badge>
                     )}

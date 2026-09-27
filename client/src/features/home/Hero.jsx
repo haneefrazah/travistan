@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Button from '../../components/ui/Button';
-
-const HERO_SRC = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=72';
-const HERO_WIDTHS = [640, 960, 1280, 1920];
+import HeroImage from './HeroImage';
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -11,18 +9,7 @@ export default function Hero() {
   return (
     <section className="relative isolate">
       <div className="absolute inset-0 -z-10">
-        <img
-          src={`${HERO_SRC}&w=1280`}
-          srcSet={HERO_WIDTHS.map((w) => `${HERO_SRC}&w=${w} ${w}w`).join(', ')}
-          sizes="100vw"
-          alt=""
-          width={1920}
-          height={1280}
-          className="w-full h-full object-cover"
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-        />
+        <HeroImage />
         <div className="absolute inset-0 bg-gradient-to-b from-karakoram/85 via-karakoram/70 to-karakoram/55" />
       </div>
 

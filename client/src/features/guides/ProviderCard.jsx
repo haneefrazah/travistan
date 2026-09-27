@@ -36,7 +36,7 @@ export default function ProviderCard({ guide }) {
       ? t('guides.typeLabels.rental')
       : t('guides.typeLabels.guide');
   const typeBadgeClass = isAgency
-    ? 'bg-golden/15 text-golden border-golden/30'
+    ? 'bg-golden-strong/10 text-golden-strong border-golden-strong/25'
     : isRental
       ? 'bg-karakoram/10 text-karakoram border-karakoram/20'
       : 'bg-mountain/10 text-mountain border-mountain/20';
@@ -97,7 +97,7 @@ export default function ProviderCard({ guide }) {
 
           <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
             {guide.featured && (
-              <Badge className="bg-golden border-golden text-white shadow-soft">★ Featured</Badge>
+              <Badge className="bg-golden-strong border-golden-strong text-white shadow-soft">★ Featured</Badge>
             )}
           </div>
         </div>

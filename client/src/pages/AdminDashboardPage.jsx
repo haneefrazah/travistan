@@ -79,7 +79,7 @@ export default function AdminDashboardPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <StatCard label={t('admin.totalRoads')} value={data.totalRoads} />
             <StatCard label={t('admin.openRoads')} value={data.openRoads} accent="text-mountain" />
-            <StatCard label={t('admin.cautionRoads')} value={data.cautionRoads} accent="text-golden" />
+            <StatCard label={t('admin.cautionRoads')} value={data.cautionRoads} accent="text-golden-strong" />
             <StatCard label={t('admin.closedRoads')} value={data.closedRoads} accent="text-red-600" />
           </div>
 
@@ -87,12 +87,12 @@ export default function AdminDashboardPage() {
             <StatCard label={t('admin.totalGuides')} value={data.totalGuides} />
             <StatCard label={t('admin.guidesCount')} value={data.guideCount} />
             <StatCard label={t('admin.agenciesCount')} value={data.agencyCount} />
-            <StatCard label={t('admin.avgRating')} value={data.avgRating || '—'} accent="text-golden" />
+            <StatCard label={t('admin.avgRating')} value={data.avgRating || '—'} accent="text-golden-strong" />
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
             <StatCard label={t('admin.leadsTotal')} value={data.totalLeads || 0} accent="text-mountain" />
-            <StatCard label={t('admin.leadsThisWeek')} value={data.leadsThisWeek || 0} accent="text-golden" />
+            <StatCard label={t('admin.leadsThisWeek')} value={data.leadsThisWeek || 0} accent="text-golden-strong" />
           </div>
 
           <div className="mt-8">
@@ -106,7 +106,7 @@ export default function AdminDashboardPage() {
                     status === 'open'
                       ? 'bg-mountain'
                       : status === 'caution'
-                        ? 'bg-golden'
+                        ? 'bg-golden-strong'
                         : 'bg-red-500';
                   return (
                     <div
@@ -123,7 +123,7 @@ export default function AdminDashboardPage() {
                 <span key={s} className="inline-flex items-center gap-1.5">
                   <span
                     className={`w-2.5 h-2.5 rounded-full ${
-                      s === 'open' ? 'bg-mountain' : s === 'caution' ? 'bg-golden' : 'bg-red-500'
+                      s === 'open' ? 'bg-mountain' : s === 'caution' ? 'bg-golden-strong' : 'bg-red-500'
                     }`}
                   />
                   {t(`status.${s}`)} ({data[`${s}Roads`]})

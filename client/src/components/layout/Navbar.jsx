@@ -16,7 +16,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-2">
             <img
-              src="/travistanpklogo.png"
+              src="/img/logo-128.png"
               alt=""
               width={32}
               height={32}
