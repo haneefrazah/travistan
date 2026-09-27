@@ -20,12 +20,14 @@ export default function Footer() {
             <div className="flex items-center gap-2 mb-3">
               <img
                 src="/travistanpklogo.png"
-                alt="Travistan"
+                alt=""
+                width={32}
+                height={32}
                 className="w-8 h-8 object-contain"
               />
               <span className="text-xl font-bold text-white">Travistan</span>
             </div>
-            <p className="text-sm text-white/60">{t('footer.tagline')}</p>
+            <p className="text-sm text-white/75">{t('footer.tagline')}</p>
 
             <div className="mt-4">
               <h3 className="text-sm font-semibold text-white mb-3">{t('footer.followUs')}</h3>
@@ -51,7 +53,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-sm text-white/60 hover:text-white transition-colors">
+                  <Link to={link.path} className="text-sm text-white/75 hover:text-white transition-colors">
                     {t(`nav.${link.key}`)}
                   </Link>
                 </li>
@@ -63,12 +65,12 @@ export default function Footer() {
             <h3 className="text-sm font-semibold text-white mb-3">{t('footer.legal')}</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/about" className="text-sm text-white/60 hover:text-white transition-colors">
+                <Link to="/privacy" className="text-sm text-white/75 hover:text-white transition-colors">
                   {t('footer.privacy')}
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-sm text-white/60 hover:text-white transition-colors">
+                <Link to="/terms" className="text-sm text-white/75 hover:text-white transition-colors">
                   {t('footer.terms')}
                 </Link>
               </li>
@@ -76,7 +78,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-6 text-center text-xs text-white/40">
+        <div className="border-t border-white/10 mt-8 pt-6 text-center text-xs text-white/70">
           © {year} Travistan. {t('footer.copyright')}
         </div>
       </div>

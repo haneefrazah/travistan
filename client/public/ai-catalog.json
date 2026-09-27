@@ -1,0 +1,9 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Travistan",
+    "documentationUrl": "https://travistanpk.com/llms.txt",
+    "logoUrl": "https://travistanpk.com/favicon-96x96.png"
+  },
+  "entries": []
+}

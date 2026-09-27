@@ -151,6 +151,68 @@
     "send": "Send Message",
     "sent": "Thanks! Your message has been received. We'll get back to you soon."
   },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "What Travistan collects, why we collect it, and how to get in touch about it.",
+      "sections": {
+        "whatWeCollect": {
+          "title": "What we collect",
+          "body": "Browsing Travistan does not require an account. We do not ask for personal details to read road status or browse guides.\n\nIf you choose to contact us, we store the name, email address and message you submit through the contact form. If you submit a review on a guide profile, we store the name, email address and review text you provide.\n\nWhen you tap a WhatsApp or call button on a guide profile, we record that the click happened, which guide it was, and when. We do not record the contents of any conversation you then have with that guide."
+        },
+        "analytics": {
+          "title": "Analytics",
+          "body": "We use Google Analytics and Microsoft Clarity to understand which pages are useful and where the site is slow. These tools record aggregate, pseudonymous usage data such as page views, approximate location at country level, and device type. They do not give us your identity.\n\nYou can opt out of Google Analytics and Clarity with browser extensions, and most browsers offer a setting to block third-party trackers entirely."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "Travistan itself sets no cookies and runs no advertising or cross-site tracking. Google Analytics and Microsoft Clarity may set their own cookies or use local storage for measurement; you can block these at the source."
+        },
+        "thirdParties": {
+          "title": "Third parties",
+          "body": "Guide photos are served by us. Contacting a guide takes you to WhatsApp, your phone dialler, or whatever site that guide has listed, and those services have their own privacy policies. Road status imagery and site background photography is loaded from a third-party image host."
+        },
+        "retention": {
+          "title": "Retention",
+          "body": "Contact messages, reviews and lead records are kept only as long as we need them to operate the site and moderate content. You can ask us to delete anything you have sent us."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "For any privacy question, or to request deletion of your data, use the contact form on the Travistan contact page."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "The terms you agree to by using Travistan.",
+      "sections": {
+        "service": {
+          "title": "What Travistan is",
+          "body": "Travistan is a travel information platform. We publish road status information and list independent local guides, agencies and rental providers. We are not a travel agency and we are not the party to any booking."
+        },
+        "noBooking": {
+          "title": "No booking or payment",
+          "body": "Travistan does not take bookings, deposits or payments. Every guide and agency is contracted and paid directly by you, on their own terms. We never handle your money, your travel documents or your personal details on their behalf."
+        },
+        "roadStatus": {
+          "title": "Road status is advisory",
+          "body": "Road conditions in Northern Pakistan change fast with weather, landslides and seasonal snow. Our updates are a guide, not a guarantee. Check with local authorities and your guide before you travel, and never treat this site as the sole basis for a safety decision."
+        },
+        "listings": {
+          "title": "Listings and reviews",
+          "body": "We verify guide identities before publishing a listing, but we cannot vouch for a guide's performance, price or availability. Reviews are moderated. We remove listings or reviews that are misleading, abusive or fraudulent."
+        },
+        "liability": {
+          "title": "Liability",
+          "body": "Travistan is provided as-is. We are not liable for decisions you make based on it, for anything a listed guide or agency does or fails to do, or for losses arising from road conditions, weather, permits or border restrictions."
+        },
+        "changes": {
+          "title": "Changes",
+          "body": "We may update these terms. The version on this page is the one that applies to your use of the site."
+        }
+      }
+    }
+  },
   "admin": {
     "dashboard": "Dashboard",
     "roads": "Manage Roads",

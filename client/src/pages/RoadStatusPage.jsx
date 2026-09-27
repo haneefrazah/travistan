@@ -1,12 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
 import SEOHead from '../components/seo/SEOHead';
 import { useRoads, useRoadFilters } from '../hooks/useRoads';
 import RoadCard from '../features/road-status/RoadCard';
 import RoadFilters, { RoadSearch } from '../features/road-status/RoadFilters';
 import { RoadCardSkeleton } from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
-import { staggerContainer } from '../lib/motion';
+import { revealStyle } from '../lib/motion';
 
 export default function RoadStatusPage() {
   const { t } = useTranslation();
@@ -54,17 +53,18 @@ export default function RoadStatusPage() {
         ) : filtered.length === 0 ? (
           <EmptyState message={t('roadStatus.noResults')} />
         ) : (
-          <motion.div
+          <div
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
             key={`${search}-${statusFilter}-${regionFilter}`}
           >
-            {filtered.map((road) => (
-              <RoadCard key={road.id || road.slug} road={road} />
+            {filtered.map((road, i) => (
+              <RoadCard
+                key={road.id || road.slug}
+                road={road}
+                revealDelay={revealStyle(i)?.transitionDelay}
+              />
             ))}
-          </motion.div>
+          </div>
         )}
       </div>
     </>

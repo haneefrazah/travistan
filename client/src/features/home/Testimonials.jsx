@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
 import Card from '../../components/ui/Card';
-import { fadeInUp } from '../../lib/motion';
+import { revealStyle } from '../../lib/motion';
 
 const testimonials = [
   {
@@ -27,22 +26,24 @@ export default function Testimonials() {
   return (
     <section className="py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12" data-reveal>
           <h2 className="text-2xl sm:text-3xl font-bold text-karakoram">{t('testimonials.title')}</h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {testimonials.map((item, i) => (
-            <motion.div key={item.name} variants={fadeInUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
+            <div key={item.name} data-reveal style={revealStyle(i, 100)} className="h-full">
               <Card hover className="p-6 h-full flex flex-col">
-                <div className="text-golden text-lg mb-3">★★★★★</div>
+                <div className="text-golden text-lg mb-3" aria-label="Rated 5 out of 5">
+                  ★★★★★
+                </div>
                 <p className="text-gray-600 flex-1 mb-4">“{item.text}”</p>
                 <div>
                   <p className="font-semibold text-karakoram">{item.name}</p>
-                  <p className="text-xs text-gray-400">{item.role}</p>
+                  <p className="text-xs text-gray-500">{item.role}</p>
                 </div>
               </Card>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

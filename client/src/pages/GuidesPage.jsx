@@ -1,12 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
 import SEOHead from '../components/seo/SEOHead';
 import { useGuides, useGuideFilters } from '../hooks/useGuides';
 import GuideFilters from '../features/guides/GuideFilters';
 import { ProviderGrid } from '../features/guides/ProviderCard';
 import { GuideCardSkeleton } from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
-import { staggerContainer } from '../lib/motion';
 
 export default function GuidesPage() {
   const { t } = useTranslation();
@@ -38,9 +36,7 @@ export default function GuidesPage() {
         ) : filters.filtered.length === 0 ? (
           <EmptyState message={t('guides.noResults')} />
         ) : (
-          <motion.div variants={staggerContainer} initial="hidden" animate="visible">
-            <ProviderGrid guides={filters.filtered} />
-          </motion.div>
+          <ProviderGrid guides={filters.filtered} />
         )}
       </div>
     </>

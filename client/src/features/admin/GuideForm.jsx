@@ -268,7 +268,7 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
               className="mt-2 w-28 h-28 rounded-2xl object-cover border border-gray-200"
             />
           )}
-          <p className="text-xs text-gray-400 mt-1">Optional URL still works:</p>
+          <p className="text-xs text-gray-500 mt-1">Optional URL still works:</p>
           <Input value={form.photoUrl.startsWith('data:') ? '' : form.photoUrl} onChange={(e) => set('photoUrl', e.target.value)} placeholder="https://... or /uploads/guides/guide-name/photo.jpg" className="mt-1" />
         </Field>
 
@@ -319,12 +319,12 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
               + Add button
             </Button>
           </div>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-gray-500">
             Buttons shown on this guide's profile and card. Leave the list empty to use the default set.
           </p>
 
           {form.buttons.length === 0 ? (
-            <p className="text-sm text-gray-400 py-2">No custom buttons — defaults will be shown.</p>
+            <p className="text-sm text-gray-500 py-2">No custom buttons — defaults will be shown.</p>
           ) : (
             form.buttons.map((b, i) => (
               <div key={b.id} className="border border-gray-100 rounded-lg p-3 space-y-3 bg-gray-50/50">
@@ -396,7 +396,7 @@ export default function GuideForm({ isOpen, onClose, guide, onSave }) {
         <div className="border border-gray-200 rounded-xl p-4 space-y-3">
           <div>
             <label className="text-sm font-semibold text-gray-700 mb-2 block">Verification</label>
-            <p className="text-xs text-gray-400 mb-3">
+            <p className="text-xs text-gray-500 mb-3">
               Choose which documents/details have been verified. If not verified, the profile will show "Pending Verification" to tourists.
             </p>
             <div className="space-y-2">

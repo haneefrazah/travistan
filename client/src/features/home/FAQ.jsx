@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
 import Card from '../../components/ui/Card';
-import { fadeInUp } from '../../lib/motion';
 
 const faqs = [
   {
@@ -69,19 +67,13 @@ export default function FAQ() {
           <h2 className="text-2xl sm:text-3xl font-bold text-karakoram">{t('faq.title')}</h2>
         </div>
 
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-3"
-        >
+        <div data-reveal className="space-y-3">
           {faqs.map((faq) => (
             <Card key={faq.question} className="p-0">
               <FaqItem {...faq} />
             </Card>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

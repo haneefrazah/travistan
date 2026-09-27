@@ -213,6 +213,8 @@ export default function GuideProfilePage() {
                 <div className="absolute -inset-3 rounded-[2rem] bg-white/10 blur-2xl" />
                 <img
                   src={guide.photoUrl}
+                  srcSet={guide.photoSrcSet || undefined}
+                  sizes="(min-width: 640px) 384px, 320px"
                   alt={guide.name}
                   decoding="async"
                   className={`relative w-full aspect-square rounded-[1.75rem] border-4 border-white/20 shadow-card ${
@@ -285,7 +287,7 @@ export default function GuideProfilePage() {
                     {guide.bio}
                   </p>
                 ) : (
-                  <p className="text-gray-400 italic">{t('guides.noBio')}</p>
+                  <p className="text-gray-500 italic">{t('guides.noBio')}</p>
                 )}
               </div>
             </Card>
@@ -345,7 +347,7 @@ export default function GuideProfilePage() {
                           </span>
                           <div>
                             <div className="font-semibold text-karakoram text-sm">{review.author}</div>
-                            <div className="text-xs text-gray-400">
+                            <div className="text-xs text-gray-500">
                               {review.createdAt ? new Date(review.createdAt).toLocaleDateString() : ''}
                             </div>
                           </div>

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_LINKS } from '../../lib/constants';
 import { useLanguage } from '../../hooks/useLanguage';
 
@@ -18,7 +17,9 @@ export default function Navbar() {
           <Link to="/" className="flex items-center gap-2">
             <img
               src="/travistanpklogo.png"
-              alt="Travistan"
+              alt=""
+              width={32}
+              height={32}
               className="w-8 h-8 object-contain"
             />
             <span className="text-xl font-bold text-karakoram">Travistan</span>
@@ -66,36 +67,29 @@ export default function Navbar() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-gray-100 bg-white/95 backdrop-blur-md"
-          >
-            <div className="px-4 py-4 space-y-1">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setMobileOpen(false)}
-                  className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
-                    location.pathname === link.path ? 'text-karakoram bg-karakoram/5' : 'text-gray-600'
-                  }`}
-                >
-                  {t(`nav.${link.key}`)}
-                </Link>
-              ))}
-              <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
-                <button onClick={toggleLanguage} className="text-sm font-medium text-gray-600">
-                  {language === 'en' ? 'اردو' : 'EN'}
-                </button>
-              </div>
+      {mobileOpen && (
+        <div className="menu-enter md:hidden border-t border-gray-100 bg-white/95 backdrop-blur-md overflow-hidden">
+          <div className="px-4 py-4 space-y-1">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setMobileOpen(false)}
+                className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                  location.pathname === link.path ? 'text-karakoram bg-karakoram/5' : 'text-gray-600'
+                }`}
+              >
+                {t(`nav.${link.key}`)}
+              </Link>
+            ))}
+            <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
+              <button onClick={toggleLanguage} className="text-sm font-medium text-gray-600">
+                {language === 'en' ? 'اردو' : 'EN'}
+              </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

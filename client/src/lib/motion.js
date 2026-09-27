@@ -1,18 +1,5 @@
-export const fadeInUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
+export const REVEAL_STEP = 80;
 
-export const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-};
-
-export const staggerContainer = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08 },
-  },
-};
-
-export const viewport = { once: true, amount: 0.2 };
+export function revealStyle(index, step = REVEAL_STEP) {
+  return index > 0 ? { transitionDelay: `${index * step}ms` } : undefined;
+}

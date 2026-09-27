@@ -108,7 +108,7 @@ export default function AdminRoadsPage() {
                       <h3 className="font-semibold text-karakoram truncate">{road.name}</h3>
                       <Badge className={`shrink-0 ${status.classes}`}>{t(`status.${road.status}`)}</Badge>
                     </div>
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-gray-500 mt-1">
                       {road.region} · {t('roadStatus.lastUpdated')}: {formatDate(road.lastUpdated)}
                     </p>
                   </div>

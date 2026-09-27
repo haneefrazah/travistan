@@ -18,23 +18,50 @@ const LIST_CACHE_CONTROL = 'public, max-age=30, s-maxage=120, stale-while-revali
 const isRemoteUrl = (value) => /^https?:\/\//i.test(value);
 const isDataUrl = (value) => typeof value === 'string' && value.startsWith('data:');
 
+const PHOTO_WIDTHS = [240, 320, 480, 640, 960, 1280];
+const RESIZABLE_MIME = /^image\/(jpeg|png|webp|avif)$/;
+const VARIANT_CACHE_MAX = 300;
+const variantCache = new Map();
+
+let sharpPromise;
+function loadSharp() {
+  if (!sharpPromise) {
+    sharpPromise = import('sharp')
+      .then((mod) => mod.default || mod)
+      .catch(() => null);
+  }
+  return sharpPromise;
+}
+
+function versionStamp(guide) {
+  return guide.updatedAt ? new Date(guide.updatedAt).getTime() : '0';
+}
+
 function mediaPath(req, guide, value, index) {
   if (!isDataUrl(value) || !guide.slug) return value;
-  const stamp = guide.updatedAt ? new Date(guide.updatedAt).getTime() : String(value).length;
   const suffix = index === undefined ? '' : `/${index}`;
-  return `${req.protocol}://${req.get('host')}/api/guides/photo/${encodeURIComponent(guide.slug)}${suffix}?v=${stamp}`;
+  return `${req.protocol}://${req.get('host')}/api/guides/photo/${encodeURIComponent(guide.slug)}${suffix}?v=${versionStamp(guide)}`;
+}
+
+function mediaSrcSet(req, guide, value, index) {
+  if (!isDataUrl(value) || !guide.slug) return null;
+  const base = mediaPath(req, guide, value, index);
+  return PHOTO_WIDTHS.map((width) => `${base}&w=${width} ${width}w`).join(', ');
 }
 
 function publicGuide(req, guide) {
   if (!guide || typeof guide !== 'object') return guide;
-  const photo = mediaPath(req, guide, guide.photoUrl);
   return {
     ...guide,
-    photoUrl: photo,
+    photoUrl: mediaPath(req, guide, guide.photoUrl),
+    photoSrcSet: mediaSrcSet(req, guide, guide.photoUrl),
     photoIsUpload: isDataUrl(guide.photoUrl),
     gallery: Array.isArray(guide.gallery)
       ? guide.gallery.map((item, i) => mediaPath(req, guide, item, i))
       : guide.gallery,
+    gallerySrcSet: Array.isArray(guide.gallery)
+      ? guide.gallery.map((item, i) => mediaSrcSet(req, guide, item, i))
+      : null,
   };
 }
 
@@ -44,6 +71,27 @@ function parseDataUrl(value) {
   const mime = match[1] || 'application/octet-stream';
   const body = match[2] ? Buffer.from(match[3], 'base64') : Buffer.from(decodeURIComponent(match[3]), 'utf8');
   return { mime, body };
+}
+
+async function renderVariant(parsed, width, cacheKey) {
+  if (variantCache.has(cacheKey)) return variantCache.get(cacheKey);
+  if (!RESIZABLE_MIME.test(parsed.mime)) return null;
+
+  const sharp = await loadSharp();
+  if (!sharp) return null;
+
+  const buffer = await sharp(parsed.body, { failOn: 'none' })
+    .rotate()
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality: 72, effort: 4 })
+    .toBuffer();
+
+  const variant = { mime: 'image/webp', body: buffer };
+  if (variantCache.size >= VARIANT_CACHE_MAX) {
+    variantCache.delete(variantCache.keys().next().value);
+  }
+  variantCache.set(cacheKey, variant);
+  return variant;
 }
 
 const reviewLimiter = rateLimit({
@@ -91,6 +139,27 @@ async function sendPhoto(req, res, next) {
 
     const parsed = parseDataUrl(value);
     if (!parsed) return res.status(404).end();
+
+    const requestedWidth = Number.parseInt(req.query.w, 10);
+    const width = PHOTO_WIDTHS.includes(requestedWidth) ? requestedWidth : null;
+
+    if (width) {
+      const variant = await renderVariant(
+        parsed,
+        width,
+        `${slug}|${Number.isInteger(index) ? index : 'photo'}|${versionStamp(source)}|${width}`
+      );
+      if (variant) {
+        res.set({
+          'Content-Type': variant.mime,
+          'Content-Length': String(variant.body.length),
+          'Cache-Control': PHOTO_CACHE_CONTROL,
+          Vary: 'Accept',
+        });
+        if (req.method === 'HEAD') return res.end();
+        return res.end(variant.body);
+      }
+    }
 
     res.set({
       'Content-Type': parsed.mime,

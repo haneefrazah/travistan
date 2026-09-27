@@ -22,7 +22,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
           <h2 className="text-xl font-bold text-karakoram">{title}</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
+            className="text-gray-500 hover:text-gray-600 text-2xl leading-none"
             aria-label="Close"
           >
             &times;

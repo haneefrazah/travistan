@@ -120,7 +120,7 @@ export default function AdminReviewsPage() {
                   </div>
                   <div className="flex items-center gap-2 mb-2">
                     <StarRating rating={review.rating} size="w-3.5 h-3.5" />
-                    <span className="text-xs text-gray-400">{formatDate(review.createdAt)}</span>
+                    <span className="text-xs text-gray-500">{formatDate(review.createdAt)}</span>
                   </div>
                   <p className="text-sm text-gray-600">{review.text}</p>
                 </div>

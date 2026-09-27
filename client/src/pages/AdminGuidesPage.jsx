@@ -131,7 +131,7 @@ export default function AdminGuidesPage() {
                         variant="ghost"
                         size="sm"
                         disabled={index === 0}
-                        className="h-6 w-6 p-0 text-gray-400 hover:text-karakoram disabled:opacity-30"
+                        className="h-6 w-6 p-0 text-gray-500 hover:text-karakoram disabled:opacity-30"
                       >
                         &#9650;
                       </Button>
@@ -140,7 +140,7 @@ export default function AdminGuidesPage() {
                         variant="ghost"
                         size="sm"
                         disabled={index === guides.length - 1}
-                        className="h-6 w-6 p-0 text-gray-400 hover:text-karakoram disabled:opacity-30"
+                        className="h-6 w-6 p-0 text-gray-500 hover:text-karakoram disabled:opacity-30"
                       >
                         &#9660;
                       </Button>
@@ -165,7 +165,7 @@ export default function AdminGuidesPage() {
                           <Badge className="bg-gray-100 text-gray-500 border-gray-200">Inactive</Badge>
                         )}
                       </div>
-                      <p className="text-xs text-gray-400 truncate">{guide.location}</p>
+                      <p className="text-xs text-gray-500 truncate">{guide.location}</p>
                       <div className="flex items-center gap-2 mt-1">
                         <StarRating rating={guide.rating} size="w-3 h-3" />
                         <span className="text-xs text-gray-500">{guide.rating || 0} ({guide.reviewCount || 0})</span>

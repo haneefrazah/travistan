@@ -126,7 +126,7 @@ export default function AdminMessagesPage() {
                         {t('admin.messagesNewBadge')}
                       </Badge>
                     )}
-                    <span className="text-xs text-gray-400">{formatDate(m.createdAt)}</span>
+                    <span className="text-xs text-gray-500">{formatDate(m.createdAt)}</span>
                   </div>
                   <a
                     href={`mailto:${m.email}`}

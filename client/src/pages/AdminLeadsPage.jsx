@@ -66,7 +66,7 @@ export default function AdminLeadsPage() {
             ) : (
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs uppercase text-gray-400 border-b border-gray-100">
+                  <tr className="text-left text-xs uppercase text-gray-500 border-b border-gray-100">
                     <th className="pb-3 pr-4 font-medium">{t('admin.leadsColumnGuide')}</th>
                     <th className="pb-3 pr-4 font-medium">{t('admin.leadsColumnLast')}</th>
                     <th className="pb-3 text-right font-medium">{t('admin.leadsColumnCount')}</th>
@@ -110,7 +110,7 @@ export default function AdminLeadsPage() {
                     <span className="text-gray-700 truncate">
                       {item.guideName || item.guideSlug}
                     </span>
-                    <span className="text-xs text-gray-400 shrink-0">
+                    <span className="text-xs text-gray-500 shrink-0">
                       {formatDate(item.createdAt)}
                     </span>
                   </li>

@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
 import { StarRating } from './GuideCard';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import Badge from '../../components/ui/Badge';
-import { fadeInUp } from '../../lib/motion';
 import { getEffectiveButtons } from '../../lib/buttons';
 import { ButtonIcon } from '../../components/ui/ButtonIcons';
 import { trackWhatsAppClick } from '../../lib/leads';
@@ -48,18 +46,14 @@ export default function ProviderCard({ guide }) {
   const otherBtn = buttons.find((b) => b !== whatsappBtn);
 
   return (
-    <motion.div variants={fadeInUp} className="group h-full">
+    <div className="group h-full">
       <Card
         hover
         className="overflow-hidden h-full flex flex-col transition-all duration-300 group-hover:border-karakoram/25"
       >
         {/* Photo on top — classic card look */}
         <div className="relative overflow-hidden [perspective:1200px]">
-          <motion.div
-            whileHover={{ rotateY: 360 }}
-            transition={{ duration: 0.8, ease: 'easeInOut' }}
-            style={{ transformStyle: 'preserve-3d' }}
-          >
+          <div className="[transform-style:preserve-3d] transition-transform duration-700 ease-in-out group-hover:[transform:rotateY(360deg)] motion-reduce:transition-none motion-reduce:[transform:none]">
             <Link
               to={profileUrl}
               aria-label={guide.name}
@@ -68,12 +62,26 @@ export default function ProviderCard({ guide }) {
               {guide.photoUrl ? (
                 photoIsUpload ? (
                   <div className="w-full aspect-[4/3] bg-gray-50 flex items-center justify-center p-3">
-                    <img src={guide.photoUrl} alt={guide.name} loading="lazy" decoding="async" className="w-full h-full object-contain" />
+                    <img
+                      src={guide.photoUrl}
+                      srcSet={guide.photoSrcSet || undefined}
+                      sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
+                      alt={guide.name}
+                      width={640}
+                      height={480}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                 ) : (
                   <img
                     src={guide.photoUrl}
+                    srcSet={guide.photoSrcSet || undefined}
+                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
                     alt={guide.name}
+                    width={640}
+                    height={480}
                     loading="lazy"
                     decoding="async"
                     className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
@@ -85,7 +93,7 @@ export default function ProviderCard({ guide }) {
                 </div>
               )}
             </Link>
-          </motion.div>
+          </div>
 
           <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
             {guide.featured && (
@@ -164,7 +172,7 @@ export default function ProviderCard({ guide }) {
           </div>
         </div>
       </Card>
-    </motion.div>
+    </div>
   );
 }
 

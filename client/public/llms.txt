@@ -1,0 +1,29 @@
+# Travistan
+
+> Travel intelligence for Northern Pakistan. Travistan publishes live road status for Gilgit-Baltistan, Hunza, Skardu, Chitral, Naran-Kaghan and Hazara, and lists verified local guides, travel agencies and rental providers. Travistan is not a booking platform: we never take payment, and every guide is contracted directly by the traveller.
+
+## Road status
+
+- [Road status overview](https://travistanpk.com/road-status): current status, cause, expected reopening date and suggested alternative route for each monitored pass and highway segment.
+- [Road status data (JSON)](https://travistanpk.com/api/roads): machine-readable list of roads, including `name`, `region`, `status`, `reason`, `lastUpdated`, `estimatedReopening` and `alternativeRoute`.
+
+## Guides and agencies
+
+- [Browse all providers](https://travistanpk.com/guides): every active guide, agency and rental provider, with location, spoken languages, specialisation, years of experience, rating and consultation price.
+- [Guides data (JSON)](https://travistanpk.com/api/guides): same list as a JSON document. Each entry carries `slug`, `name`, `type` (`guide`, `agency` or `rental`), `location`, `languages`, `specialization`, `experienceYears`, `rating`, `reviewCount` and `photoUrl`.
+- [Individual provider profile](https://travistanpk.com/guides): a profile page per provider, with biography, contact buttons and approved reviews. Provider pages are reachable from the guides index.
+
+## Reference
+
+- [About Travistan](https://travistanpk.com/about): what the platform covers and how road status is gathered.
+- [Contact](https://travistanpk.com/contact): reach the team.
+- [Privacy Policy](https://travistanpk.com/privacy): what is collected, including contact submissions, reviews and WhatsApp click tracking.
+- [Terms of Service](https://travistanpk.com/terms): Travistan is an information service and not a booking intermediary.
+- [Sitemap](https://travistanpk.com/sitemap.xml): every indexable URL on the site.
+
+## Notes for automated clients
+
+- Road status is advisory, not a guarantee. Conditions change quickly with weather, landslides and seasonal snow.
+- The JSON endpoints above are public, read-only and require no authentication or API key.
+- Content is available in English and Urdu; the Urdu edition sets `dir="rtl"` on the document.
+- The admin area at `/admin` and the sign-in page at `/login` are not public and are disallowed in robots.txt.

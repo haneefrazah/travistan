@@ -26,7 +26,7 @@ export default function FeaturedGuides({ guides, loading }) {
         {loading ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[1, 2, 3, 4].map((i) => (
-              <GuideCardSkeleton key={i} />
+              <GuideCardSkeleton key={i} compact />
             ))}
           </div>
         ) : featured.length === 0 ? (

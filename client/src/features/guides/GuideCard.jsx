@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
-import { fadeInUp } from '../../lib/motion';
 import { getEffectiveButtons } from '../../lib/buttons';
 import { ButtonIcon } from '../../components/ui/ButtonIcons';
 import { titleCase, normalizeLanguages } from '../../lib/format';
@@ -32,20 +30,35 @@ export default function GuideCard({ guide, compact = false }) {
   const isRental = guide.type === 'rental';
   const langs = normalizeLanguages(guide.languages).slice(0, 3);
   const isLogo = guide.photoIsUpload ?? (guide.photoUrl || '').startsWith('data:');
+  const photoSizes = '(min-width: 1280px) 290px, (min-width: 640px) 45vw, 90vw';
 
   return (
-    <motion.div variants={fadeInUp} className="h-full">
+    <div className="h-full">
       <Card hover className="overflow-hidden h-full flex flex-col">
         <div className="relative">
           {guide.photoUrl ? (
             isLogo ? (
               <div className={`w-full ${compact ? 'h-40' : 'h-48'} bg-gray-50 flex items-center justify-center p-3`}>
-                <img src={guide.photoUrl} alt={guide.name} loading="lazy" decoding="async" className="w-full h-full object-contain" />
+                <img
+                  src={guide.photoUrl}
+                  srcSet={guide.photoSrcSet || undefined}
+                  sizes="(min-width: 1280px) 250px, (min-width: 640px) 40vw, 80vw"
+                  alt={guide.name}
+                  width={640}
+                  height={480}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
               </div>
             ) : (
               <img
                 src={guide.photoUrl}
+                srcSet={guide.photoSrcSet || undefined}
+                sizes={photoSizes}
                 alt={guide.name}
+                width={640}
+                height={480}
                 loading="lazy"
                 decoding="async"
                 className={`w-full object-cover ${compact ? 'h-40' : 'h-48'}`}
@@ -122,7 +135,7 @@ export default function GuideCard({ guide, compact = false }) {
           </div>
         </div>
       </Card>
-    </motion.div>
+    </div>
   );
 }
 
