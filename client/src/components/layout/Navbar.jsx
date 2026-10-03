@@ -41,7 +41,7 @@ export default function Navbar() {
               </span>
             </Link>
 
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-1">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.path}
@@ -61,7 +61,7 @@ export default function Navbar() {
               ))}
             </div>
 
-            <div className="hidden md:flex items-center">
+            <div className="hidden lg:flex items-center">
               <button
                 onClick={toggleLanguage}
                 className={`px-3 py-1.5 text-sm font-semibold rounded-full border transition-colors ${
@@ -74,7 +74,7 @@ export default function Navbar() {
             </div>
 
             <button
-              className="md:hidden p-2"
+              className="lg:hidden p-2"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
@@ -92,7 +92,7 @@ export default function Navbar() {
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-karakoram pt-24 px-6 md:hidden menu-enter">
+        <div className="fixed inset-0 z-40 bg-karakoram pt-24 px-6 lg:hidden menu-enter">
           <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => (
               <Link

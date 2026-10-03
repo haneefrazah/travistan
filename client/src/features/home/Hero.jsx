@@ -6,8 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HEADLINE_LINES = ['YOUR GATEWAY', 'TO THE NORTH'];
-
 export default function Hero() {
   const { t } = useTranslation();
   const root = useRef(null);
@@ -91,14 +89,16 @@ export default function Hero() {
           {t('hero.eyebrow')}
         </p>
         <h1 className="text-white font-bold leading-[0.98] tracking-tight text-5xl sm:text-7xl lg:text-8xl uppercase">
-          {HEADLINE_LINES.map((line) => (
-            <span key={line} className="block overflow-hidden pb-1">
-              <span className="hero-line block">{line}</span>
-            </span>
-          ))}
+          <span className="block overflow-hidden pb-1">
+            <span className="hero-line block">THE NORTH</span>
+          </span>
+          <span className="block overflow-hidden pb-1">
+            <span className="hero-line block">IS CALLING.</span>
+          </span>
         </h1>
         <p className="hero-sub mt-6 text-white/85 text-base sm:text-xl max-w-xl">
-          The North is calling. <span className="text-golden-light">Know before you go.</span>
+          <span className="text-golden-light font-semibold">Know before you go.</span>{' '}
+          Discover Northern Pakistan with local expertise, clearer road information, and trusted connections to the people who know these mountains best.
         </p>
         <div className="mt-9 flex flex-col sm:flex-row gap-4">
           <Link to="/guides" className="hero-cta group inline-flex items-center justify-center gap-3 rounded-full bg-golden px-8 py-4 text-sm font-bold tracking-widest text-[#12151E] transition-transform hover:scale-[1.03]">
