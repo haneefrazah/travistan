@@ -1,14 +1,24 @@
 import { useEffect, useState } from 'react';
 
-let shown = false;
+const FLAG = 'travistan-loader-seen';
 
 export default function RouteLoader() {
-  const [visible, setVisible] = useState(!shown);
+  const [visible, setVisible] = useState(() => {
+    try {
+      return !sessionStorage.getItem(FLAG);
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     if (!visible) return undefined;
-    shown = true;
-    const timer = setTimeout(() => setVisible(false), 1400);
+    try {
+      sessionStorage.setItem(FLAG, '1');
+    } catch {
+      /* ignore */
+    }
+    const timer = setTimeout(() => setVisible(false), 1100);
     return () => clearTimeout(timer);
   }, [visible]);
 
@@ -24,14 +34,14 @@ export default function RouteLoader() {
           stroke="#E8A020"
           strokeWidth="2"
           strokeLinecap="round"
-          style={{ strokeDasharray: 260, strokeDashoffset: 260, animation: 'loader-draw 1s ease forwards' }}
+          style={{ strokeDasharray: 260, strokeDashoffset: 260, animation: 'loader-draw 0.9s ease forwards' }}
         />
       </svg>
       <style>{`
         @keyframes loader-draw { to { stroke-dashoffset: 0; } }
-        .loader-fade { animation: loader-fade 1.4s ease forwards; }
-        @keyframes loader-fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; pointer-events: none; } }
-        @media (prefers-reduced-motion: reduce) { .loader-fade { animation-duration: 0.4s; } }
+        .loader-fade { animation: loader-fade 1.1s ease forwards; }
+        @keyframes loader-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; pointer-events: none; } }
+        @media (prefers-reduced-motion: reduce) { .loader-fade { animation-duration: 0.3s; } }
       `}</style>
     </div>
   );
