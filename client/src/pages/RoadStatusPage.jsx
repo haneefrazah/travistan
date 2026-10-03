@@ -6,6 +6,7 @@ import RoadFilters, { RoadSearch } from '../features/road-status/RoadFilters';
 import { RoadCardSkeleton } from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
 import { revealStyle } from '../lib/motion';
+import PageHero from '../components/immersive/PageHero';
 
 export default function RoadStatusPage() {
   const { t } = useTranslation();
@@ -25,12 +26,9 @@ export default function RoadStatusPage() {
     <>
       <SEOHead title={t('roadStatus.title')} path="/road-status" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mb-10">
-          <h1 className="text-3xl font-bold text-karakoram mb-2">{t('roadStatus.title')}</h1>
-          <p className="text-gray-500">{t('roadStatus.subtitle')}</p>
-        </div>
+      <PageHero eyebrow="Travistan Intelligence" title="Road Status" subtitle="Know before you go. Live conditions from the mountains." />
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="space-y-6 mb-8">
           <RoadSearch value={search} onChange={setSearch} />
           <RoadFilters

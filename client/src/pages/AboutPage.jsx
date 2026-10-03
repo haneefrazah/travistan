@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import SEOHead from '../components/seo/SEOHead';
 import Card from '../components/ui/Card';
+import PageHero from '../components/immersive/PageHero';
 
 export default function AboutPage() {
   const { t } = useTranslation();
@@ -8,8 +9,9 @@ export default function AboutPage() {
   return (
     <>
       <SEOHead title={t('about.title')} path="/about" />
+      <PageHero eyebrow="Our Story" title="Travel intelligence for the Karakoram." subtitle="Why Travistan exists." />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h1 className="text-3xl font-bold text-karakoram mb-2">{t('about.title')}</h1>
+        <h2 className="text-2xl font-bold text-karakoram mb-2">{t('about.title')}</h2>
         <p className="text-gray-500 mb-8">Travistan</p>
 
         <Card className="p-6 mb-6">

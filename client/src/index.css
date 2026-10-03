@@ -12,7 +12,8 @@
   --color-golden-strong: #B45309;
   --color-golden-strong-hover: #92400E;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'League Spartan', 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
   --shadow-soft: 0 1px 3px rgba(15, 45, 94, 0.06), 0 1px 2px rgba(15, 45, 94, 0.04);
   --shadow-card: 0 12px 32px rgba(15, 45, 94, 0.12);
@@ -28,7 +29,11 @@
   }
 
   [dir='rtl'] {
-    font-family: 'Noto Naskh Arabic', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Noto Naskh Arabic', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
   }
 }
 
@@ -52,6 +57,30 @@
 
   .menu-enter {
     animation: menu-enter 0.18s ease-out both;
+  }
+
+  .page-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: #0f2d5e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: wipe 0.55s cubic-bezier(0.83, 0, 0.17, 1) both;
+    pointer-events: none;
+  }
+}
+
+@keyframes wipe {
+  0% {
+    transform: translate3d(0, 100%, 0);
+  }
+  45% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
   }
 }
 

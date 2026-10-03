@@ -5,6 +5,7 @@ import GuideFilters from '../features/guides/GuideFilters';
 import { ProviderGrid } from '../features/guides/ProviderCard';
 import { GuideCardSkeleton } from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
+import PageHero from '../components/immersive/PageHero';
 
 export default function GuidesPage() {
   const { t } = useTranslation();
@@ -15,12 +16,9 @@ export default function GuidesPage() {
     <>
       <SEOHead title={t('guides.title')} path="/guides" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mb-10">
-          <h1 className="text-3xl font-bold text-karakoram mb-2">{t('guides.title')}</h1>
-          <p className="text-gray-500">{t('guides.subtitle')}</p>
-        </div>
+      <PageHero eyebrow="The People" title="People who know the way." subtitle="Guides, agencies and local providers across Northern Pakistan." />
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="mb-8">
           <GuideFilters {...filters} />
         </div>

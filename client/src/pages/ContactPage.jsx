@@ -6,6 +6,7 @@ import Button from '../components/ui/Button';
 import Alert from '../components/ui/Alert';
 import { Field, Input, Textarea } from '../components/ui/Fields';
 import { api } from '../lib/api';
+import PageHero from '../components/immersive/PageHero';
 
 export default function ContactPage() {
   const { t } = useTranslation();
@@ -31,9 +32,8 @@ export default function ContactPage() {
   return (
     <>
       <SEOHead title={t('contact.title')} path="/contact" />
+      <PageHero eyebrow="Contact" title="Let's talk about the North." subtitle="Questions, partnerships or road notes — reach us here." />
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h1 className="text-3xl font-bold text-karakoram mb-2">{t('contact.title')}</h1>
-        <p className="text-gray-500 mb-8">{t('contact.subtitle')}</p>
 
         <Card className="p-6">
           {sent ? (

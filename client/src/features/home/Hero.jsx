@@ -1,39 +1,119 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Button from '../../components/ui/Button';
-import HeroScene from './HeroScene';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const HEADLINE_LINES = ['YOUR GATEWAY', 'TO THE NORTH'];
 
 export default function Hero() {
   const { t } = useTranslation();
+  const root = useRef(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return undefined;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.fromTo('.hero-atmo', { opacity: 0 }, { opacity: 1, duration: 1.2 })
+        .fromTo('.hero-mountain', { opacity: 0, yPercent: 6, scale: 1.06 }, { opacity: 1, yPercent: 0, scale: 1, duration: 1.4, stagger: 0.18 }, 0.2)
+        .fromTo('.hero-eyebrow', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 1.4)
+        .fromTo('.hero-line', { opacity: 0, yPercent: 110, rotateX: 12 }, { opacity: 1, yPercent: 0, rotateX: 0, duration: 0.9, stagger: 0.14 }, 1.6)
+        .fromTo('.hero-sub', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 2.3)
+        .fromTo('.hero-cta', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 }, 2.6)
+        .fromTo('.hero-scrollcue', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 3.1);
+
+      // Scroll transformation: landscape pulls back, typography rises, layers drift
+      gsap.to('.hero-stack', {
+        scale: 1.18,
+        yPercent: 6,
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
+      });
+      gsap.to('.hero-type', {
+        yPercent: -40,
+        opacity: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top top', end: '70% top', scrub: true },
+      });
+      gsap.to('.hero-mountain-far', {
+        yPercent: -4,
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
+      });
+      gsap.to('.hero-mountain-near', {
+        yPercent: -10,
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="relative isolate min-h-[92svh] flex items-center">
-      <HeroScene />
+    <section ref={root} className="relative h-svh min-h-[640px] overflow-hidden bg-[#12151E]">
+      <div className="hero-stack absolute inset-0">
+        <div className="hero-atmo absolute inset-0 bg-gradient-to-b from-[#1b2f6e] via-[#0F2D5E] to-[#12151E]" />
+        <picture className="hero-mountain hero-mountain-far absolute inset-0 block">
+          <source
+            type="image/avif"
+            srcSet="/img/hero-640.avif 640w, /img/hero-960.avif 960w, /img/hero-1280.avif 1280w, /img/hero-1600.avif 1600w"
+            sizes="100vw"
+          />
+          <img
+            src="/img/hero-1600.webp"
+            srcSet="/img/hero-640.webp 640w, /img/hero-960.webp 960w, /img/hero-1280.webp 1280w, /img/hero-1600.webp 1600w"
+            sizes="100vw"
+            alt="Karakoram peaks above a deep valley"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+        </picture>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-36 w-full">
-        <p data-reveal className="text-golden-light tracking-[0.35em] text-xs sm:text-sm font-semibold uppercase mb-6">
+        <svg className="hero-mountain hero-mountain-near absolute inset-x-0 bottom-0 w-full text-[#16265c]" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" fillOpacity="0.45" d="M0 230 L140 140 L300 215 L470 105 L640 195 L800 90 L980 185 L1150 130 L1300 200 L1440 145 V340 H0 Z" />
+        </svg>
+        <svg className="hero-mountain absolute inset-x-0 bottom-0 w-full text-[#0F2D5E]" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" fillOpacity="0.85" d="M0 200 L170 115 L340 190 L540 90 L720 178 L910 70 L1110 172 L1290 112 L1440 165 V260 H0 Z" />
+        </svg>
+
+        <div className="absolute inset-0 bg-gradient-to-b from-[#12151E]/60 via-transparent to-[#12151E]/85" />
+      </div>
+
+      <div className="hero-type relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+        <p className="hero-eyebrow text-golden tracking-[0.45em] text-[11px] sm:text-xs font-semibold uppercase mb-6">
           {t('hero.eyebrow')}
         </p>
-        <h1 data-reveal className="whitespace-pre-line text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.05] mb-6 max-w-3xl drop-shadow-sm">
-          {t('hero.headline')}
+        <h1 className="text-white font-bold leading-[0.98] tracking-tight text-5xl sm:text-7xl lg:text-8xl uppercase">
+          {HEADLINE_LINES.map((line) => (
+            <span key={line} className="block overflow-hidden pb-1">
+              <span className="hero-line block">{line}</span>
+            </span>
+          ))}
         </h1>
-        <p data-reveal className="text-lg sm:text-xl text-white/90 max-w-xl mb-10">
-          {t('hero.subheading')}
+        <p className="hero-sub mt-6 text-white/85 text-base sm:text-xl max-w-xl">
+          The North is calling. <span className="text-golden-light">Know before you go.</span>
         </p>
-        <div data-reveal className="flex flex-col sm:flex-row gap-4">
-          <Button as={Link} to="/guides" variant="accent" size="lg">
-            {t('hero.ctaExplore')}
-          </Button>
-          <Button
-            as={Link}
-            to="/road-status"
-            variant="primary"
-            size="lg"
-            className="bg-white/15 backdrop-blur-md hover:bg-white/30 border-2 border-white/60 text-white shadow-xl"
-          >
-            {t('hero.ctaRoad')}
-          </Button>
+        <div className="mt-9 flex flex-col sm:flex-row gap-4">
+          <Link to="/guides" className="hero-cta group inline-flex items-center justify-center gap-3 rounded-full bg-golden px-8 py-4 text-sm font-bold tracking-widest text-[#12151E] transition-transform hover:scale-[1.03]">
+            EXPLORE THE NORTH
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+          <Link to="/road-status" className="hero-cta inline-flex items-center justify-center rounded-full border border-white/50 px-8 py-4 text-sm font-bold tracking-widest text-white transition-colors hover:bg-white/10">
+            CHECK ROAD STATUS
+          </Link>
         </div>
+      </div>
+
+      <div className="hero-scrollcue absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/70">
+        <span className="text-[10px] tracking-[0.4em] uppercase">Scroll to explore</span>
+        <span className="block h-10 w-px bg-white/50 origin-top animate-pulse" />
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import MainLayout from './components/layout/MainLayout';
 import PageTransition from './components/layout/PageTransition';
+import RouteLoader from './components/immersive/RouteLoader';
 import { PageSkeleton } from './components/ui/Skeleton';
 import ProtectedRoute from './features/auth/ProtectedRoute';
 import AdminLayout from './features/admin/AdminLayout';
@@ -42,7 +43,7 @@ export default function App() {
   return (
     <Routes location={location} key={location.pathname}>
       <Route element={<MainLayout />}>
-        <Route index element={<PageTransition><HomePage /></PageTransition>} />
+        <Route index element={<PageTransition><RouteLoader /><HomePage /></PageTransition>} />
         <Route path="road-status" element={<Transitioned><RoadStatusPage /></Transitioned>} />
         <Route path="guides" element={<Transitioned><GuidesPage /></Transitioned>} />
         <Route path="guides/:slug" element={<Transitioned><GuideProfilePage /></Transitioned>} />

@@ -1,20 +1,19 @@
 import SEOHead from '../components/seo/SEOHead';
 import JsonLd from '../components/seo/JsonLd';
 import Hero from '../features/home/Hero';
-import WhyTravistan from '../features/home/WhyTravistan';
-import HowItWorks from '../features/home/HowItWorks';
-import LandscapeToRoute from '../features/home/LandscapeToRoute';
-import JourneyCTA from '../features/home/JourneyCTA';
-import RoadStatusPreview from '../features/road-status/RoadStatusPreview';
-import FeaturedGuides from '../features/home/FeaturedGuides';
+import NotStraightLine from '../components/immersive/NotStraightLine';
+import JourneyMap from '../components/immersive/JourneyMap';
+import RoadSignature from '../components/immersive/RoadSignature';
+import PeopleSection from '../components/immersive/PeopleSection';
+import WhySection from '../components/immersive/WhySection';
+import AboutStory from '../components/immersive/AboutStory';
+import FinalScene from '../components/immersive/FinalScene';
 import Testimonials from '../features/home/Testimonials';
 import FAQ from '../features/home/FAQ';
-import { useRoads } from '../hooks/useRoads';
 import { useGuides } from '../hooks/useGuides';
 
 export default function HomePage() {
-  const { roads, loading: roadsLoading } = useRoads();
-  const { guides, loading: guidesLoading } = useGuides();
+  const { guides } = useGuides();
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -68,14 +67,15 @@ export default function HomePage() {
       <SEOHead />
       <JsonLd data={faqJsonLd} />
       <Hero />
-      <WhyTravistan />
-      <HowItWorks />
-      <LandscapeToRoute />
-      <RoadStatusPreview roads={roads} loading={roadsLoading} />
-      <FeaturedGuides guides={guides} loading={guidesLoading} />
+      <NotStraightLine />
+      <JourneyMap />
+      <RoadSignature />
+      <PeopleSection guides={guides} />
+      <WhySection />
+      <AboutStory />
       <Testimonials />
       <FAQ />
-      <JourneyCTA />
+      <FinalScene />
     </>
   );
 }
