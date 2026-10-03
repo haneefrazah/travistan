@@ -10,10 +10,23 @@
     "admin": "Admin"
   },
   "hero": {
-    "headline": "Know Before You Go.",
-    "subheading": "Real-time road updates and verified local guides and travel agencies across Northern Pakistan.",
+    "headline": "The North is calling.\nKnow before you go.",
+    "subheading": "Discover Northern Pakistan with local expertise, clearer road information, and trusted connections to the people who know these mountains best.",
+    "eyebrow": "Your Gateway to the North",
     "ctaRoad": "Check Road Status",
+    "ctaExplore": "Explore the North",
     "ctaGuide": "Find a Local Guide"
+  },
+  "route": {
+    "eyebrow": "From Landscape to Route",
+    "title": "Beautiful journeys begin with better information.",
+    "body": "Before heading into the mountains, understand the route and check the available road information.",
+    "cta": "Explore Road Status"
+  },
+  "cta": {
+    "title": "Your journey north starts with knowing the way.",
+    "guides": "Explore Guides & Agencies",
+    "contact": "Contact Us"
   },
   "why": {
     "title": "Why Travistan",

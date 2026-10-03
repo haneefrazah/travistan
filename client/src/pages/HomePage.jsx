@@ -3,6 +3,8 @@ import JsonLd from '../components/seo/JsonLd';
 import Hero from '../features/home/Hero';
 import WhyTravistan from '../features/home/WhyTravistan';
 import HowItWorks from '../features/home/HowItWorks';
+import LandscapeToRoute from '../features/home/LandscapeToRoute';
+import JourneyCTA from '../features/home/JourneyCTA';
 import RoadStatusPreview from '../features/road-status/RoadStatusPreview';
 import FeaturedGuides from '../features/home/FeaturedGuides';
 import Testimonials from '../features/home/Testimonials';
@@ -68,10 +70,12 @@ export default function HomePage() {
       <Hero />
       <WhyTravistan />
       <HowItWorks />
+      <LandscapeToRoute />
       <RoadStatusPreview roads={roads} loading={roadsLoading} />
       <FeaturedGuides guides={guides} loading={guidesLoading} />
       <Testimonials />
       <FAQ />
+      <JourneyCTA />
     </>
   );
 }

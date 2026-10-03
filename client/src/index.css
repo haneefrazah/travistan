@@ -97,3 +97,74 @@
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(15, 45, 94, 0.08);
 }
+
+/* ---- Living Karakoram hero ---- */
+.hero-scene {
+  --px: 0;
+  --py: 0;
+}
+
+.hero-layer {
+  transform: translate3d(
+    calc(var(--px) * var(--depth, 0.5) * 22px),
+    calc(var(--py) * var(--depth, 0.5) * 12px),
+    0
+  );
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.hero-cloud {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(28px);
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  animation: cloud-drift 26s ease-in-out infinite alternate;
+}
+
+.hero-cloud-a {
+  width: 46vw;
+  height: 90px;
+  top: 14%;
+  left: -6%;
+}
+
+.hero-cloud-b {
+  width: 38vw;
+  height: 70px;
+  top: 30%;
+  right: -4%;
+  animation-duration: 34s;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(6vw, -14px, 0);
+  }
+}
+
+.route-draw {
+  stroke-dashoffset: 0;
+  animation: route-drift 40s linear infinite;
+}
+
+@keyframes route-drift {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-layer {
+    transform: none;
+    transition: none;
+  }
+  .hero-cloud,
+  .route-draw {
+    animation: none;
+  }
+}
