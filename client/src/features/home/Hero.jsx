@@ -18,8 +18,7 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.fromTo('.hero-atmo', { opacity: 0 }, { opacity: 1, duration: 1.2 })
-        .fromTo('.hero-mountain', { opacity: 0, yPercent: 6, scale: 1.06 }, { opacity: 1, yPercent: 0, scale: 1, duration: 1.4, stagger: 0.18 }, 0.2)
+      tl.fromTo('.hero-mountain', { opacity: 0, yPercent: 6, scale: 1.06 }, { opacity: 1, yPercent: 0, scale: 1, duration: 1.4, stagger: 0.18 }, 0.2)
         .fromTo('.hero-eyebrow', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 1.4)
         .fromTo('.hero-line', { opacity: 0, yPercent: 110, rotateX: 12 }, { opacity: 1, yPercent: 0, rotateX: 0, duration: 0.9, stagger: 0.14 }, 1.6)
         .fromTo('.hero-sub', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 2.3)
@@ -57,7 +56,6 @@ export default function Hero() {
   return (
     <section ref={root} className="relative h-svh min-h-[640px] overflow-hidden bg-[#12151E]">
       <div className="hero-stack absolute inset-0">
-        <div className="hero-atmo absolute inset-0 bg-gradient-to-b from-[#1b2f6e] via-[#0F2D5E] to-[#12151E]" />
         <picture className="hero-mountain hero-mountain-far absolute inset-0 block">
           <source
             type="image/avif"
