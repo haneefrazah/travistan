@@ -81,7 +81,7 @@ export default function Hero() {
           <path fill="currentColor" fillOpacity="0.85" d="M0 200 L170 115 L340 190 L540 90 L720 178 L910 70 L1110 172 L1290 112 L1440 165 V260 H0 Z" />
         </svg>
 
-        <div className="absolute inset-0 bg-gradient-to-b from-[#12151E]/60 via-transparent to-[#12151E]/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#12151E]/85" />
       </div>
 
       <div className="hero-type relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
